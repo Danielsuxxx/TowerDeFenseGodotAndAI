@@ -1,0 +1,18 @@
+{
+  "source_refs": ["PLAN-001"],
+  "scope": {"id": "SCOPE-001", "source_refs": ["PLAN-001"], "name": "模板 IR 链路验证", "rules": ["不代表真实游戏玩法。"]},
+  "map": {"id": "MAP-001", "source_refs": ["PLAN-001"], "rules": ["模板中的路线和格位仅用于验证结构。"]},
+  "economy": [{"id": "ECONOMY-001", "source_refs": ["PLAN-001"], "rules": ["GameSession 是金币、生命、波次唯一权威写入者。"]}],
+  "towers": [{"id": "TOWER-001", "source_refs": ["PLAN-001"], "name": "模板塔定义", "values": {}}],
+  "enemies": [{"id": "ENEMY-001", "source_refs": ["PLAN-001"], "name": "模板敌人定义", "values": {}}],
+  "waves": [{"id": "WAVE-001", "source_refs": ["PLAN-001"], "rules": ["波次结束仅在停止生成且场上敌人清空时成立。"]}],
+  "events": [{"id": "EVENT-001", "source_refs": ["PLAN-001"], "rules": ["敌人死亡与抵达核心互斥且幂等。"]}],
+  "invariants": [
+    {"id": "INV-GAME-SESSION", "source_refs": ["PLAN-001"], "rules": ["GameSession 是金币、生命、波次唯一权威写入者。"]},
+    {"id": "INV-BUILD-SLOT", "source_refs": ["PLAN-001"], "rules": ["BuildSlot 同一时刻最多容纳一座塔。"]},
+    {"id": "INV-ENEMY-SETTLEMENT", "source_refs": ["PLAN-001"], "rules": ["敌人死亡与抵达核心必须互斥且幂等。"]},
+    {"id": "INV-WAVE-END", "source_refs": ["PLAN-001"], "rules": ["波次结束必须同时满足停止生成且场上敌人清空。"]}
+  ],
+  "unresolved": [],
+  "non_goals": [{"id": "NON-GOAL-001", "source_refs": ["PLAN-001"], "rules": ["模板不授权实现具体游戏。"]}]
+}

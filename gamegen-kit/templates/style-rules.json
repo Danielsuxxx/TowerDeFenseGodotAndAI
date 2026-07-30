@@ -1,0 +1,10 @@
+{
+  "source_refs": ["PLAN-001"],
+  "style_revision": "template-r1",
+  "text_direction": "模板视觉方向；替换时只可转述用户已确认的世界观和战斗情绪。",
+  "moodboard_refs": ["UNRESOLVED: moodboard not yet approved"],
+  "palette": {"primary": ["UNRESOLVED"], "contrast_rule": "敌人、路径、可建格与背景的可读性规则待用户确认。"},
+  "rendering": {"perspective": "UNRESOLVED", "line_rule": "UNRESOLVED", "lighting_rule": "UNRESOLVED", "texture_rule": "UNRESOLVED"},
+  "negative_constraints": ["不得从场景图推断玩法几何。"],
+  "approval_status": "draft"
+}

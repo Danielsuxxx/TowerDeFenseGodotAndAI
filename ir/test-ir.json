@@ -1,0 +1,147 @@
+{
+  "source_refs": [
+    "PLAN-003",
+    "PLAN-004",
+    "PLAN-005",
+    "PLAN-006",
+    "PLAN-007",
+    "PLAN-008",
+    "PLAN-009",
+    "PLAN-010",
+    "PLAN-011",
+    "PLAN-015"
+  ],
+  "normal_loop": [
+    {
+      "id": "TEST-NORMAL-BOOT-PREPARE",
+      "source_refs": [
+        "PLAN-004",
+        "PLAN-009",
+        "PLAN-010"
+      ],
+      "action": "start a new game",
+      "expected": "GameSession enters PREPARE with 100 spirit and a hand of five S9 cards."
+    },
+    {
+      "id": "TEST-NORMAL-DEPLOY",
+      "source_refs": [
+        "PLAN-005",
+        "PLAN-009",
+        "PLAN-010"
+      ],
+      "action": "deploy a 30-spirit card onto a legal empty slot in PREPARE",
+      "expected": "Spirit becomes 70; exactly one unit is spawned; slot is occupied; card leaves hand."
+    },
+    {
+      "id": "TEST-NORMAL-COOPERATION",
+      "source_refs": [
+        "PLAN-006"
+      ],
+      "action": "deploy eligible same-pathway units orthogonally adjacent",
+      "expected": "Both units show cooperation; no duplicate stack occurs."
+    },
+    {
+      "id": "TEST-NORMAL-WAVE",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-004",
+        "PLAN-011"
+      ],
+      "action": "start a confirmed future wave",
+      "expected": "Enemies use the confirmed route and COMBAT restrictions apply."
+    },
+    {
+      "id": "TEST-NORMAL-WAVE-RESOLVE",
+      "source_refs": [
+        "PLAN-004",
+        "PLAN-009"
+      ],
+      "action": "clear a confirmed future wave",
+      "expected": "Settlement occurs only after spawning ends and runtime enemies are empty; one reward and hand refill are applied."
+    }
+  ],
+  "edge_cases": [
+    {
+      "id": "TEST-EDGE-OCCUPIED-SLOT",
+      "source_refs": [
+        "PLAN-005",
+        "PLAN-009"
+      ],
+      "action": "attempt deployment onto an occupied slot",
+      "expected": "Atomic failure; spirit and hand are unchanged."
+    },
+    {
+      "id": "TEST-EDGE-INSUFFICIENT-SPIRIT",
+      "source_refs": [
+        "PLAN-005",
+        "PLAN-009"
+      ],
+      "action": "attempt deployment with insufficient spirit",
+      "expected": "Atomic failure; no unit or slot mutation occurs."
+    },
+    {
+      "id": "TEST-EDGE-COMBAT-DEPLOY",
+      "source_refs": [
+        "PLAN-004",
+        "PLAN-005"
+      ],
+      "action": "attempt deployment during COMBAT",
+      "expected": "Request is rejected with no economy, hand or slot mutation."
+    },
+    {
+      "id": "TEST-EDGE-MADNESS-RATE",
+      "source_refs": [
+        "PLAN-008"
+      ],
+      "action": "evaluate a 5→4 promotion with one orthogonal friendly neighbor",
+      "expected": "Final madness rate is 0.27 before the random roll."
+    }
+  ],
+  "restart_cleanup": [
+    {
+      "id": "TEST-RESTART-RUNTIME-CONTAINERS",
+      "source_refs": [
+        "PLAN-004",
+        "PLAN-005"
+      ],
+      "action": "restart from a partially deployed or combat state",
+      "expected": "Runtime unit, enemy and projectile containers are cleared."
+    },
+    {
+      "id": "TEST-RESTART-SESSION",
+      "source_refs": [
+        "PLAN-004",
+        "PLAN-009",
+        "PLAN-010"
+      ],
+      "action": "restart session",
+      "expected": "Phase, spirit, totals, hand and slot state reset to confirmed initial state."
+    },
+    {
+      "id": "TEST-RESTART-HUD",
+      "source_refs": [
+        "PLAN-004",
+        "PLAN-009"
+      ],
+      "action": "restart session with HUD visible",
+      "expected": "HUD shows the same state owned by GameSession and no stale selected card or slot remains."
+    }
+  ],
+  "observables": [
+    "HUD phase and spirit values",
+    "Hand count",
+    "BuildSlot occupancy count",
+    "GameSession event log",
+    "Runtime container child counts"
+  ],
+  "evidence_required": [
+    "IR validation log",
+    "Godot import/parse log",
+    "Headless smoke-run log for first approved scene",
+    "Manual observation notes or screenshots for normal, edge and restart paths"
+  ],
+  "blocked_conditions": [
+    "Generated art remains pending release-license review even though the Sailor runtime sheet is produced and registered.",
+    "Only the Sailor has a transparent runtime sprite sheet; the other character and enemy sprite sheets remain production work."
+  ]
+}

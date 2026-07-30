@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Traceability",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_mode", "links", "artifacts_without_plan"],
+  "$defs": {
+    "planRefs": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^PLAN-[0-9]{3,}$"}}
+  },
+  "properties": {
+    "source_mode": {"const": "direct_session_injection"},
+    "links": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["plan_refs", "gameplay_ids", "scene_ids", "asset_ids", "test_ids", "implementation_files", "evidence"], "properties": {"plan_refs": {"$ref": "#/$defs/planRefs"}, "gameplay_ids": {"type": "array", "items": {"type": "string"}}, "scene_ids": {"type": "array", "items": {"type": "string"}}, "asset_ids": {"type": "array", "items": {"type": "string"}}, "test_ids": {"type": "array", "items": {"type": "string"}}, "implementation_files": {"type": "array", "items": {"type": "string"}}, "evidence": {"type": "array", "items": {"type": "string"}}}}},
+    "artifacts_without_plan": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["path", "technical_reason"], "properties": {"path": {"type": "string"}, "technical_reason": {"type": "string", "minLength": 1}}}}
+  }
+}

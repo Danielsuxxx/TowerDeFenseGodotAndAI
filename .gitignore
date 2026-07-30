@@ -1,0 +1,21 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+/builds/
+
+# Mono / C# specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# CodeBuddy local agent state (not part of game source)
+.codebuddy/

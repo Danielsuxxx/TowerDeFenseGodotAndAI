@@ -1,0 +1,357 @@
+{
+  "scene_id": "SCENE-MAIN-P0-FOUNDATION",
+  "source_refs": [
+    "PLAN-001",
+    "PLAN-002",
+    "PLAN-003",
+    "PLAN-004",
+    "PLAN-005",
+    "PLAN-013",
+    "PLAN-014"
+  ],
+  "engine": {
+    "family": "Godot 4.x",
+    "version": "4.7.1.stable.official.a13da4feb",
+    "evidence_refs": [
+      "logs/godot-cli-version.txt",
+      "gamegen-kit/knowledge/godot-source-manifest.yaml"
+    ]
+  },
+  "root": {
+    "name": "Main",
+    "type": "Node2D"
+  },
+  "nodes": [
+    {
+      "path": "World",
+      "type": "Node2D",
+      "role": "battlefield root",
+      "source_refs": [
+        "PLAN-002",
+        "PLAN-003"
+      ]
+    },
+    {
+      "path": "World/BuildSlots",
+      "type": "Node2D",
+      "role": "authoritative build-slot presentation container",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-005"
+      ]
+    },
+    {
+      "path": "World/RuntimeUnits",
+      "type": "Node2D",
+      "role": "runtime friendly-unit container",
+      "source_refs": [
+        "PLAN-005"
+      ]
+    },
+    {
+      "path": "World/RuntimeEnemies",
+      "type": "Node2D",
+      "role": "runtime enemy container reserved for subsequent combat slice",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-011"
+      ]
+    },
+    {
+      "path": "World/RuntimeProjectiles",
+      "type": "Node2D",
+      "role": "runtime projectile container reserved for subsequent combat slice",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-011"
+      ]
+    },
+    {
+      "path": "HUD",
+      "type": "CanvasLayer",
+      "role": "spirit, phase, hand and feedback UI root",
+      "source_refs": [
+        "PLAN-004",
+        "PLAN-005",
+        "PLAN-009"
+      ]
+    },
+    {
+      "path": "World/BattlefieldRenderer",
+      "type": "Node2D",
+      "role": "project-authored pixel-art graybox visual renderer; it reads confirmed geometry but does not define it",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-013",
+        "PLAN-014"
+      ]
+    },
+    {
+      "path": "HUD/HudRenderer",
+      "type": "Node2D",
+      "role": "project-authored pixel-art HUD and hand renderer; displays GameSession state",
+      "source_refs": [
+        "PLAN-004",
+        "PLAN-005",
+        "PLAN-009",
+        "PLAN-014"
+      ]
+    }
+  ],
+  "path_strategy": {
+    "kind": "path2d",
+    "rationale": "Two authored, fixed enemy routes have confirmed points in gameplay-ir.map. Path2D remains the future technical projection; this deployment-only slice only renders their IR-defined visual guide.",
+    "source_refs": [
+      "PLAN-003",
+      "PLAN-014"
+    ],
+    "evidence_refs": [
+      "gamegen-kit/knowledge/godot-wiki/03-pathfinding-and-navigation.md",
+      "gamegen-kit/knowledge/godot-api/node-packedscene-resource.md"
+    ]
+  },
+  "runtime_containers": [
+    "World/RuntimeUnits",
+    "World/RuntimeEnemies",
+    "World/RuntimeProjectiles"
+  ],
+  "runtime_instances": [
+    {
+      "gameplay_object_id": "TOWER-SAILOR-S9",
+      "source_refs": [
+        "PLAN-005",
+        "PLAN-010"
+      ],
+      "packed_scene": "res://scenes/towers/transcendent_unit.tscn",
+      "runtime_container": "World/RuntimeUnits",
+      "initialization_source": "resources/towers/card definitions (not yet created; draft IR)"
+    },
+    {
+      "gameplay_object_id": "ENEMY-FOG-ZOMBIE",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-011"
+      ],
+      "packed_scene": "res://scenes/enemies/enemy.tscn",
+      "runtime_container": "World/RuntimeEnemies",
+      "initialization_source": "resources/enemies definitions (not yet created; draft IR)"
+    }
+  ],
+  "events": [
+    {
+      "name": "deployment_resolved",
+      "emitter": "BuildController",
+      "consumer": "GameSession",
+      "effect": "Apply exactly one approved deployment result and synchronize spirit, hand, slot, unit and HUD.",
+      "source_refs": [
+        "PLAN-005",
+        "PLAN-009"
+      ]
+    },
+    {
+      "name": "enemy_settled",
+      "emitter": "Enemy",
+      "consumer": "GameSession",
+      "effect": "Apply exactly one death or anchor-arrival settlement.",
+      "source_refs": [
+        "PLAN-009",
+        "PLAN-011"
+      ]
+    }
+  ],
+  "data_bindings": [
+    {
+      "definition": "ir/gameplay-ir.json",
+      "consumer": "GameSession",
+      "source_refs": [
+        "PLAN-004",
+        "PLAN-005",
+        "PLAN-009"
+      ]
+    }
+  ],
+  "collision_matrix": [
+    {
+      "id": "COLLISION-P0-DRAFT",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-011"
+      ],
+      "layer": "UNRESOLVED: no combat/collision geometry before map layout confirmation",
+      "mask": "UNRESOLVED: no combat/collision geometry before map layout confirmation",
+      "monitoring_expectation": "No collision nodes are implemented in the first deployment-only slice."
+    }
+  ],
+  "resources": [
+    {
+      "id": "RES-MAIN-SCENE",
+      "path": "res://scenes/main.tscn",
+      "role": "future main scene",
+      "source_refs": [
+        "PLAN-001",
+        "PLAN-002"
+      ]
+    },
+    {
+      "id": "RES-UNIT-SCENE",
+      "path": "res://scenes/towers/transcendent_unit.tscn",
+      "role": "future generic transcendent unit PackedScene",
+      "source_refs": [
+        "PLAN-005"
+      ]
+    }
+  ],
+  "asset_bindings": [
+    {
+      "asset_id": "ASSET-PLACEHOLDER-DEBUG",
+      "consumer": "Procedural slot, route, anchor, unit-silhouette and HUD placeholders that remain active above the accepted background.",
+      "source_refs": [
+        "PLAN-013"
+      ]
+    },
+    {
+      "asset_id": "ASSET-UI-FONT-SIMHEI-DEV",
+      "consumer": "HudRenderer draw_string calls in scripts/main.gd",
+      "source_refs": [
+        "PLAN-014"
+      ]
+    },
+    {
+      "asset_id": "ASSET-MAP-FOG-HARBOR-RUNTIME",
+      "consumer": "scripts/main.gd MAP_BACKGROUND preload and BattlefieldRenderer background draw",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-013",
+        "PLAN-014"
+      ]
+    }
+  ],
+  "input": [
+    {
+      "action": "click_hand_card",
+      "source_refs": [
+        "PLAN-005",
+        "PLAN-014"
+      ]
+    },
+    {
+      "action": "click_build_slot",
+      "source_refs": [
+        "PLAN-005",
+        "PLAN-014"
+      ]
+    }
+  ],
+  "debug_views": [
+    "Spirit balance and phase label.",
+    "Hand count and BuildSlot occupancy count.",
+    "Development-only event log for deployment success/failure."
+  ],
+  "gameplay_mappings": [
+    {
+      "gameplay_object_id": "TOWER-SAILOR-S9",
+      "source_refs": [
+        "PLAN-005",
+        "PLAN-010"
+      ],
+      "projection_type": "scene",
+      "target": "res://scenes/towers/transcendent_unit.tscn"
+    },
+    {
+      "gameplay_object_id": "TOWER-MINDREADER-S9",
+      "source_refs": [
+        "PLAN-005",
+        "PLAN-010"
+      ],
+      "projection_type": "scene",
+      "target": "res://scenes/towers/transcendent_unit.tscn"
+    },
+    {
+      "gameplay_object_id": "TOWER-HUNTER-S9",
+      "source_refs": [
+        "PLAN-005",
+        "PLAN-010"
+      ],
+      "projection_type": "scene",
+      "target": "res://scenes/towers/transcendent_unit.tscn"
+    },
+    {
+      "gameplay_object_id": "TOWER-JUDGE-S9",
+      "source_refs": [
+        "PLAN-005",
+        "PLAN-010"
+      ],
+      "projection_type": "scene",
+      "target": "res://scenes/towers/transcendent_unit.tscn"
+    },
+    {
+      "gameplay_object_id": "TOWER-DIVINER-S9",
+      "source_refs": [
+        "PLAN-005",
+        "PLAN-010"
+      ],
+      "projection_type": "scene",
+      "target": "res://scenes/towers/transcendent_unit.tscn"
+    },
+    {
+      "gameplay_object_id": "ENEMY-FOG-ZOMBIE",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-011"
+      ],
+      "projection_type": "scene",
+      "target": "res://scenes/enemies/enemy.tscn"
+    },
+    {
+      "gameplay_object_id": "ENEMY-MIRROR-WRAITH",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-011"
+      ],
+      "projection_type": "scene",
+      "target": "res://scenes/enemies/enemy.tscn"
+    },
+    {
+      "gameplay_object_id": "ENEMY-IRON-ABOMINATION",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-011"
+      ],
+      "projection_type": "scene",
+      "target": "res://scenes/enemies/enemy.tscn"
+    },
+    {
+      "gameplay_object_id": "ENEMY-CORRUPTION-PREACHER",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-011"
+      ],
+      "projection_type": "scene",
+      "target": "res://scenes/enemies/enemy.tscn"
+    },
+    {
+      "gameplay_object_id": "ENEMY-RITUAL-BERSERKER",
+      "source_refs": [
+        "PLAN-011",
+        "PLAN-015"
+      ],
+      "projection_type": "scene",
+      "target": "res://scenes/enemies/enemy.tscn"
+    },
+    {
+      "gameplay_object_id": "ENEMY-MADNESS-UNIT",
+      "source_refs": [
+        "PLAN-008"
+      ],
+      "projection_type": "scene",
+      "target": "res://scenes/enemies/madness_unit.tscn"
+    }
+  ],
+  "implementation_status": "runtime_verified",
+  "open_questions": [
+    "Combat collision layers remain deferred until the combat slice.",
+    "The accepted fog-harbor runtime background is bound; code-defined routes, slots and anchor remain authoritative gameplay geometry.",
+    "Accepted Sailor V2 and Fog-Walking Corpse samples remain unbound until transparent runtime sprite sheets are produced.",
+    "Final redistributable Chinese font and generated-art licensing remain unresolved."
+  ]
+}

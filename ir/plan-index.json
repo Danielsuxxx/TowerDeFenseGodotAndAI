@@ -1,0 +1,148 @@
+{
+  "source": {
+    "mode": "direct_session_injection",
+    "title": "《失控序列：诡秘塔防》策划包（用户于本会话提供 v7 导出路径）",
+    "version_hint": "v7",
+    "immutable": true
+  },
+  "requirements": [
+    {
+      "id": "PLAN-001",
+      "source_ref": "用户会话 / 开发约束：Godot 4.7.1 路径与项目结构",
+      "statement": "使用用户提供的 Godot 4.7.1，并在项目根目录组织 Godot 工程、gamegen-kit、IR、场景、脚本、资源、资产、测试、文档与日志。",
+      "mapping_status": "mapped",
+      "notes": [
+        "已核实实际控制台二进制为 C:\\Godot_v4.7.1-stable_win64.exe\\Godot_v4.7.1-stable_win64_console.exe；版本输出为 4.7.1.stable.official.a13da4feb。"
+      ]
+    },
+    {
+      "id": "PLAN-002",
+      "source_ref": "01_PRODUCT_GDD.md / §1 项目概览、§2 一句话定位",
+      "statement": "制作 PC 键鼠优先的 2D 俯视人物塔防；玩家部署非凡者，通过升序列换取力量并承担疯狂化风险。",
+      "mapping_status": "mapped",
+      "notes": [
+        "首轮测试关卡目标为 4 波。"
+      ]
+    },
+    {
+      "id": "PLAN-003",
+      "source_ref": "01_PRODUCT_GDD.md / §8.1 首轮可玩内容",
+      "statement": "MVP 包含一张雾港外环地图、10 个部署格、2 条敌人路径、1 个基地锚点、5 张初始九序手牌、4 个 P0 系统、4 类普通敌人、1 类疯狂体与 4 波测试敌潮。",
+      "mapping_status": "mapped",
+      "notes": [
+        "首切片地图几何、部署格坐标和两条路线点位已由用户授权 Codex 设计并确认，见 PLAN-014。"
+      ]
+    },
+    {
+      "id": "PLAN-004",
+      "source_ref": "02_P0_SYSTEM_SPEC.md / §1 顶层对局状态机",
+      "statement": "对局状态为 BOOT→PREPARE→COMBAT→WAVE_CLEAR→PREPARE，并通向 VICTORY 或 DEFEAT；准备期与战斗期允许操作不同。",
+      "mapping_status": "mapped",
+      "notes": []
+    },
+    {
+      "id": "PLAN-005",
+      "source_ref": "02_P0_SYSTEM_SPEC.md / §2 P0-01 非凡者部署系统",
+      "statement": "部署只能在准备期进行；要求手牌存在、格位合法未占用、场上未达上限且灵性足够；成功后原子扣费、生成单位、占格、移除手牌并重算协作。",
+      "mapping_status": "mapped",
+      "notes": [
+        "同场单位上限为 8；部署费用和手牌容量见 PLAN-010。"
+      ]
+    },
+    {
+      "id": "PLAN-006",
+      "source_ref": "02_P0_SYSTEM_SPEC.md / §2.4 协作规则",
+      "statement": "协作仅计算上下左右相邻的同途径友方非疯狂单位；首轮仅让具有减速能力的单位获得减速×1.15，且不叠加。",
+      "mapping_status": "mapped",
+      "notes": []
+    },
+    {
+      "id": "PLAN-007",
+      "source_ref": "02_P0_SYSTEM_SPEC.md / §3 P0-02 序列升降系统",
+      "statement": "升序列先校验、扣除灵性、计算目标序列属性，再进行失控判定；稳定则升序列，疯狂则以目标属性转为敌对疯狂体。降序列只在准备期、每次回退一级且返还最近升序列费用的 30%。",
+      "mapping_status": "mapped",
+      "notes": [
+        "9→8、8→7、7→6、6→5 的费用分别为 40、70、110、160。"
+      ]
+    },
+    {
+      "id": "PLAN-008",
+      "source_ref": "02_P0_SYSTEM_SPEC.md / §4 P0-03 失控判定系统",
+      "statement": "失控率由目标序列基础值和每名正交相邻友方非疯狂单位−8%构成，并夹在 5% 至 80% 之间；疯狂体转敌，优先攻击附近友军，无法出售/降序列/招回，可击杀或花费 20 灵性镇压。",
+      "mapping_status": "mapped",
+      "notes": [
+        "判定演出时长为 0.6 秒。"
+      ]
+    },
+    {
+      "id": "PLAN-009",
+      "source_ref": "02_P0_SYSTEM_SPEC.md / §5 P0-04 灵性经济系统",
+      "statement": "灵性是部署、升序列和镇压的共享资源；GameSession 唯一写入当前灵性、累计收入、累计支出；余额不足时操作整体失败且不产生副作用。",
+      "mapping_status": "mapped",
+      "notes": [
+        "初始灵性 100；波次通关奖励 15；卖出返还部署原始费用 50%；镇压符 20。"
+      ]
+    },
+    {
+      "id": "PLAN-010",
+      "source_ref": "03_CONTENT_BALANCE_SPEC.md / §2.1 部署和手牌规则",
+      "statement": "所有九序单位基础部署费用为 30；开局随机抽取 5 张九序卡，手牌容量为 5，波次结束补满。",
+      "mapping_status": "mapped",
+      "notes": [
+        "角色基础属性表标为“建议起步”，在用户确认前不固化到实现资源。"
+      ]
+    },
+    {
+      "id": "PLAN-011",
+      "source_ref": "03_CONTENT_BALANCE_SPEC.md / §7–§9 敌人与首轮波次建议",
+      "statement": "四种普通敌人、Boss 与 W1–W4 敌群构成为灰盒平衡建议；其生命、移动速度、生成间隔、路线分配及最终数值尚未确认。",
+      "mapping_status": "unresolved",
+      "notes": [
+        "不可将建议起步值当作已确认实现数值。"
+      ]
+    },
+    {
+      "id": "PLAN-012",
+      "source_ref": "01_PRODUCT_GDD.md / §8.2 首轮不做",
+      "statement": "首轮不实现自由换位、移动角色、预编队、多类型协作光环、多分支途径、永久养成、多地图、完整多阶段 Boss 或局外成长。",
+      "mapping_status": "mapped",
+      "notes": []
+    },
+    {
+      "id": "PLAN-013",
+      "source_ref": "01_PRODUCT_GDD.md / §9 美术需求；04_ART_ASSET_BRIEFS.md / 全文",
+      "statement": "视觉为低饱和西方魔幻神秘学的 2D 俯视像素风；游戏几何不可由美术图推断，缺图先用登记的占位资源。",
+      "mapping_status": "mapped",
+      "notes": [
+        "正式美术必须沿用已确认的雾港像素风版本。"
+      ]
+    },
+    {
+      "id": "PLAN-014",
+      "source_ref": "用户会话 / 首切片确认（准备期部署灰盒、点击式、地图布局授权、美术质量要求）",
+      "statement": "首切片实现准备期点击式部署灰盒；地图玩法布局由 Codex 设计。项目必须坚持 2D 像素风、优先保障美术质量和风格一致性。",
+      "mapping_status": "mapped",
+      "notes": [
+        "首切片视觉采用项目自制、可替换的像素风灰盒基线；正式生成/绘制资产须先登记并保持统一风格版本。"
+      ]
+    },
+    {
+      "id": "PLAN-015",
+      "source_ref": "用户会话 / 2026-07-30：开始实现和批准",
+      "statement": "用户批准将 P0 的建议起步数值、四波敌潮和已确认样张风格投入实现；原始策划未提供的敌人生命、移动速度、出场间隔、攻击距离像素换算和锚点完整度，允许作为首轮灰盒暂定参数登记、实现并通过试玩调整。",
+      "mapping_status": "mapped",
+      "notes": [
+        "这些新增精确数值是可调实现参数，不是对原始 GDD 的反向声称。",
+        "生成美术的原始来源许可仍需单独审查；开发期字体将替换为具有可审计开源发行许可的字体。"
+      ]
+    }
+  ],
+  "non_goals": [
+    "不把用户提供的策划正文复制入项目；IR 只保存可追溯映射。",
+    "不把标为“建议起步”的角色与敌人数值视为已确认。",
+    "当前部署切片不擅自扩展战斗、波次、升降序列或疯狂化实现。"
+  ],
+  "open_questions": [
+    "UNRESOLVED: 正式角色战斗精灵、卡牌头像、UI 图标和动画仍需按已批准风格生产并验收；现有水手与雾行尸样张只作为风格参考。"
+  ]
+}

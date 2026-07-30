@@ -1,0 +1,20 @@
+; Engine configuration file.
+; Edit this file in Godot rather than manually when possible.
+config_version=5
+
+[application]
+config/name="TD AI Dev Kit Starter"
+run/main_scene="res://scenes/main.tscn"
+
+[autoload]
+GameSession="*res://scripts/game_session.gd"
+
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=540
+window/size/window_width_override=960
+window/size/window_height_override=540
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

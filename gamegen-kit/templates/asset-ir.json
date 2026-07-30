@@ -1,0 +1,47 @@
+{
+  "style": {"source_refs": ["PLAN-001"], "text_direction": "模板视觉方向；实际方向必须来自用户会话。"},
+  "style_revision": "template-r1",
+  "moodboard_refs": ["templates/style-rules.json"],
+  "render_rules": {"scene_visual_only": true, "gameplay_geometry_from_ir_only": true},
+  "assets": [
+    {
+      "id": "ASSET-PLACEHOLDER-001",
+      "source_refs": ["PLAN-001"],
+      "type": "placeholder",
+      "role": "统一缺图占位资源",
+      "dimensions": {"width": 64, "height": 64},
+      "transparent_background": true,
+      "states": ["default"],
+      "layer": "debug_placeholder",
+      "style_revision": "template-r1",
+      "generation_status": "placeholder",
+      "expected_path": "res://assets/placeholders/missing.png",
+      "dependencies": [],
+      "provenance": {"origin": "kit placeholder policy", "license_status": "to_be_provided_by_target_project", "brief_path": null},
+      "requested_by_task": null,
+      "replaces_placeholder": null,
+      "fillback_binding": null
+    },
+    {
+      "id": "ASSET-ENEMY-SPRITE-001",
+      "source_refs": ["PLAN-001"],
+      "type": "sprite",
+      "role": "敌人精灵（交织示例：实现期发现缺图，已登记请求，等待回填）",
+      "dimensions": {"width": 64, "height": 64},
+      "transparent_background": true,
+      "states": ["idle", "hit"],
+      "layer": "unit",
+      "style_revision": "template-r1",
+      "generation_status": "planned",
+      "expected_path": "res://assets/sprites/enemy_001.png",
+      "dependencies": [],
+      "provenance": {"origin": "host image generation", "license_status": "UNRESOLVED", "brief_path": "prompts/image-generation-brief.md"},
+      "requested_by_task": "fixed_enemy_route",
+      "replaces_placeholder": "ASSET-PLACEHOLDER-001",
+      "fillback_binding": "BIND-ENEMY-VISUAL"
+    }
+  ],
+  "scene_visuals": [],
+  "placeholder_policy": {"fallback_asset_id": "ASSET-PLACEHOLDER-001", "no_missing_assets": true},
+  "open_questions": ["UNRESOLVED: 真实视觉方向必须由用户会话策划确认。"]
+}

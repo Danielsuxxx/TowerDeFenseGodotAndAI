@@ -1,0 +1,494 @@
+{
+  "source_refs": [
+    "PLAN-001",
+    "PLAN-002",
+    "PLAN-003",
+    "PLAN-004",
+    "PLAN-005",
+    "PLAN-006",
+    "PLAN-007",
+    "PLAN-008",
+    "PLAN-009",
+    "PLAN-010",
+    "PLAN-011",
+    "PLAN-012",
+    "PLAN-013",
+    "PLAN-014",
+    "PLAN-015"
+  ],
+  "scope": {
+    "id": "SCOPE-P0-FOUNDATION",
+    "source_refs": [
+      "PLAN-001",
+      "PLAN-002",
+      "PLAN-003",
+      "PLAN-012",
+      "PLAN-014"
+    ],
+    "name": "P0 灰盒工程基础与首个可验证部署切片",
+    "rules": [
+      "第一实现切片覆盖 BOOT→PREPARE、手牌选择、灵性、点击式部署格合法性、部署原子性与可观察反馈。",
+      "战斗、波次、攻击、升降序列与疯狂化保留为已映射但不在首切片实现范围。",
+      "首切片以可替换的项目自制像素风灰盒建立视觉层级、低饱和色板和读图规则；不将灰盒视觉当作正式美术资产。"
+    ]
+  },
+  "map": {
+    "id": "MAP-FOG-HARBOR-OUTER",
+    "source_refs": [
+      "PLAN-003",
+      "PLAN-013",
+      "PLAN-014"
+    ],
+    "rules": [
+      "地图逻辑画布固定为 1280×720；10 个合法部署格、2 条敌人路径和 1 个基地锚点由此 IR 明确指定。",
+      "路线 A: (70,190)→(175,190)→(250,260)→(390,260)→(470,185)→(590,185)→(675,280)→(840,280)→(930,360)。",
+      "路线 B: (70,530)→(175,530)→(250,460)→(390,460)→(470,535)→(590,535)→(675,440)→(840,440)→(930,360)。",
+      "部署格中心： (200,320),(350,320),(500,320),(650,320),(800,320),(200,400),(350,400),(500,400),(650,400),(800,400)。",
+      "基地锚点中心为 (930,360)。路线、格位与基地均为玩法几何；背景和氛围美术不得修改这些语义。"
+    ],
+    "values": {
+      "logical_canvas": {
+        "width": 1280,
+        "height": 720
+      },
+      "slot_count": 10,
+      "slots": [
+        {
+          "id": "SLOT-01",
+          "center": {
+            "x": 200,
+            "y": 320
+          },
+          "legal": true
+        },
+        {
+          "id": "SLOT-02",
+          "center": {
+            "x": 350,
+            "y": 320
+          },
+          "legal": true
+        },
+        {
+          "id": "SLOT-03",
+          "center": {
+            "x": 500,
+            "y": 320
+          },
+          "legal": true
+        },
+        {
+          "id": "SLOT-04",
+          "center": {
+            "x": 650,
+            "y": 320
+          },
+          "legal": true
+        },
+        {
+          "id": "SLOT-05",
+          "center": {
+            "x": 800,
+            "y": 320
+          },
+          "legal": true
+        },
+        {
+          "id": "SLOT-06",
+          "center": {
+            "x": 200,
+            "y": 400
+          },
+          "legal": true
+        },
+        {
+          "id": "SLOT-07",
+          "center": {
+            "x": 350,
+            "y": 400
+          },
+          "legal": true
+        },
+        {
+          "id": "SLOT-08",
+          "center": {
+            "x": 500,
+            "y": 400
+          },
+          "legal": true
+        },
+        {
+          "id": "SLOT-09",
+          "center": {
+            "x": 650,
+            "y": 400
+          },
+          "legal": true
+        },
+        {
+          "id": "SLOT-10",
+          "center": {
+            "x": 800,
+            "y": 400
+          },
+          "legal": true
+        }
+      ],
+      "enemy_paths": 2,
+      "anchor": {
+        "x": 930,
+        "y": 360
+      },
+      "geometry_status": "confirmed_for_first_slice"
+    }
+  },
+  "economy": [
+    {
+      "id": "ECONOMY-SPIRIT",
+      "source_refs": [
+        "PLAN-009",
+        "PLAN-010"
+      ],
+      "name": "灵性经济",
+      "values": {
+        "initial_spirit": 100,
+        "deploy_cost_s9": 30,
+        "wave_clear_reward": 15,
+        "sell_refund_ratio": 0.5,
+        "suppression_cost": 20
+      },
+      "rules": [
+        "GameSession 是 current_spirit、total_earned、total_spent 和 wave 的唯一权威写入者。",
+        "所有余额不足操作必须原子失败。"
+      ]
+    }
+  ],
+  "towers": [
+    {
+      "id": "TOWER-SAILOR-S9",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-010"
+      ],
+      "name": "水手（九序）",
+      "values": {
+        "pathway": "hermit",
+        "implementation_stat_status": "user_approved_provisional",
+        "attack": 18,
+        "range_tiles": 1.2,
+        "attacks_per_second": 0.85
+      },
+      "notes": [
+        "基础属性为建议起步，未授权固化。"
+      ]
+    },
+    {
+      "id": "TOWER-MINDREADER-S9",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-010"
+      ],
+      "name": "读心者（九序）",
+      "values": {
+        "pathway": "hermit",
+        "implementation_stat_status": "user_approved_provisional",
+        "attack": 14,
+        "range_tiles": 3.0,
+        "attacks_per_second": 0.75
+      },
+      "notes": [
+        "基础属性为建议起步，未授权固化。"
+      ]
+    },
+    {
+      "id": "TOWER-HUNTER-S9",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-010"
+      ],
+      "name": "猎人（九序）",
+      "values": {
+        "pathway": "hunter",
+        "implementation_stat_status": "user_approved_provisional",
+        "attack": 28,
+        "range_tiles": 3.5,
+        "attacks_per_second": 0.6
+      },
+      "notes": [
+        "基础属性为建议起步，未授权固化。"
+      ]
+    },
+    {
+      "id": "TOWER-JUDGE-S9",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-010"
+      ],
+      "name": "审判者（九序）",
+      "values": {
+        "pathway": "judge",
+        "implementation_stat_status": "user_approved_provisional",
+        "attack": 20,
+        "range_tiles": 2.5,
+        "attacks_per_second": 0.7
+      },
+      "notes": [
+        "基础属性为建议起步，未授权固化。"
+      ]
+    },
+    {
+      "id": "TOWER-DIVINER-S9",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-010"
+      ],
+      "name": "占卜家（九序）",
+      "values": {
+        "pathway": "diviner",
+        "implementation_stat_status": "user_approved_provisional",
+        "attack": 16,
+        "range_tiles": 3.0,
+        "attacks_per_second": 0.8
+      },
+      "notes": [
+        "基础属性为建议起步，未授权固化。"
+      ]
+    }
+  ],
+  "enemies": [
+    {
+      "id": "ENEMY-FOG-ZOMBIE",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-011"
+      ],
+      "name": "雾行尸群",
+      "values": {
+        "implementation_stat_status": "user_approved_provisional",
+        "max_health": 72,
+        "move_speed_pixels_per_second": 44,
+        "spirit_reward": 5
+      }
+    },
+    {
+      "id": "ENEMY-MIRROR-WRAITH",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-011"
+      ],
+      "name": "镜中灵体",
+      "values": {
+        "implementation_stat_status": "user_approved_provisional",
+        "max_health": 108,
+        "move_speed_pixels_per_second": 58,
+        "spirit_reward": 8
+      }
+    },
+    {
+      "id": "ENEMY-IRON-ABOMINATION",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-011"
+      ],
+      "name": "铁皮亵渎者",
+      "values": {
+        "implementation_stat_status": "user_approved_provisional",
+        "max_health": 240,
+        "move_speed_pixels_per_second": 30,
+        "spirit_reward": 15
+      }
+    },
+    {
+      "id": "ENEMY-CORRUPTION-PREACHER",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-011"
+      ],
+      "name": "污染传教士",
+      "values": {
+        "implementation_stat_status": "user_approved_provisional",
+        "max_health": 180,
+        "move_speed_pixels_per_second": 38,
+        "spirit_reward": 20
+      }
+    },
+    {
+      "id": "ENEMY-RITUAL-BERSERKER",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-011",
+        "PLAN-015"
+      ],
+      "name": "仪式狂战士",
+      "values": {
+        "implementation_stat_status": "user_approved_provisional",
+        "max_health": 620,
+        "move_speed_pixels_per_second": 34,
+        "spirit_reward": 50
+      }
+    },
+    {
+      "id": "ENEMY-MADNESS-UNIT",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-008"
+      ],
+      "name": "疯狂体",
+      "values": {
+        "faction": "enemy",
+        "stat_retention_ratio": 1.0,
+        "suppression_cost": 20
+      },
+      "rules": [
+        "优先攻击附近友军；无友军时朝基地推进。",
+        "不可出售、降序列或招回。"
+      ]
+    }
+  ],
+  "waves": [
+    {
+      "id": "WAVE-FLOW",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-004",
+        "PLAN-009",
+        "PLAN-011"
+      ],
+      "rules": [
+        "波次结束仅在停止生成且场上敌人清空时成立。",
+        "每波结算奖励只允许一次；结束后补牌至容量 5。",
+        "W1–W4 构成可作为后续灰盒候选，但在确认敌人战斗参数和地图前不实现。"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "EVENT-DEPLOY-REQUEST",
+      "source_refs": [
+        "PLAN-004",
+        "PLAN-005",
+        "PLAN-009",
+        "PLAN-014"
+      ],
+      "rules": [
+        "PREPARE 中的部署请求必须返回唯一成功单位或失败原因。",
+        "成功路径顺序：验证→扣费→生成→占格→移除手牌→重算协作。",
+        "Click a hand card to select it; click a legal slot to submit its deployment request."
+      ]
+    },
+    {
+      "id": "EVENT-PROMOTION",
+      "source_refs": [
+        "PLAN-007",
+        "PLAN-008",
+        "PLAN-009"
+      ],
+      "rules": [
+        "升序列遵循先扣费后失控判定；稳定与疯狂结果互斥。"
+      ]
+    },
+    {
+      "id": "EVENT-ENEMY-SETTLEMENT",
+      "source_refs": [
+        "PLAN-009",
+        "PLAN-011"
+      ],
+      "rules": [
+        "敌人死亡与抵达锚点互斥且幂等；掉落只结算一次。"
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-GAME-SESSION",
+      "source_refs": [
+        "PLAN-004",
+        "PLAN-009"
+      ],
+      "rules": [
+        "GameSession 是灵性、生命和波次的唯一权威写入者。"
+      ]
+    },
+    {
+      "id": "INV-BUILD-SLOT",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-005"
+      ],
+      "rules": [
+        "每个 BuildSlot 同一时刻最多容纳一座友方单位。"
+      ]
+    },
+    {
+      "id": "INV-DEPLOY-ATOMIC",
+      "source_refs": [
+        "PLAN-005",
+        "PLAN-009"
+      ],
+      "rules": [
+        "任何 BuildSlot 部署前置条件不满足时，灵性、手牌、格位和运行时单位均不改变。"
+      ]
+    },
+    {
+      "id": "INV-ENEMY-SETTLEMENT",
+      "source_refs": [
+        "PLAN-009",
+        "PLAN-011"
+      ],
+      "rules": [
+        "敌人死亡与抵达核心必须互斥且幂等。"
+      ]
+    },
+    {
+      "id": "INV-WAVE-END",
+      "source_refs": [
+        "PLAN-004",
+        "PLAN-009"
+      ],
+      "rules": [
+        "波次结束必须同时满足停止生成且场上敌人清空。"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "UNRESOLVED-MAP-GEOMETRY",
+      "source_refs": [
+        "PLAN-003"
+      ],
+      "rules": [
+        "First-slice map geometry is confirmed in gameplay-ir.map. Detailed art collision/occlusion layout remains deferred until the art production pass."
+      ]
+    },
+    {
+      "id": "UNRESOLVED-INPUT-MODE",
+      "source_refs": [
+        "PLAN-005"
+      ],
+      "rules": [
+        "First-slice build input is confirmed: click a card in the hand panel, then click a BuildSlot."
+      ]
+    },
+    {
+      "id": "UNRESOLVED-COMBAT-STATS",
+      "source_refs": [
+        "PLAN-010",
+        "PLAN-011"
+      ],
+      "rules": [
+        "标为建议起步的卡牌、敌人、波次平衡数值不能在未确认时进入正式资源。"
+      ]
+    }
+  ],
+  "non_goals": [
+    {
+      "id": "NON-GOAL-P0-FOUNDATION",
+      "source_refs": [
+        "PLAN-012"
+      ],
+      "rules": [
+        "首个部署切片不实现移动、自由换位、预编队、跨途径协作、局外成长或完整 Boss 多阶段。"
+      ]
+    }
+  ]
+}

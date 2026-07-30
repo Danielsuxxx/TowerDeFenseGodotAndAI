@@ -1,0 +1,307 @@
+{
+  "style": {
+    "source_refs": [
+      "PLAN-013",
+      "PLAN-014"
+    ],
+    "text_direction": "2D top-down pixel-art dark fantasy: rain-soaked fog harbor, Victorian steampunk details, occult atmosphere, readable tower-defense battlefield hierarchy. This is a visual sample direction extracted from the confirmed design, not gameplay geometry."
+  },
+  "style_revision": "fog-harbor-sample-r1",
+  "moodboard_refs": [
+    "resources/style/style-rules.json"
+  ],
+  "render_rules": {
+    "scene_visual_only": true,
+    "gameplay_geometry_from_ir_only": true
+  },
+  "assets": [
+    {
+      "id": "ASSET-PLACEHOLDER-DEBUG",
+      "source_refs": [
+        "PLAN-013",
+        "PLAN-014"
+      ],
+      "type": "placeholder",
+      "role": "首个部署切片的统一项目自制像素风占位视觉；由 BattlefieldRenderer/HudRenderer 绘制，不依赖未登记外部贴图。",
+      "dimensions": {
+        "width": 48,
+        "height": 48
+      },
+      "transparent_background": true,
+      "states": [
+        "default",
+        "selected",
+        "occupied",
+        "illegal"
+      ],
+      "layer": "debug_placeholder",
+      "style_revision": "fog-harbor-sample-r1",
+      "generation_status": "placeholder",
+      "expected_path": "res://assets/placeholders/debug_placeholder.svg",
+      "dependencies": [],
+      "provenance": {
+        "origin": "project placeholder policy",
+        "license_status": "project-authored placeholder",
+        "brief_path": null
+      },
+      "requested_by_task": null,
+      "replaces_placeholder": null,
+      "fillback_binding": null
+    },
+    {
+      "id": "ASSET-MAP-FOG-HARBOR-SAMPLE",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-013",
+        "PLAN-014"
+      ],
+      "type": "scene_visual",
+      "role": "Accepted fog-harbor visual-direction source. Contains no gameplay geometry and is not loaded directly at runtime.",
+      "dimensions": {
+        "width": 5504,
+        "height": 3072
+      },
+      "transparent_background": false,
+      "states": [
+        "default"
+      ],
+      "layer": "background",
+      "style_revision": "fog-harbor-sample-r1",
+      "generation_status": "accepted",
+      "expected_path": "res://assets/generated/style_samples/fog_harbor_map_sample.png",
+      "dependencies": [],
+      "provenance": {
+        "origin": "user-provided generated image uploaded in current Codex conversation",
+        "license_status": "UNRESOLVED: user must confirm source tool terms and ownership before final release binding",
+        "brief_path": "docs/assets/briefs/fog-harbor-map-sample.md"
+      },
+      "requested_by_task": "asset_request",
+      "replaces_placeholder": null,
+      "fillback_binding": null
+    },
+    {
+      "id": "ASSET-SAMPLE-SAILOR",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-013",
+        "PLAN-014"
+      ],
+      "type": "sprite",
+      "role": "Moodboard candidate: Sailor friendly-unit visual sample, not a runtime sprite.",
+      "dimensions": {
+        "width": 1376,
+        "height": 768
+      },
+      "transparent_background": false,
+      "states": [
+        "default"
+      ],
+      "layer": "unit",
+      "style_revision": "fog-harbor-sample-r1",
+      "generation_status": "needs_review",
+      "expected_path": "res://assets/generated/style_samples/sailor_sample.png",
+      "dependencies": [],
+      "provenance": {
+        "origin": "WeGame gemini-3-pro-image-preview; first generated candidate",
+        "license_status": "UNRESOLVED: source model/tool terms require release review",
+        "brief_path": "docs/assets/briefs/sailor-sample.md"
+      },
+      "requested_by_task": "asset_request",
+      "replaces_placeholder": null,
+      "fillback_binding": null
+    },
+    {
+      "id": "ASSET-UI-FONT-SIMHEI-DEV",
+      "source_refs": [
+        "PLAN-014"
+      ],
+      "type": "ui",
+      "role": "开发期 UI 中文字体；用于 HUD 可读性验证，不代表最终可再发行字体。",
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
+      "transparent_background": true,
+      "states": [
+        "regular"
+      ],
+      "layer": "ui_text",
+      "style_revision": "fog-harbor-sample-r1",
+      "generation_status": "accepted",
+      "expected_path": "res://assets/ui/fonts/simhei-dev.ttf",
+      "dependencies": [],
+      "provenance": {
+        "origin": "local Windows font installation: C:\\Windows\\Fonts\\simhei.ttf; copied for development validation",
+        "license_status": "UNRESOLVED: must not be assumed redistributable for a final build",
+        "brief_path": null
+      },
+      "requested_by_task": null,
+      "replaces_placeholder": null,
+      "fillback_binding": null
+    },
+    {
+      "id": "ASSET-SAMPLE-FOG-ZOMBIE",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-011",
+        "PLAN-013",
+        "PLAN-014"
+      ],
+      "type": "sprite",
+      "role": "Accepted fog-walking corpse visual-direction sample; not a transparent runtime sprite sheet.",
+      "dimensions": {
+        "width": 1376,
+        "height": 768
+      },
+      "transparent_background": false,
+      "states": [
+        "default"
+      ],
+      "layer": "unit",
+      "style_revision": "fog-harbor-sample-r1",
+      "generation_status": "accepted",
+      "expected_path": "res://assets/generated/style_samples/fog_zombie_sample.png",
+      "dependencies": [
+        "ASSET-MAP-FOG-HARBOR-SAMPLE",
+        "ASSET-SAMPLE-SAILOR-V2"
+      ],
+      "provenance": {
+        "origin": "WeGame gemini-3-pro-image-preview using map and revised Sailor as style references",
+        "license_status": "UNRESOLVED: source model/tool terms require release review",
+        "brief_path": "docs/assets/briefs/fog-zombie-sample.md"
+      },
+      "requested_by_task": "asset_request",
+      "replaces_placeholder": null,
+      "fillback_binding": null
+    },
+    {
+      "id": "ASSET-SAMPLE-SAILOR-V2",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-013",
+        "PLAN-014"
+      ],
+      "type": "sprite",
+      "role": "Accepted Sailor visual-direction sample using the map as a style reference; selected over the first candidate, but not a transparent runtime sprite sheet.",
+      "dimensions": {
+        "width": 1376,
+        "height": 768
+      },
+      "transparent_background": false,
+      "states": [
+        "default"
+      ],
+      "layer": "unit",
+      "style_revision": "fog-harbor-sample-r1",
+      "generation_status": "accepted",
+      "expected_path": "res://assets/generated/style_samples/sailor_sample_v2.png",
+      "dependencies": [
+        "ASSET-MAP-FOG-HARBOR-SAMPLE"
+      ],
+      "provenance": {
+        "origin": "WeGame gemini-3-pro-image-preview using user-provided map as a style reference",
+        "license_status": "UNRESOLVED: source model/tool terms require release review",
+        "brief_path": "docs/assets/briefs/sailor-sample.md"
+      },
+      "requested_by_task": "asset_request",
+      "replaces_placeholder": null,
+      "fillback_binding": null
+    },
+    {
+      "id": "ASSET-MAP-FOG-HARBOR-RUNTIME",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-013",
+        "PLAN-014"
+      ],
+      "type": "scene_visual",
+      "role": "Accepted 1280×720 nearest-neighbor runtime derivative used behind code-defined routes, slots, units and anchor.",
+      "dimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "transparent_background": false,
+      "states": [
+        "default"
+      ],
+      "layer": "background",
+      "style_revision": "fog-harbor-sample-r1",
+      "generation_status": "accepted",
+      "expected_path": "res://assets/generated/runtime/fog_harbor_outer_1280x720.png",
+      "dependencies": [
+        "ASSET-MAP-FOG-HARBOR-SAMPLE"
+      ],
+      "provenance": {
+        "origin": "Centered 16:9 crop and nearest-neighbor resize from ASSET-MAP-FOG-HARBOR-SAMPLE",
+        "license_status": "UNRESOLVED: source image tool terms and ownership require release review",
+        "brief_path": "docs/assets/briefs/fog-harbor-map-sample.md"
+      },
+      "requested_by_task": "asset_fillback",
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "fillback_binding": "BIND-MAP-BACKGROUND"
+    },
+    {
+      "id": "ASSET-UI-FONT-NOTO-SANS-CJK-SC",
+      "source_refs": ["PLAN-015"],
+      "type": "ui",
+      "role": "可再发行的开发期与运行时中文 UI 字体；随附 OFL-1.1 许可文本。",
+      "dimensions": {"width": 1, "height": 1},
+      "transparent_background": true,
+      "states": ["regular"],
+      "layer": "ui_text",
+      "style_revision": "fog-harbor-sample-r1",
+      "generation_status": "accepted",
+      "expected_path": "res://assets/ui/fonts/NotoSansSC-wght.ttf",
+      "dependencies": [],
+      "provenance": {
+        "origin": "Google Fonts official repository; Noto Sans SC variable TTF",
+        "license_status": "SIL Open Font License 1.1; license text bundled at res://assets/ui/fonts/OFL-1.1-NotoSansCJK.txt",
+        "brief_path": null
+      },
+      "requested_by_task": "PLAN-015",
+      "replaces_placeholder": "ASSET-UI-FONT-SIMHEI-DEV",
+      "fillback_binding": "BIND-UI-FONT"
+    },
+    {
+      "id": "ASSET-SAILOR-RUNTIME-SHEET",
+      "source_refs": ["PLAN-013", "PLAN-014", "PLAN-015"],
+      "type": "sprite_sheet",
+      "role": "水手四方向 4×4 运行时精灵表；当前已抠图，待在下一视觉接入切片配置帧切换。",
+      "dimensions": {"width": 1254, "height": 1254},
+      "transparent_background": true,
+      "states": ["down", "left", "right", "up"],
+      "layer": "unit",
+      "style_revision": "fog-harbor-sample-r1",
+      "generation_status": "accepted",
+      "expected_path": "res://assets/generated/runtime/sailor_sheet_4x4.png",
+      "dependencies": ["ASSET-SAMPLE-SAILOR-V2"],
+      "provenance": {
+        "origin": "OpenAI image generation in this Codex task; chroma-key source retained at res://assets/generated/runtime/sailor_sheet_chromakey_source.png",
+        "license_status": "UNRESOLVED: generated-art distribution terms and ownership still require release review",
+        "brief_path": null
+      },
+      "requested_by_task": "PLAN-015",
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "fillback_binding": "BIND-SAILOR-SPRITE-SHEET"
+    }
+  ],
+  "scene_visuals": [
+    {
+      "asset_id": "ASSET-MAP-FOG-HARBOR-RUNTIME",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-013",
+        "PLAN-014"
+      ]
+    }
+  ],
+  "placeholder_policy": {
+    "fallback_asset_id": "ASSET-PLACEHOLDER-DEBUG",
+    "no_missing_assets": true
+  },
+  "open_questions": [
+    "The fog-harbor style direction and three preferred samples are user-approved.",
+    "Sailor V2 and Fog-Walking Corpse remain moodboard references until transparent runtime sprite sheets are produced.",
+    "Release licensing for the generated source art and development Chinese font remains unresolved."
+  ]
+}

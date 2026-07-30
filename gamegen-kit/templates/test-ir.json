@@ -1,0 +1,24 @@
+{
+  "source_refs": ["PLAN-001"],
+  "normal_loop": [
+    {"id": "TEST-NORMAL-BUILD", "source_refs": ["PLAN-001"], "action": "build_tower", "expected": "建造请求产生唯一、可观察结果。"},
+    {"id": "TEST-NORMAL-WAVE", "source_refs": ["PLAN-001"], "action": "start_wave", "expected": "已确认波次开始生成。"},
+    {"id": "TEST-NORMAL-MOVE", "source_refs": ["PLAN-001"], "action": "enemy_moves", "expected": "敌人按已确认路径策略移动。"},
+    {"id": "TEST-NORMAL-COMBAT", "source_refs": ["PLAN-001"], "action": "attack_or_leak", "expected": "攻击或漏怪事件只结算一次。"},
+    {"id": "TEST-NORMAL-RESOLVE", "source_refs": ["PLAN-001"], "action": "wave_resolves", "expected": "仅在停止生成且场上敌人清空后结算。"}
+  ],
+  "edge_cases": [
+    {"id": "TEST-EDGE-GOLD", "source_refs": ["PLAN-001"], "action": "insufficient_currency", "expected": "金币不足不能产生非法建造。"},
+    {"id": "TEST-EDGE-SLOT", "source_refs": ["PLAN-001"], "action": "occupied_or_illegal_slot", "expected": "非法或已占用格不能重复建造。"},
+    {"id": "TEST-EDGE-TARGET", "source_refs": ["PLAN-001"], "action": "invalid_target", "expected": "失效目标不再被攻击或结算。"},
+    {"id": "TEST-EDGE-BASE", "source_refs": ["PLAN-001"], "action": "base_destroyed", "expected": "基地受击遵循已确认局面规则。"}
+  ],
+  "restart_cleanup": [
+    {"id": "TEST-RESTART-RUNTIME", "source_refs": ["PLAN-001"], "action": "runtime_nodes_cleared", "expected": "敌人与投射物运行时节点被清理。"},
+    {"id": "TEST-RESTART-SESSION", "source_refs": ["PLAN-001"], "action": "session_reset", "expected": "GameSession 状态回到确认的初始值。"},
+    {"id": "TEST-RESTART-HUD", "source_refs": ["PLAN-001"], "action": "ui_consistent", "expected": "HUD 与会话状态一致。"}
+  ],
+  "observables": ["HUD 状态", "领域事件日志", "运行时容器计数"],
+  "evidence_required": ["静态 IR 校验日志", "Godot 运行日志或人工走查记录"],
+  "blocked_conditions": ["没有 Godot 二进制时仅能记录静态验证。"]
+}

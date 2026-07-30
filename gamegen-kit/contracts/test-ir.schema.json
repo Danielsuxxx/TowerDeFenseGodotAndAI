@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TestIR",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_refs", "normal_loop", "edge_cases", "restart_cleanup", "observables", "evidence_required", "blocked_conditions"],
+  "$defs": {
+    "planRefs": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^PLAN-[0-9]{3,}$"}},
+    "case": {"type": "object", "additionalProperties": false, "required": ["id", "source_refs", "action", "expected"], "properties": {"id": {"type": "string"}, "source_refs": {"$ref": "#/$defs/planRefs"}, "action": {"type": "string"}, "expected": {"type": "string"}, "evidence": {"type": "string"}}}
+  },
+  "properties": {
+    "source_refs": {"$ref": "#/$defs/planRefs"},
+    "normal_loop": {"type": "array", "minItems": 5, "items": {"$ref": "#/$defs/case"}},
+    "edge_cases": {"type": "array", "minItems": 4, "items": {"$ref": "#/$defs/case"}},
+    "restart_cleanup": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/case"}},
+    "observables": {"type": "array", "items": {"type": "string"}},
+    "evidence_required": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "blocked_conditions": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "scene_id": "SCENE-MAIN-001",
+  "source_refs": ["PLAN-001"],
+  "engine": {"family": "Godot 4.x", "version": "UNRESOLVED: lock target Godot patch before implementation", "evidence_refs": ["knowledge/godot-source-manifest.yaml"]},
+  "root": {"name": "Main", "type": "Node2D"},
+  "nodes": [
+    {"path": "World", "type": "Node2D", "role": "world root", "source_refs": ["PLAN-001"]},
+    {"path": "World/RuntimeEnemies", "type": "Node2D", "role": "runtime enemy container", "source_refs": ["PLAN-001"]},
+    {"path": "World/RuntimeProjectiles", "type": "Node2D", "role": "runtime projectile container", "source_refs": ["PLAN-001"]}
+  ],
+  "path_strategy": {"kind": "fixed_waypoints", "rationale": "模板只验证固定路径策略字段；真实策略须来自确认策划。", "source_refs": ["PLAN-001"], "evidence_refs": ["knowledge/godot-wiki/03-pathfinding-and-navigation.md"]},
+  "runtime_containers": ["World/RuntimeEnemies", "World/RuntimeProjectiles"],
+  "runtime_instances": [
+    {"gameplay_object_id": "ENEMY-001", "source_refs": ["PLAN-001"], "packed_scene": "res://scenes/enemy.tscn", "runtime_container": "World/RuntimeEnemies", "initialization_source": "gameplay-ir.json: enemies[ENEMY-001]"}
+  ],
+  "events": [
+    {"name": "enemy_settled", "emitter": "Enemy", "consumer": "GameSession", "effect": "Apply exactly one death or core-arrival settlement.", "source_refs": ["PLAN-001"]}
+  ],
+  "data_bindings": [{"definition": "gameplay-ir.json", "consumer": "GameSession", "source_refs": ["PLAN-001"]}],
+  "collision_matrix": [{"id": "COLLISION-001", "source_refs": ["PLAN-001"], "layer": "UNRESOLVED", "mask": "UNRESOLVED", "monitoring_expectation": "Confirm once combat requirements are approved."}],
+  "resources": [{"id": "RES-ENEMY-SCENE", "path": "res://scenes/enemy.tscn", "role": "runtime enemy PackedScene", "source_refs": ["PLAN-001"]}],
+  "asset_bindings": [{"asset_id": "ASSET-PLACEHOLDER-001", "consumer": "Enemy visual (placeholder; to be replaced by ASSET-ENEMY-SPRITE-001 on fillback)", "source_refs": ["PLAN-001"]}],
+  "input": [],
+  "debug_views": ["UNRESOLVED: confirm useful debug observables."],
+  "gameplay_mappings": [
+    {"gameplay_object_id": "ENEMY-001", "source_refs": ["PLAN-001"], "projection_type": "scene", "target": "res://scenes/enemy.tscn"},
+    {"gameplay_object_id": "TOWER-001", "source_refs": ["PLAN-001"], "projection_type": "not_applicable", "target": "UNRESOLVED", "reason": "Template does not authorize a concrete tower scene."}
+  ],
+  "implementation_status": "draft",
+  "open_questions": ["UNRESOLVED: replace all template paths and undefined combat layers only after confirmation."]
+}

@@ -1,0 +1,37 @@
+{
+  "source_refs": [
+    "PLAN-013",
+    "PLAN-014"
+  ],
+  "style_revision": "fog-harbor-sample-r1",
+  "text_direction": "2D top-down pixel-art dark fantasy: rain-soaked fog harbor, Victorian steampunk details, occult atmosphere, readable tower-defense battlefield hierarchy. This is a visual sample direction extracted from the confirmed design, not gameplay geometry.",
+  "moodboard_refs": [
+    "docs/assets/briefs/fog-harbor-map-sample.md",
+    "docs/assets/briefs/sailor-sample.md",
+    "docs/assets/briefs/fog-zombie-sample.md"
+  ],
+  "palette": {
+    "primary": [
+      "coal black #101923",
+      "blue gray #263c49",
+      "wet stone #435764",
+      "brass #c59a51",
+      "spirit cyan #69d9dc",
+      "pollution violet-black #351f3d",
+      "danger crimson #d45b66"
+    ],
+    "contrast_rule": "Environment remains low-saturation. Friendly units use readable blue/cyan or pale-gold accents. Enemies use gray-green and violet-black pollution. Reserve crimson/high contrast for danger and madness."
+  },
+  "rendering": {
+    "perspective": "fixed top-down or slight oblique top-down, designed for a 2D tower-defense battlefield",
+    "line_rule": "hard pixel edges, clustered pixels, no anti-aliasing, no painterly brush strokes",
+    "lighting_rule": "cold rainy blue-gray ambient light with sparse warm brass gas lamps; cyan spirit glow is a focal accent",
+    "texture_rule": "limited palette, wet stone reflections, brass patina, gothic masonry and light fog; texture must not obscure units, routes or build slots"
+  },
+  "negative_constraints": [
+    "Do not add text, UI labels, logos, watermarks, characters beyond the requested subject, or third-party intellectual-property elements.",
+    "Do not encode enemy routes, build slots, forbidden cells, collision, navigation, or anchor trigger geometry into generated scene art.",
+    "Do not use anti-aliased illustration, 3D render, anime portrait framing, photorealism, or soft blurred pixel imitation."
+  ],
+  "approval_status": "approved"
+}

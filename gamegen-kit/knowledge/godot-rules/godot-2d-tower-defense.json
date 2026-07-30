@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "godot-2d-tower-defense-rules",
+  "engine": {"target": "Godot 4.x", "source_snapshot": "godot-docs@b4bb59f", "lock_required_before_generation": true},
+  "policy": {
+    "facts_must_be_cited": true,
+    "unknown_api_marker": "NEEDS_API_CHECK",
+    "build_without_playtest_status": "implemented_unverified"
+  },
+  "scene_contract": {
+    "required_runtime_containers": ["Runtime/Enemies", "Runtime/Towers", "Runtime/Projectiles"],
+    "required_system_roles": ["game_session", "wave_director", "map", "hud"],
+    "data_behavior_separation": "Definitions use Resource or data files; node scripts hold runtime state."
+  },
+  "input_contract": {
+    "gameplay_callback": "_unhandled_input",
+    "input_map_required": true,
+    "ui_first": true,
+    "cite": ["godot-wiki/tower-defense-tutorial-index.md#输入"]
+  },
+  "map_contract": {
+    "tilemap_node": "TileMapLayer",
+    "deprecated_node": "TileMap",
+    "coordinate_conversion": ["local_to_map", "map_to_local"],
+    "layer_roles": ["ground", "path_or_obstacle", "build_overlay", "foreground"],
+    "cite": ["godot-api/tower-defense-api-index.md#TileMapLayer"]
+  },
+  "path_contract": {
+    "fixed_route": ["Path2D", "PathFollow2D", "explicit_waypoints"],
+    "dynamic_grid_route": ["AStarGrid2D", "set_point_solid", "update"],
+    "dynamic_navigation": ["NavigationRegion2D", "NavigationAgent2D"],
+    "navigation_agent_rule": "Call get_next_path_position no more than once per physics frame, move parent in game code, and check is_navigation_finished first.",
+    "cite": ["godot-api/tower-defense-api-index.md#AStarGrid2D", "godot-api/tower-defense-api-index.md#NavigationAgent2D"]
+  },
+  "combat_contract": {
+    "range_or_hit_nodes": ["Area2D", "CollisionShape2D"],
+    "must_declare": ["collision_layer", "collision_mask", "monitoring_expectation"],
+    "cite": ["godot-api/tower-defense-api-index.md#Area2D + CollisionShape2D"]
+  },
+  "runtime_contract": {
+    "spawn": "Instantiate explicit PackedScene, add to designated runtime container, then inject data.",
+    "release": "Use lifecycle-safe node release and make settlement idempotent.",
+    "tween": "Create with Node.create_tween or SceneTree.create_tween; never Tween.new.",
+    "timer": "Declare pause and time-scale behavior for wave/attack timers.",
+    "cite": ["godot-api/tower-defense-api-index.md#PackedScene", "godot-api/tower-defense-api-index.md#Tween", "godot-api/tower-defense-api-index.md#Timer"]
+  },
+  "verification_contract": {
+    "required_paths": ["normal_loop", "edge_cases", "restart_cleanup"],
+    "normal_loop": ["build_tower", "start_wave", "enemy_moves", "attack_or_leak", "wave_resolves"],
+    "edge_cases": ["insufficient_currency", "occupied_or_illegal_slot", "invalid_target", "base_destroyed"],
+    "restart_cleanup": ["runtime_nodes_cleared", "session_reset", "ui_consistent"],
+    "cite": ["../../checklists/first-vertical-slice.md"]
+  }
+}

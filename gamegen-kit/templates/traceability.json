@@ -1,0 +1,17 @@
+{
+  "source_mode": "direct_session_injection",
+  "links": [
+    {
+      "plan_refs": ["PLAN-001"],
+      "gameplay_ids": ["SCOPE-001", "MAP-001", "TOWER-001", "ENEMY-001", "WAVE-001", "EVENT-001"],
+      "scene_ids": ["SCENE-MAIN-001"],
+      "asset_ids": ["ASSET-PLACEHOLDER-001"],
+      "test_ids": ["TEST-NORMAL-BUILD", "TEST-NORMAL-WAVE", "TEST-NORMAL-MOVE", "TEST-NORMAL-COMBAT", "TEST-NORMAL-RESOLVE"],
+      "implementation_files": [],
+      "evidence": ["Static template validation: node tools/validate-ir.mjs --kit-root . --ir-dir templates"]
+    }
+  ],
+  "artifacts_without_plan": [
+    {"path": "tools/validate-ir.mjs", "technical_reason": "Kit validator; not a user gameplay artifact."}
+  ]
+}

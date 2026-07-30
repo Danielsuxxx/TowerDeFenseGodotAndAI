@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GodotSceneIR",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scene_id", "source_refs", "engine", "root", "nodes", "path_strategy", "runtime_containers", "runtime_instances", "events", "data_bindings", "collision_matrix", "resources", "asset_bindings", "implementation_status", "open_questions"],
+  "$defs": {
+    "planRefs": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^PLAN-[0-9]{3,}$"}},
+    "mapping": {"type": "object", "additionalProperties": false, "required": ["gameplay_object_id", "source_refs", "projection_type", "target"], "properties": {"gameplay_object_id": {"type": "string"}, "source_refs": {"$ref": "#/$defs/planRefs"}, "projection_type": {"enum": ["scene", "script", "resource", "not_applicable"]}, "target": {"type": "string"}, "reason": {"type": "string"}}}
+  },
+  "properties": {
+    "scene_id": {"type": "string", "minLength": 1},
+    "source_refs": {"$ref": "#/$defs/planRefs"},
+    "engine": {"type": "object", "additionalProperties": false, "required": ["family", "version", "evidence_refs"], "properties": {"family": {"const": "Godot 4.x"}, "version": {"type": "string", "minLength": 1}, "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}}},
+    "root": {"type": "object", "additionalProperties": false, "required": ["name", "type"], "properties": {"name": {"type": "string"}, "type": {"type": "string"}}},
+    "nodes": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["path", "type", "role", "source_refs"], "properties": {"path": {"type": "string"}, "type": {"type": "string"}, "role": {"type": "string"}, "source_refs": {"$ref": "#/$defs/planRefs"}}}},
+    "path_strategy": {"type": "object", "additionalProperties": false, "required": ["kind", "rationale", "source_refs", "evidence_refs"], "properties": {"kind": {"enum": ["fixed_waypoints", "path2d", "astar_grid", "navigation_agent"]}, "rationale": {"type": "string", "minLength": 1}, "source_refs": {"$ref": "#/$defs/planRefs"}, "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "experimental_risk": {"type": "string"}}},
+    "runtime_containers": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "runtime_instances": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["gameplay_object_id", "source_refs", "packed_scene", "runtime_container", "initialization_source"], "properties": {"gameplay_object_id": {"type": "string"}, "source_refs": {"$ref": "#/$defs/planRefs"}, "packed_scene": {"type": "string", "minLength": 1}, "runtime_container": {"type": "string", "minLength": 1}, "initialization_source": {"type": "string", "minLength": 1}}}},
+    "events": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "emitter", "consumer", "effect", "source_refs"], "properties": {"name": {"type": "string"}, "emitter": {"type": "string"}, "consumer": {"type": "string"}, "effect": {"type": "string"}, "source_refs": {"$ref": "#/$defs/planRefs"}}}},
+    "data_bindings": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["definition", "consumer", "source_refs"], "properties": {"definition": {"type": "string"}, "consumer": {"type": "string"}, "source_refs": {"$ref": "#/$defs/planRefs"}}}},
+    "collision_matrix": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "source_refs", "layer", "mask", "monitoring_expectation"], "properties": {"id": {"type": "string"}, "source_refs": {"$ref": "#/$defs/planRefs"}, "layer": {"type": "string"}, "mask": {"type": "string"}, "monitoring_expectation": {"type": "string"}}}},
+    "resources": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "path", "role", "source_refs"], "properties": {"id": {"type": "string"}, "path": {"type": "string"}, "role": {"type": "string"}, "source_refs": {"$ref": "#/$defs/planRefs"}}}},
+    "asset_bindings": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["asset_id", "consumer", "source_refs"], "properties": {"asset_id": {"type": "string"}, "consumer": {"type": "string"}, "source_refs": {"$ref": "#/$defs/planRefs"}}}},
+    "input": {"type": "array", "items": {"type": "object", "required": ["action", "source_refs"], "properties": {"action": {"type": "string"}, "source_refs": {"$ref": "#/$defs/planRefs"}}}},
+    "debug_views": {"type": "array", "items": {"type": "string"}},
+    "gameplay_mappings": {"type": "array", "items": {"$ref": "#/$defs/mapping"}},
+    "implementation_status": {"enum": ["draft", "confirmed", "implemented_unverified", "static_passed", "runtime_verified", "blocked"]},
+    "open_questions": {"type": "array", "items": {"type": "string"}}
+  }
+}

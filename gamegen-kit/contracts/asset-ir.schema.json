@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AssetIR",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["style", "style_revision", "moodboard_refs", "render_rules", "assets", "scene_visuals", "placeholder_policy", "open_questions"],
+  "$defs": {
+    "planRefs": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^PLAN-[0-9]{3,}$"}},
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source_refs", "type", "role", "dimensions", "transparent_background", "states", "layer", "style_revision", "generation_status", "expected_path", "dependencies", "provenance"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "source_refs": {"$ref": "#/$defs/planRefs"},
+        "type": {"enum": ["scene_visual", "sprite", "ui", "fx", "placeholder"]},
+        "role": {"type": "string", "minLength": 1},
+        "dimensions": {"type": "object", "required": ["width", "height"], "properties": {"width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1}}},
+        "transparent_background": {"type": "boolean"},
+        "states": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "layer": {"type": "string", "minLength": 1},
+        "style_revision": {"type": "string", "minLength": 1},
+        "generation_status": {"enum": ["planned", "brief_ready", "generated", "placeholder", "accepted", "needs_review", "blocked"]},
+        "expected_path": {"type": "string", "minLength": 1},
+        "dependencies": {"type": "array", "items": {"type": "string"}},
+        "provenance": {"type": "object", "required": ["origin", "license_status"], "properties": {"origin": {"type": "string"}, "license_status": {"type": "string"}, "brief_path": {"type": ["string", "null"]}}},
+        "requested_by_task": {"type": ["string", "null"], "description": "交织触发：实现期哪个任务类型发起了此资产请求"},
+        "replaces_placeholder": {"type": ["string", "null"], "description": "交织回填：此资产替换了哪个 placeholder asset_id"},
+        "fillback_binding": {"type": ["string", "null"], "description": "交织回填：资产回填后绑定的 scene-ir.asset_bindings 条目标识"}
+      }
+    }
+  },
+  "properties": {
+    "style": {"type": "object", "required": ["source_refs", "text_direction"], "properties": {"source_refs": {"$ref": "#/$defs/planRefs"}, "text_direction": {"type": "string"}}},
+    "style_revision": {"type": "string", "minLength": 1},
+    "moodboard_refs": {"type": "array", "items": {"type": "string"}},
+    "render_rules": {"type": "object"},
+    "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}},
+    "scene_visuals": {"type": "array", "items": {"type": "object", "required": ["asset_id", "source_refs"], "properties": {"asset_id": {"type": "string"}, "source_refs": {"$ref": "#/$defs/planRefs"}}}},
+    "placeholder_policy": {"type": "object", "required": ["fallback_asset_id", "no_missing_assets"], "properties": {"fallback_asset_id": {"type": "string"}, "no_missing_assets": {"const": true}}},
+    "open_questions": {"type": "array", "items": {"type": "string"}}
+  }
+}

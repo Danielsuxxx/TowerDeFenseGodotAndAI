@@ -1,0 +1,39 @@
+kit:
+  id: td-godot-ai-dev-kit
+  version: 0.2.0
+  target_engine: Godot 4.x
+  genre: 2D tower defense
+  language: GDScript
+  principle: "User-session plan is immutable; Canonical JSON IR before implementation"
+roles:
+  - id: orchestrator
+    prompt: prompts/00-orchestrator.md
+  - id: planner
+    prompt: prompts/01-planner.md
+  - id: builder
+    prompt: prompts/02-godot-builder.md
+  - id: verifier
+    prompt: prompts/03-gameplay-qa.md
+required_contracts:
+  - contracts/plan-index.schema.json
+  - contracts/gameplay-ir.schema.json
+  - contracts/scene-ir.schema.json
+  - contracts/asset-ir.schema.json
+  - contracts/test-ir.schema.json
+  - contracts/traceability.schema.json
+  - contracts/style-rules.schema.json
+quality_gates:
+  - read_gate
+  - user_confirmation_gate
+  - plan_traceability
+  - static_ir_validation
+  - runtime_path
+  - reset_path
+  - observable_result
+  - source_provenance
+knowledge_lookup_order:
+  - task_routing
+  - godot_wiki_methodology
+  - godot_api_reference
+  - target_binary_help
+  - validated_experience_record

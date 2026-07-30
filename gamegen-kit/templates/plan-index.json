@@ -1,0 +1,19 @@
+{
+  "source": {
+    "mode": "direct_session_injection",
+    "title": "模板演示会话（替换为本次用户策划标题）",
+    "version_hint": null,
+    "immutable": true
+  },
+  "requirements": [
+    {
+      "id": "PLAN-001",
+      "source_ref": "模板演示会话 / 已确认条目",
+      "statement": "仅用于验证 IR 链路的最小已确认需求；替换时必须忠实对应用户会话原文。",
+      "mapping_status": "mapped",
+      "notes": ["模板不保存或扩写真实策划正文。"]
+    }
+  ],
+  "non_goals": ["模板不会定义真实游戏内容。"],
+  "open_questions": []
+}

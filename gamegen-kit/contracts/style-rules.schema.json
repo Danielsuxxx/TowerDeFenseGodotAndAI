@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StyleRules",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_refs", "style_revision", "text_direction", "moodboard_refs", "palette", "rendering", "negative_constraints", "approval_status"],
+  "properties": {
+    "source_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^PLAN-[0-9]{3,}$"}},
+    "style_revision": {"type": "string", "minLength": 1},
+    "text_direction": {"type": "string", "minLength": 1},
+    "moodboard_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "palette": {"type": "object", "required": ["primary", "contrast_rule"], "properties": {"primary": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "contrast_rule": {"type": "string"}}},
+    "rendering": {"type": "object", "required": ["perspective", "line_rule", "lighting_rule", "texture_rule"], "properties": {"perspective": {"type": "string"}, "line_rule": {"type": "string"}, "lighting_rule": {"type": "string"}, "texture_rule": {"type": "string"}}},
+    "negative_constraints": {"type": "array", "items": {"type": "string"}},
+    "approval_status": {"enum": ["draft", "moodboard_pending", "approved", "superseded"]}
+  }
+}

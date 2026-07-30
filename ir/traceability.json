@@ -1,0 +1,131 @@
+{
+  "source_mode": "direct_session_injection",
+  "links": [
+    {
+      "plan_refs": [
+        "PLAN-001",
+        "PLAN-002",
+        "PLAN-003",
+        "PLAN-004",
+        "PLAN-005",
+        "PLAN-006",
+        "PLAN-007",
+        "PLAN-008",
+        "PLAN-009",
+        "PLAN-010",
+        "PLAN-011",
+        "PLAN-012",
+        "PLAN-013",
+        "PLAN-014"
+      ],
+      "gameplay_ids": [
+        "SCOPE-P0-FOUNDATION",
+        "MAP-FOG-HARBOR-OUTER",
+        "ECONOMY-SPIRIT",
+        "TOWER-SAILOR-S9",
+        "TOWER-MINDREADER-S9",
+        "TOWER-HUNTER-S9",
+        "TOWER-JUDGE-S9",
+        "TOWER-DIVINER-S9",
+        "ENEMY-FOG-ZOMBIE",
+        "ENEMY-MIRROR-WRAITH",
+        "ENEMY-IRON-ABOMINATION",
+        "ENEMY-CORRUPTION-PREACHER",
+        "ENEMY-MADNESS-UNIT",
+        "WAVE-FLOW",
+        "EVENT-DEPLOY-REQUEST",
+        "EVENT-PROMOTION",
+        "EVENT-ENEMY-SETTLEMENT",
+        "INV-GAME-SESSION",
+        "INV-BUILD-SLOT",
+        "INV-DEPLOY-ATOMIC",
+        "INV-ENEMY-SETTLEMENT",
+        "INV-WAVE-END",
+        "UNRESOLVED-MAP-GEOMETRY",
+        "UNRESOLVED-INPUT-MODE",
+        "UNRESOLVED-COMBAT-STATS",
+        "NON-GOAL-P0-FOUNDATION"
+      ],
+      "scene_ids": [
+        "SCENE-MAIN-P0-FOUNDATION"
+      ],
+      "asset_ids": [
+        "ASSET-PLACEHOLDER-DEBUG",
+        "ASSET-MAP-FOG-HARBOR-SAMPLE",
+        "ASSET-SAMPLE-SAILOR",
+        "ASSET-UI-FONT-SIMHEI-DEV",
+        "ASSET-SAMPLE-FOG-ZOMBIE",
+        "ASSET-SAMPLE-SAILOR-V2",
+        "ASSET-MAP-FOG-HARBOR-RUNTIME"
+      ],
+      "test_ids": [
+        "TEST-NORMAL-BOOT-PREPARE",
+        "TEST-NORMAL-DEPLOY",
+        "TEST-NORMAL-COOPERATION",
+        "TEST-NORMAL-WAVE",
+        "TEST-NORMAL-WAVE-RESOLVE",
+        "TEST-EDGE-OCCUPIED-SLOT",
+        "TEST-EDGE-INSUFFICIENT-SPIRIT",
+        "TEST-EDGE-COMBAT-DEPLOY",
+        "TEST-EDGE-MADNESS-RATE",
+        "TEST-RESTART-RUNTIME-CONTAINERS",
+        "TEST-RESTART-SESSION",
+        "TEST-RESTART-HUD"
+      ],
+      "implementation_files": [
+        "project.godot",
+        "scenes/main.tscn",
+        "scripts/main.gd",
+        "scripts/services/game_session.gd",
+        "tests/smoke.gd",
+        "docs/design/pixel-art-style-baseline.md",
+        "assets/ui/fonts/simhei-dev.ttf",
+        "resources/style/style-rules.json",
+        "docs/assets/briefs/fog-harbor-map-sample.md",
+        "docs/assets/briefs/sailor-sample.md",
+        "docs/assets/briefs/fog-zombie-sample.md",
+        "assets/generated/style_samples/fog_harbor_map_sample.png",
+        "assets/generated/style_samples/sailor_sample.png",
+        "assets/generated/style_samples/sailor_sample_v2.png",
+        "assets/generated/style_samples/fog_zombie_sample.png",
+        "assets/generated/runtime/fog_harbor_outer_1280x720.png",
+        "docs/test/slice-02-map-background-report.md"
+      ],
+      "evidence": [
+        "Godot CLI version verified with C:\\Godot_v4.7.1-stable_win64.exe\\Godot_v4.7.1-stable_win64_console.exe --version: 4.7.1.stable.official.a13da4feb.",
+        "No formal Godot project files are created before user confirms the draft IR and first-slice technical choices.",
+        "User confirmed the deployment-only first slice, click-to-deploy interaction, and Codex-authored first-slice map layout; user requires 2D pixel-art quality and consistent style.",
+        "IR validation passed with 3 non-blocking validator keyword warnings; logs/ir-validation-slice-01.log.",
+        "Godot 4.7.1 headless editor import/parse completed without script errors; logs/import-check.log. The copied kit contains gamegen-kit/starter-godot/project.godot, which Godot correctly ignored as a nested project.",
+        "Headless deployment smoke test passed: logs/smoke.log; verifies initial spirit/hand, selected-card requirement, successful 30-spirit deployment, and occupied-slot atomic rejection.",
+        "Headless main scene startup passed: logs/main-headless-smoke.log.",
+        "Manual visual startup check completed using logs/slice-01-visual-check.png: pixel-art graybox displays two lanes, ten deployment slots, anchor, HUD and five-card hand. System-font Chinese glyphs rendered as fallback question marks in this environment; this is a known visual issue for the formal font/UI pass.",
+        "Development Chinese font bound and visually verified: assets/ui/fonts/simhei-dev.ttf. Screenshot logs/slice-01-chinese-font-check.png shows Chinese HUD, cards and anchor text correctly rendered. Final redistribution license remains UNRESOLVED.",
+        "Visual sample generation briefs prepared under style revision fog-harbor-sample-r1. Assets are brief_ready and await generation plus moodboard approval before scene binding.",
+        "User uploaded map style sample. Copied to assets/generated/style_samples/fog_harbor_map_sample.png; PNG RGB 5504x3072, opaque; SHA-256 450330A9EDB3DEE06A06F1FAACEC432B352D53F4A73CD713CD4AF7FBC65CD284. Visual inspection: coherent pixel-art harbor backdrop, clear central space, no UI/path/build-slot geometry.",
+        "WeGame Gemini image generation succeeded via gemini-3-pro-image-preview /chat/completions. First Sailor candidate: sailor_sample.png, 1376x768 RGB, SHA-256 A785A21C80118BD754BBAACB2376E89B8C5356BEC187DCD54C7EDFFBA0C68453; kept as needs_review.",
+        "Revised Sailor candidate generated after tightening top-down camera/face constraints: sailor_sample_v2.png, 1376x768 RGB. Selected as the preferred Sailor moodboard candidate pending user approval.",
+        "Fog-Walking Corpse candidate generated using map and preferred Sailor as style references: fog_zombie_sample.png, 1376x768 RGB, SHA-256 AEA62BC1F2B02CB7E4FDA07A7AF8D079C024947242F29A285FED301A5F1A801F.",
+        "User approved the fog-harbor map, Sailor V2 and Fog-Walking Corpse visual direction in the prior task and confirmed IR/binding reconciliation in the current task. Style approval_status is approved.",
+        "Accepted runtime map derivative created by centered 16:9 crop and nearest-neighbor resize: assets/generated/runtime/fog_harbor_outer_1280x720.png, 1280x720 RGB, SHA-256 8D1581595430C57DCC313BB93620B6693AA38CBEC2BD922F0188F970E0C7F5BC.",
+        "Runtime map background is bound by scripts/main.gd while routes, slots and anchor remain code/IR-defined. Godot import and headless startup evidence: logs/map-background-import-check.log and logs/map-background-smoke.log; visual evidence: logs/slice-02-map-background-preview.png.",
+        "Context recovery used the user-provided v7 source files and the preserved 2026-07-29 task record to restore corrupted Chinese without inventing missing design. IR validation passed with zero warnings: logs/ir-validation-context-recovery.log.",
+        "Post-recovery Godot 4.7.1 validation passed: editor import exit 0, deployment smoke exit 0, main scene headless exit 0. Evidence: logs/context-recovery-import-check.log, logs/context-recovery-smoke.log, logs/context-recovery-main-headless.log."
+      ]
+    }
+  ],
+  "artifacts_without_plan": [
+    {
+      "path": "gamegen-kit/",
+      "technical_reason": "User-provided reusable Godot development kit, copied unchanged into this project."
+    },
+    {
+      "path": "logs/initialization.log",
+      "technical_reason": "Project initialization audit log; no gameplay definition."
+    },
+    {
+      "path": "docs/state/project-state.json",
+      "technical_reason": "Project workflow and engine-lock status record."
+    }
+  ]
+}
