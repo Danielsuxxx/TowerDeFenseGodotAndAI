@@ -27,7 +27,7 @@ const CARD_DEFINITIONS: Array[Dictionary] = [
 		"base_range_tiles": 1.2,
 		"base_attacks_per_second": 0.85,
 		"attack": 18.0,
-		"range_tiles": 1.2,
+		"range_tiles": 1.5,
 		"attacks_per_second": 0.85,
 		"slows": true,
 		"slow_strength": 0.82,

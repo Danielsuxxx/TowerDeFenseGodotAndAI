@@ -4,6 +4,7 @@ class_name MainHudRenderer
 const BattlefieldLayout = preload("res://scripts/config/battlefield_layout.gd")
 const HudLayout = preload("res://scripts/ui/hud_layout.gd")
 const MainUiText = preload("res://scripts/ui/main_ui_text.gd")
+const UnitSpriteLibrary = preload("res://scripts/ui/unit_sprite_library.gd")
 
 func draw(host: Node2D, state: Dictionary) -> void:
 	var session: GameSession = state["session"]
@@ -152,9 +153,14 @@ func _draw_card(host: Node2D, session: GameSession, font: Font, brass_dark: Colo
 	host.draw_rect(rect.grow(3), Color("#0a1016"))
 	host.draw_rect(rect, edge)
 	host.draw_rect(rect.grow(-4), Color("#1b2a31"))
-	host.draw_rect(Rect2(rect.position + Vector2(10, 13), Vector2(50, 64)), card_color.darkened(0.20))
-	host.draw_circle(rect.position + Vector2(35, 36), 14, card_color)
-	host.draw_rect(Rect2(rect.position + Vector2(23, 48), Vector2(24, 20)), card_color.darkened(0.25))
+	var portrait_rect := Rect2(rect.position + Vector2(10, 13), Vector2(50, 64))
+	var portrait := UnitSpriteLibrary.portrait_for_card(String(card["id"]))
+	if portrait != null:
+		host.draw_texture_rect(portrait, portrait_rect, false, Color.WHITE, true)
+	else:
+		host.draw_rect(portrait_rect, card_color.darkened(0.20))
+		host.draw_circle(rect.position + Vector2(35, 36), 14, card_color)
+		host.draw_rect(Rect2(rect.position + Vector2(23, 48), Vector2(24, 20)), card_color.darkened(0.25))
 	host.draw_string(font, rect.position + Vector2(73, 32), String(card["name"]), HORIZONTAL_ALIGNMENT_LEFT, 102, 20, Color("#e6dcc0"))
 	host.draw_string(font, rect.position + Vector2(73, 52), "%s | %s" % [MainUiText.pathway_label(card), MainUiText.sequence_label(card)], HORIZONTAL_ALIGNMENT_LEFT, 110, 13, Color("#9db3b2"))
 	host.draw_string(font, rect.position + Vector2(73, 71), "部署：%d 灵性" % int(card.get("deploy_cost", 30)), HORIZONTAL_ALIGNMENT_LEFT, 108, 13, spirit)

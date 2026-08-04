@@ -19,6 +19,8 @@ func _init() -> void:
 	root.add_child(main)
 	await process_frame
 
+	# 注意：本探针用低血量敌人做"完整四波流程"的结构验证（快速、确定）。
+	# 数值平衡权威是 full_playthrough_probe.gd——它用默认数值模拟真实策略通关。
 	main.enemy_definitions["fog_zombie"] = {
 		"id": "fog_zombie",
 		"max_health": 12.0,

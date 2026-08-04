@@ -32,6 +32,19 @@ const ENEMY_SHEET_PATHS := {
 
 const MADNESS_SHEET := "res://assets/generated/runtime/enemies/madness_unit_sheet.png"
 
+const PORTRAIT_PATHS := {
+	"CARD_SAILOR_S9": "res://assets/generated/runtime/portraits/sailor_portrait.png",
+	"CARD_MINDREADER_S9": "res://assets/generated/runtime/portraits/spectator_portrait.png",
+	"CARD_HUNTER_S9": "res://assets/generated/runtime/portraits/hunter_portrait.png",
+	"CARD_JUDGE_S9": "res://assets/generated/runtime/portraits/arbiter_portrait.png",
+	"CARD_DIVINER_S9": "res://assets/generated/runtime/portraits/seer_portrait.png"
+}
+
+static func portrait_for_card(card_id: String) -> Texture2D:
+	if not PORTRAIT_PATHS.has(card_id):
+		return null
+	return load_sheet(String(PORTRAIT_PATHS[card_id]))
+
 static func sheet_for_enemy(enemy_id: String) -> Texture2D:
 	if enemy_id.begins_with("madness_"):
 		return load_sheet(MADNESS_SHEET)

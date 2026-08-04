@@ -1,0 +1,18 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:110)
+   GDScript backtrace (most recent call first):
+       [0] _capture_async (res://scripts/services/runtime_capture_service.gd:36)
+WARNING: Runtime capture skipped: viewport image was empty.
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _capture_async (res://scripts/services/runtime_capture_service.gd:38)
+PLAYTHROUGH_JSON_BEGIN
+[
+  {"wave": 1, "phase": "WAVE_CLEAR", "deployed": 3, "promoted": 0, "killed": 5, "leaked": 5, "total": 10, "spirit": 50, "anchor": 5, "sim_seconds": 31.75},
+  {"wave": 2, "phase": "DEFEAT", "deployed": 0, "promoted": 0, "killed": 4, "leaked": 5, "total": 10, "spirit": 73, "anchor": 0, "sim_seconds": 32.50}
+]
+PLAYTHROUGH_JSON_END
+PLAYTHROUGH_RESULT: phase=DEFEAT anchor=0/10
+PLAYTHROUGH_NOTE: policy run did not reach victory; tune numbers or policy.

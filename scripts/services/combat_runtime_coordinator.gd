@@ -10,7 +10,7 @@ var on_defeated: Callable
 var on_reached_anchor: Callable
 
 var enemy_definitions := {
-	"fog_zombie": {"id": "fog_zombie", "max_health": 72.0, "move_speed": 44.0, "reward": 5, "color": Color("#9baeb2"), "traits": ["swarm"]},
+	"fog_zombie": {"id": "fog_zombie", "max_health": 52.0, "move_speed": 44.0, "reward": 5, "color": Color("#9baeb2"), "traits": ["swarm"]},
 	"mirror_wraith": {"id": "mirror_wraith", "max_health": 108.0, "move_speed": 58.0, "reward": 8, "color": Color("#b7a9d4"), "traits": ["fast", "control"]},
 	"iron_abomination": {"id": "iron_abomination", "max_health": 240.0, "move_speed": 30.0, "reward": 15, "color": Color("#958a77"), "traits": ["durable"]},
 	"corruption_preacher": {"id": "corruption_preacher", "max_health": 180.0, "move_speed": 38.0, "reward": 20, "color": Color("#9f6174"), "traits": ["control"]},
