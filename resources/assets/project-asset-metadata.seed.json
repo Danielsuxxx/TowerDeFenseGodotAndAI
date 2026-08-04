@@ -18,7 +18,7 @@
       ],
       "style_revision": "occult-card-illustration-r1",
       "source_kind": "atlas",
-      "status": "planned",
+      "status": "needs_review",
       "calibration_refs": [
         "CAL-SLOT-01",
         "CAL-SLOT-02",
@@ -43,7 +43,7 @@
         "cell_width": 96,
         "cell_height": 96,
         "rows": 4,
-        "columns": 4,
+        "columns": 8,
         "margin": 0,
         "padding": 0
       },

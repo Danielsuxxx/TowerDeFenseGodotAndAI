@@ -90,7 +90,22 @@ func _ready() -> void:
 	session.changed.connect(_on_session_changed)
 	_create_slots()
 	queue_redraw()
+	_apply_demo_board_if_requested()
 	runtime_capture_service.request_startup_capture(self, get_viewport())
+
+func _apply_demo_board_if_requested() -> void:
+	if OS.get_environment("CODEX_DEMO_BOARD") != "1":
+		return
+	var demo_deployments := [
+		["CARD_SAILOR_S9", "SLOT-02"],
+		["CARD_HUNTER_S9", "SLOT-06"],
+		["CARD_MINDREADER_S9", "SLOT-15"]
+	]
+	for deployment: Array in demo_deployments:
+		session.select_card(String(deployment[0]))
+		var result: Dictionary = session.try_deploy(String(deployment[1]))
+		if bool(result.get("success", false)):
+			_spawn_unit(String(deployment[1]), result["unit"])
 
 func capture_runtime_snapshot_to(absolute_path: String, delay_frames: int = 1) -> String:
 	return await runtime_capture_service.capture_to_path(self, get_viewport(), absolute_path, delay_frames)

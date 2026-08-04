@@ -304,6 +304,41 @@
       "requested_by_task": "PLAN-015",
       "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
       "fillback_binding": "BIND-SAILOR-SPRITE-SHEET"
+    },
+    {
+      "id": "ASSET-SAILOR-BATTLEFIELD-SHEET",
+      "source_refs": [
+        "PLAN-013",
+        "PLAN-014",
+        "PLAN-015",
+        "PLAN-019"
+      ],
+      "type": "sprite_sheet",
+      "role": "Sailor battlefield sprite sheet bound to runtime units via UnitSpriteLibrary; first real character art in the game under the illustrated occult direction.",
+      "dimensions": {
+        "width": 768,
+        "height": 384
+      },
+      "transparent_background": true,
+      "states": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "layer": "unit",
+      "style_revision": "occult-card-illustration-r1",
+      "generation_status": "needs_review",
+      "expected_path": "res://assets/generated/runtime/units/sailor_battlefield_sheet.png",
+      "dependencies": [],
+      "provenance": {
+        "origin": "WeGame gemini-3-pro-image-preview via llm-api-na.wegame.com.cn/chat/completions on 2026-08-04; 8x4 grid sliced from 1408x768 raw, white background chroma-keyed to transparency, cells normalized to 96px",
+        "license_status": "UNRESOLVED: generated-art distribution terms and ownership still require release review",
+        "brief_path": null
+      },
+      "requested_by_task": "PLAN-015",
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "fillback_binding": "BIND-SAILOR-SPRITE-SHEET"
     }
   ],
   "scene_visuals": [
