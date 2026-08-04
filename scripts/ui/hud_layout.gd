@@ -1,37 +1,74 @@
 extends RefCounted
 class_name HudLayout
 
+## HUD 定位注册表：所有 UI 区域由 BattlefieldLayout 的视图与棋盘几何推导，
+## 禁止散落硬编码像素。输入命中与渲染共用本注册表，保证"所见即所点"。
+
 const BattlefieldLayout = preload("res://scripts/config/battlefield_layout.gd")
 
-const HEADER_RECT := Rect2(20, 18, 1240, 44)
-const ACTION_PRIMARY_RECT := Rect2(28, 76, 174, 32)
-const ACTION_PROMOTE_RECT := Rect2(214, 76, 174, 32)
-const ACTION_SELL_RECT := Rect2(400, 76, 132, 32)
-const ACTION_SUPPRESS_RECT := Rect2(544, 76, 144, 32)
-const ACTION_RESTART_RECT := Rect2(1128, 76, 112, 32)
-const WAVE_PANEL_RECT := Rect2(548, 114, 564, 54)
-const MESSAGE_RECT := Rect2(20, 114, 512, 18)
-const HAND_RECT := Rect2(20, 592, 1240, 116)
+const MARGIN := 20.0
+const GAP := 8.0
+const ACTION_ROW_Y := 70.0
+const ACTION_HEIGHT := 34.0
+const CARD_GAP := 14.0
+
+static func view_size() -> Vector2:
+	return BattlefieldLayout.VIEW_SIZE
+
+static func header_rect() -> Rect2:
+	return Rect2(MARGIN, 16.0, view_size().x - MARGIN * 2.0, 46.0)
 
 static func action_rect(action_id: String) -> Rect2:
+	var y := ACTION_ROW_Y
 	match action_id:
 		"primary":
-			return ACTION_PRIMARY_RECT
+			return Rect2(MARGIN, y, 180.0, ACTION_HEIGHT)
 		"promote":
-			return ACTION_PROMOTE_RECT
+			return Rect2(MARGIN + 188.0, y, 180.0, ACTION_HEIGHT)
 		"sell":
-			return ACTION_SELL_RECT
+			return Rect2(MARGIN + 376.0, y, 140.0, ACTION_HEIGHT)
 		"suppress":
-			return ACTION_SUPPRESS_RECT
+			return Rect2(MARGIN + 524.0, y, 150.0, ACTION_HEIGHT)
 		"restart":
-			return ACTION_RESTART_RECT
+			return Rect2(view_size().x - MARGIN - 116.0, y, 116.0, ACTION_HEIGHT)
 	return Rect2()
 
-static func board_safe_rect() -> Rect2:
+## 右侧信息栏：棋盘右缘到窗口右缘之间的自由列，波次/消息/选中详情都放这里。
+static func side_column_rect() -> Rect2:
 	var board := BattlefieldLayout.board_rect()
-	var top_limit := maxf(WAVE_PANEL_RECT.end.y, MESSAGE_RECT.end.y) + 8.0
-	var safe_position := Vector2(board.position.x, maxf(board.position.y, top_limit))
-	return Rect2(safe_position, Vector2(board.size.x, board.end.y - safe_position.y))
+	var x := board.end.x + 24.0
+	return Rect2(x, ACTION_ROW_Y, view_size().x - MARGIN - x, board.end.y - ACTION_ROW_Y)
+
+static func wave_panel_rect() -> Rect2:
+	var column := side_column_rect()
+	return Rect2(column.position, Vector2(column.size.x, 118.0))
+
+static func message_rect() -> Rect2:
+	var column := side_column_rect()
+	return Rect2(column.position + Vector2(0.0, 128.0), Vector2(column.size.x, 62.0))
+
+static func detail_rect() -> Rect2:
+	var column := side_column_rect()
+	return Rect2(column.position + Vector2(0.0, 200.0), Vector2(column.size.x, column.size.y - 200.0))
+
+static func hand_rect() -> Rect2:
+	var board := BattlefieldLayout.board_rect()
+	var y := board.end.y + GAP
+	return Rect2(MARGIN, y, view_size().x - MARGIN * 2.0, view_size().y - MARGIN - y)
+
+static func card_rect(index: int) -> Rect2:
+	var hand := hand_rect()
+	return Rect2(hand.position + Vector2(12.0 + index * (BattlefieldLayout.CARD_SIZE.x + CARD_GAP), 8.0), BattlefieldLayout.CARD_SIZE)
+
+static func hand_capacity(view_width: float = -1.0) -> int:
+	var hand := hand_rect()
+	return int(floor((hand.size.x - 24.0 + CARD_GAP) / (BattlefieldLayout.CARD_SIZE.x + CARD_GAP)))
+
+static func result_panel_rect() -> Rect2:
+	return Rect2(view_size() * 0.5 - Vector2(270.0, 100.0), Vector2(540.0, 200.0))
+
+static func board_safe_rect() -> Rect2:
+	return BattlefieldLayout.board_rect()
 
 static func core_interaction_rect() -> Rect2:
-	return board_safe_rect().merge(HAND_RECT)
+	return board_safe_rect().merge(hand_rect())

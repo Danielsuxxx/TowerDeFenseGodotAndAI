@@ -13,7 +13,6 @@ const BattlefieldRendererScript = preload("res://scripts/ui/battlefield_renderer
 const FormationOverlayRendererScript = preload("res://scripts/ui/formation_overlay_renderer.gd")
 const BattlefieldLayout = preload("res://scripts/config/battlefield_layout.gd")
 const MainUiText = preload("res://scripts/ui/main_ui_text.gd")
-const MainHudRenderer = preload("res://scripts/ui/main_hud_renderer.gd")
 const UNIT_SCENE = preload("res://scenes/towers/transcendent_unit.tscn")
 
 const VIEW_SIZE := BattlefieldLayout.VIEW_SIZE
@@ -40,7 +39,6 @@ var map_background: Texture2D = null
 var units_by_slot: Dictionary = {}
 var show_calibration := false
 var focused_enemy: TowerDefenseEnemy = null
-var hud_renderer := MainHudRenderer.new()
 var battlefield_renderer := BattlefieldRendererScript.new()
 var formation_overlay_renderer := FormationOverlayRendererScript.new()
 var combat_runtime := CombatRuntimeCoordinatorScript.new()
@@ -95,6 +93,7 @@ func _ready() -> void:
 	session.changed.connect(_on_session_changed)
 	_create_slots()
 	$World/BattlefieldRenderer.host_main = self
+	$HUD/HudRenderer.main_ref = self
 	queue_redraw()
 	_apply_demo_board_if_requested()
 	runtime_capture_service.request_startup_capture(self, get_viewport())
@@ -420,7 +419,6 @@ func _draw() -> void:
 	_draw_combat_popups()
 	if show_calibration:
 		_draw_calibration_layer()
-	_draw_hud()
 
 func _draw_board_overlay(overlay: Node2D) -> void:
 	battlefield_renderer.draw_grid_board(overlay, ui_font, slots, session, hover_slot_id, brass, brass_dark, spirit, true)
@@ -470,11 +468,11 @@ func _draw_calibration_layer() -> void:
 	draw_circle(ANCHOR_POSITION, 8.0, CALIBRATION_GUIDE_COLOR)
 	draw_string(ui_font, ANCHOR_POSITION + Vector2(10, -10), "ANCHOR", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, CALIBRATION_GUIDE_COLOR)
 
-func _draw_hud() -> void:
+func build_hud_state() -> Dictionary:
 	var focus_text := MainUiText.focus_text_none() if focused_enemy == null or not is_instance_valid(focused_enemy) else MainUiText.focus_text_enemy(focused_enemy.enemy_id)
 	var next_wave_preview := session.next_wave_preview()
 	var message_payload := _hud_message_payload()
-	hud_renderer.draw(self, {
+	return {
 		"session": session,
 		"font": ui_font,
 		"brass": brass,
@@ -502,7 +500,7 @@ func _draw_hud() -> void:
 		"suppress_cost": session.suppression_cost(),
 		"selection_detail": _selection_detail_text(),
 		"message_payload": message_payload
-	})
+	}
 
 func _selection_detail_text() -> String:
 	if not session.selected_card_id.is_empty():

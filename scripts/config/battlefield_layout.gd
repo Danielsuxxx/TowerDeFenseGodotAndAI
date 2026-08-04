@@ -205,17 +205,3 @@ static func route_pressure_tint(route_index: int) -> Color:
 
 static func route_bias_for_enemy(enemy_id: String) -> Array:
 	return Array(ENEMY_ROUTE_BIAS.get(enemy_id, []))
-
-static func action_rect(action_id: String) -> Rect2:
-	match action_id:
-		"primary":
-			return Rect2(28, 76, 174, 32)
-		"promote":
-			return Rect2(214, 76, 174, 32)
-		"sell":
-			return Rect2(400, 76, 132, 32)
-		"suppress":
-			return Rect2(544, 76, 144, 32)
-		"restart":
-			return Rect2(1128, 76, 112, 32)
-	return Rect2()

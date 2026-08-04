@@ -2,10 +2,11 @@ class_name MainInputRouter
 extends RefCounted
 
 const BattlefieldLayout = preload("res://scripts/config/battlefield_layout.gd")
+const HudLayout = preload("res://scripts/ui/hud_layout.gd")
 
 static func action_at(point: Vector2) -> String:
 	for action_id in ["primary", "promote", "sell", "suppress", "restart"]:
-		if BattlefieldLayout.action_rect(action_id).has_point(point):
+		if HudLayout.action_rect(action_id).has_point(point):
 			return action_id
 	return ""
 
@@ -16,7 +17,7 @@ static func card_at(point: Vector2, hand_size: int) -> int:
 	return -1
 
 static func card_rect(index: int) -> Rect2:
-	return Rect2(Vector2(34 + index * 205, 602), BattlefieldLayout.CARD_SIZE)
+	return HudLayout.card_rect(index)
 
 static func slot_at(point: Vector2, slots: Array[Dictionary], slot_size: Vector2) -> String:
 	for slot in slots:
