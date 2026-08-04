@@ -1,0 +1,819 @@
+{
+  "anchor": {
+    "x": 1032,
+    "y": 372
+  },
+  "authority": "res://scripts/config/battlefield_layout.gd",
+  "generated_by": "res://tests/board_metadata_probe.gd",
+  "grid": {
+    "columns": 8,
+    "origin": {
+      "x": 144,
+      "y": 132
+    },
+    "rows": 5,
+    "tile_size": {
+      "x": 96,
+      "y": 96
+    }
+  },
+  "routes": [
+    {
+      "index": 0,
+      "pressure": "north_pressure",
+      "tile_count": 10
+    },
+    {
+      "index": 1,
+      "pressure": "south_pressure",
+      "tile_count": 10
+    }
+  ],
+  "schema": "board-metadata/v1",
+  "tiles": [
+    {
+      "center": {
+        "x": 192,
+        "y": 180
+      },
+      "col": 0,
+      "key": "0:0",
+      "route": {
+        "direction": {
+          "dx": 1,
+          "dy": 0
+        },
+        "routes": [
+          0
+        ],
+        "segment": "outer_lane",
+        "shared": false,
+        "step": 0,
+        "steps_to_anchor": 10
+      },
+      "row": 0,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 288,
+        "y": 180
+      },
+      "col": 1,
+      "key": "1:0",
+      "route": {
+        "direction": {
+          "dx": 1,
+          "dy": 0
+        },
+        "routes": [
+          0
+        ],
+        "segment": "outer_lane",
+        "shared": false,
+        "step": 1,
+        "steps_to_anchor": 9
+      },
+      "row": 0,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 384,
+        "y": 180
+      },
+      "col": 2,
+      "key": "2:0",
+      "route": {
+        "direction": {
+          "dx": 1,
+          "dy": 0
+        },
+        "routes": [
+          0
+        ],
+        "segment": "outer_lane",
+        "shared": false,
+        "step": 2,
+        "steps_to_anchor": 8
+      },
+      "row": 0,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 480,
+        "y": 180
+      },
+      "col": 3,
+      "key": "3:0",
+      "route": {
+        "direction": {
+          "dx": 1,
+          "dy": 0
+        },
+        "routes": [
+          0
+        ],
+        "segment": "outer_lane",
+        "shared": false,
+        "step": 3,
+        "steps_to_anchor": 7
+      },
+      "row": 0,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 576,
+        "y": 180
+      },
+      "col": 4,
+      "key": "4:0",
+      "route": {
+        "direction": {
+          "dx": 0,
+          "dy": 1
+        },
+        "routes": [
+          0
+        ],
+        "segment": "outer_turn",
+        "shared": false,
+        "step": 4,
+        "steps_to_anchor": 6
+      },
+      "row": 0,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 672,
+        "y": 180
+      },
+      "col": 5,
+      "key": "5:0",
+      "row": 0,
+      "slot": {
+        "facing": "right",
+        "id": "SLOT-10",
+        "links": [
+          "SLOT-04",
+          "SLOT-11",
+          "SLOT-15"
+        ],
+        "surface": "highground",
+        "zone": "REAR"
+      },
+      "terrain": "slot"
+    },
+    {
+      "center": {
+        "x": 768,
+        "y": 180
+      },
+      "col": 6,
+      "key": "6:0",
+      "row": 0,
+      "slot": {
+        "facing": "left",
+        "id": "SLOT-11",
+        "links": [
+          "SLOT-10",
+          "SLOT-17"
+        ],
+        "surface": "highground",
+        "zone": "WEAVE"
+      },
+      "terrain": "slot"
+    },
+    {
+      "center": {
+        "x": 864,
+        "y": 180
+      },
+      "col": 7,
+      "key": "7:0",
+      "row": 0,
+      "terrain": "blocked"
+    },
+    {
+      "center": {
+        "x": 192,
+        "y": 276
+      },
+      "col": 0,
+      "key": "0:1",
+      "row": 1,
+      "slot": {
+        "facing": "right",
+        "id": "SLOT-01",
+        "links": [
+          "SLOT-02"
+        ],
+        "surface": "ground",
+        "zone": "INTERCEPT"
+      },
+      "terrain": "slot"
+    },
+    {
+      "center": {
+        "x": 288,
+        "y": 276
+      },
+      "col": 1,
+      "key": "1:1",
+      "row": 1,
+      "slot": {
+        "facing": "right",
+        "id": "SLOT-02",
+        "links": [
+          "SLOT-01",
+          "SLOT-03"
+        ],
+        "surface": "ground",
+        "zone": "INTERCEPT"
+      },
+      "terrain": "slot"
+    },
+    {
+      "center": {
+        "x": 384,
+        "y": 276
+      },
+      "col": 2,
+      "key": "2:1",
+      "row": 1,
+      "slot": {
+        "facing": "right",
+        "id": "SLOT-03",
+        "links": [
+          "SLOT-02",
+          "SLOT-04"
+        ],
+        "surface": "ground",
+        "zone": "INTERCEPT"
+      },
+      "terrain": "slot"
+    },
+    {
+      "center": {
+        "x": 480,
+        "y": 276
+      },
+      "col": 3,
+      "key": "3:1",
+      "row": 1,
+      "slot": {
+        "facing": "right",
+        "id": "SLOT-04",
+        "links": [
+          "SLOT-03",
+          "SLOT-10"
+        ],
+        "surface": "ground",
+        "zone": "FLANK"
+      },
+      "terrain": "slot"
+    },
+    {
+      "center": {
+        "x": 576,
+        "y": 276
+      },
+      "col": 4,
+      "key": "4:1",
+      "route": {
+        "direction": {
+          "dx": 1,
+          "dy": 0
+        },
+        "routes": [
+          0
+        ],
+        "segment": "inner_lane",
+        "shared": false,
+        "step": 5,
+        "steps_to_anchor": 5
+      },
+      "row": 1,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 672,
+        "y": 276
+      },
+      "col": 5,
+      "key": "5:1",
+      "route": {
+        "direction": {
+          "dx": 1,
+          "dy": 0
+        },
+        "routes": [
+          0
+        ],
+        "segment": "inner_lane",
+        "shared": false,
+        "step": 6,
+        "steps_to_anchor": 4
+      },
+      "row": 1,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 768,
+        "y": 276
+      },
+      "col": 6,
+      "key": "6:1",
+      "route": {
+        "direction": {
+          "dx": 0,
+          "dy": 1
+        },
+        "routes": [
+          0
+        ],
+        "segment": "inner_lane",
+        "shared": false,
+        "step": 7,
+        "steps_to_anchor": 3
+      },
+      "row": 1,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 864,
+        "y": 276
+      },
+      "col": 7,
+      "key": "7:1",
+      "row": 1,
+      "slot": {
+        "facing": "left",
+        "id": "SLOT-17",
+        "links": [
+          "SLOT-11"
+        ],
+        "surface": "ground",
+        "zone": "ANCHOR"
+      },
+      "terrain": "slot"
+    },
+    {
+      "center": {
+        "x": 192,
+        "y": 372
+      },
+      "col": 0,
+      "key": "0:2",
+      "row": 2,
+      "terrain": "blocked"
+    },
+    {
+      "center": {
+        "x": 288,
+        "y": 372
+      },
+      "col": 1,
+      "key": "1:2",
+      "row": 2,
+      "terrain": "blocked"
+    },
+    {
+      "center": {
+        "x": 384,
+        "y": 372
+      },
+      "col": 2,
+      "key": "2:2",
+      "row": 2,
+      "terrain": "blocked"
+    },
+    {
+      "center": {
+        "x": 480,
+        "y": 372
+      },
+      "col": 3,
+      "key": "3:2",
+      "row": 2,
+      "terrain": "blocked"
+    },
+    {
+      "center": {
+        "x": 576,
+        "y": 372
+      },
+      "col": 4,
+      "key": "4:2",
+      "row": 2,
+      "terrain": "blocked"
+    },
+    {
+      "center": {
+        "x": 672,
+        "y": 372
+      },
+      "col": 5,
+      "key": "5:2",
+      "row": 2,
+      "slot": {
+        "facing": "left",
+        "id": "SLOT-15",
+        "links": [
+          "SLOT-10",
+          "SLOT-13"
+        ],
+        "surface": "highground",
+        "zone": "WEAVE"
+      },
+      "terrain": "slot"
+    },
+    {
+      "center": {
+        "x": 768,
+        "y": 372
+      },
+      "col": 6,
+      "key": "6:2",
+      "route": {
+        "direction": {
+          "dx": 1,
+          "dy": 0
+        },
+        "routes": [
+          0,
+          1
+        ],
+        "segment": "convergence",
+        "shared": true,
+        "step": 8,
+        "steps_to_anchor": 2
+      },
+      "row": 2,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 864,
+        "y": 372
+      },
+      "col": 7,
+      "key": "7:2",
+      "route": {
+        "direction": {
+          "dx": 1,
+          "dy": 0
+        },
+        "routes": [
+          0,
+          1
+        ],
+        "segment": "convergence",
+        "shared": true,
+        "step": 9,
+        "steps_to_anchor": 1
+      },
+      "row": 2,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 192,
+        "y": 468
+      },
+      "col": 0,
+      "key": "0:3",
+      "row": 3,
+      "slot": {
+        "facing": "right",
+        "id": "SLOT-05",
+        "links": [
+          "SLOT-06"
+        ],
+        "surface": "ground",
+        "zone": "INTERCEPT"
+      },
+      "terrain": "slot"
+    },
+    {
+      "center": {
+        "x": 288,
+        "y": 468
+      },
+      "col": 1,
+      "key": "1:3",
+      "row": 3,
+      "slot": {
+        "facing": "right",
+        "id": "SLOT-06",
+        "links": [
+          "SLOT-05",
+          "SLOT-07"
+        ],
+        "surface": "ground",
+        "zone": "INTERCEPT"
+      },
+      "terrain": "slot"
+    },
+    {
+      "center": {
+        "x": 384,
+        "y": 468
+      },
+      "col": 2,
+      "key": "2:3",
+      "row": 3,
+      "slot": {
+        "facing": "right",
+        "id": "SLOT-07",
+        "links": [
+          "SLOT-06",
+          "SLOT-08"
+        ],
+        "surface": "ground",
+        "zone": "INTERCEPT"
+      },
+      "terrain": "slot"
+    },
+    {
+      "center": {
+        "x": 480,
+        "y": 468
+      },
+      "col": 3,
+      "key": "3:3",
+      "row": 3,
+      "slot": {
+        "facing": "right",
+        "id": "SLOT-08",
+        "links": [
+          "SLOT-07",
+          "SLOT-13"
+        ],
+        "surface": "ground",
+        "zone": "FLANK"
+      },
+      "terrain": "slot"
+    },
+    {
+      "center": {
+        "x": 576,
+        "y": 468
+      },
+      "col": 4,
+      "key": "4:3",
+      "route": {
+        "direction": {
+          "dx": 1,
+          "dy": 0
+        },
+        "routes": [
+          1
+        ],
+        "segment": "inner_lane",
+        "shared": false,
+        "step": 5,
+        "steps_to_anchor": 5
+      },
+      "row": 3,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 672,
+        "y": 468
+      },
+      "col": 5,
+      "key": "5:3",
+      "route": {
+        "direction": {
+          "dx": 1,
+          "dy": 0
+        },
+        "routes": [
+          1
+        ],
+        "segment": "inner_lane",
+        "shared": false,
+        "step": 6,
+        "steps_to_anchor": 4
+      },
+      "row": 3,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 768,
+        "y": 468
+      },
+      "col": 6,
+      "key": "6:3",
+      "route": {
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        },
+        "routes": [
+          1
+        ],
+        "segment": "inner_lane",
+        "shared": false,
+        "step": 7,
+        "steps_to_anchor": 3
+      },
+      "row": 3,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 864,
+        "y": 468
+      },
+      "col": 7,
+      "key": "7:3",
+      "row": 3,
+      "slot": {
+        "facing": "left",
+        "id": "SLOT-18",
+        "links": [
+          "SLOT-14"
+        ],
+        "surface": "ground",
+        "zone": "ANCHOR"
+      },
+      "terrain": "slot"
+    },
+    {
+      "center": {
+        "x": 192,
+        "y": 564
+      },
+      "col": 0,
+      "key": "0:4",
+      "route": {
+        "direction": {
+          "dx": 1,
+          "dy": 0
+        },
+        "routes": [
+          1
+        ],
+        "segment": "outer_lane",
+        "shared": false,
+        "step": 0,
+        "steps_to_anchor": 10
+      },
+      "row": 4,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 288,
+        "y": 564
+      },
+      "col": 1,
+      "key": "1:4",
+      "route": {
+        "direction": {
+          "dx": 1,
+          "dy": 0
+        },
+        "routes": [
+          1
+        ],
+        "segment": "outer_lane",
+        "shared": false,
+        "step": 1,
+        "steps_to_anchor": 9
+      },
+      "row": 4,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 384,
+        "y": 564
+      },
+      "col": 2,
+      "key": "2:4",
+      "route": {
+        "direction": {
+          "dx": 1,
+          "dy": 0
+        },
+        "routes": [
+          1
+        ],
+        "segment": "outer_lane",
+        "shared": false,
+        "step": 2,
+        "steps_to_anchor": 8
+      },
+      "row": 4,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 480,
+        "y": 564
+      },
+      "col": 3,
+      "key": "3:4",
+      "route": {
+        "direction": {
+          "dx": 1,
+          "dy": 0
+        },
+        "routes": [
+          1
+        ],
+        "segment": "outer_lane",
+        "shared": false,
+        "step": 3,
+        "steps_to_anchor": 7
+      },
+      "row": 4,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 576,
+        "y": 564
+      },
+      "col": 4,
+      "key": "4:4",
+      "route": {
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        },
+        "routes": [
+          1
+        ],
+        "segment": "outer_turn",
+        "shared": false,
+        "step": 4,
+        "steps_to_anchor": 6
+      },
+      "row": 4,
+      "terrain": "route"
+    },
+    {
+      "center": {
+        "x": 672,
+        "y": 564
+      },
+      "col": 5,
+      "key": "5:4",
+      "row": 4,
+      "slot": {
+        "facing": "right",
+        "id": "SLOT-13",
+        "links": [
+          "SLOT-08",
+          "SLOT-14",
+          "SLOT-15"
+        ],
+        "surface": "highground",
+        "zone": "REAR"
+      },
+      "terrain": "slot"
+    },
+    {
+      "center": {
+        "x": 768,
+        "y": 564
+      },
+      "col": 6,
+      "key": "6:4",
+      "row": 4,
+      "slot": {
+        "facing": "left",
+        "id": "SLOT-14",
+        "links": [
+          "SLOT-13",
+          "SLOT-18"
+        ],
+        "surface": "highground",
+        "zone": "WEAVE"
+      },
+      "terrain": "slot"
+    },
+    {
+      "center": {
+        "x": 864,
+        "y": 564
+      },
+      "col": 7,
+      "key": "7:4",
+      "row": 4,
+      "terrain": "blocked"
+    }
+  ]
+}

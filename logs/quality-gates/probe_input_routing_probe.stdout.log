@@ -1,0 +1,3 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+INPUT_ROUTING_PASS: card select, slot deploy, and start-wave clicks resolved through main scene input.

@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MyTowerDefense Asset Metadata Minimum Schema",
+  "type": "object",
+  "required": [
+    "project_id",
+    "style_revision",
+    "assets"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "style_revision": {
+      "type": "string"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assetRecord"
+      }
+    }
+  },
+  "$defs": {
+    "assetRecord": {
+      "type": "object",
+      "required": [
+        "asset_id",
+        "family",
+        "presentation_mode",
+        "subject_ref",
+        "binding_targets",
+        "style_revision",
+        "source_kind",
+        "status"
+      ],
+      "properties": {
+        "asset_id": {
+          "type": "string"
+        },
+        "family": {
+          "type": "string",
+          "enum": [
+            "scene_visual",
+            "unit",
+            "enemy",
+            "ui",
+            "fx",
+            "icon",
+            "font",
+            "placeholder"
+          ]
+        },
+        "presentation_mode": {
+          "type": "string",
+          "enum": [
+            "card_portrait",
+            "battlefield_unit",
+            "battlefield_enemy",
+            "hud",
+            "scene_overlay",
+            "debug_calibration"
+          ]
+        },
+        "subject_ref": {
+          "type": "string"
+        },
+        "binding_targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/bindingTarget"
+          }
+        },
+        "style_revision": {
+          "type": "string"
+        },
+        "source_kind": {
+          "type": "string",
+          "enum": [
+            "standalone_file",
+            "atlas",
+            "procedural_placeholder",
+            "font"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "planned",
+            "placeholder",
+            "generated",
+            "needs_review",
+            "accepted",
+            "blocked"
+          ]
+        },
+        "calibration_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expected_runtime_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "atlas_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slice_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "frame_grid": {
+          "$ref": "#/$defs/frameGrid"
+        },
+        "replaces_placeholder": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_kind": {
+                "const": "atlas"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "atlas_ref",
+              "slice_key"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "bindingTarget": {
+      "type": "object",
+      "required": [
+        "binding_id",
+        "consumer",
+        "usage"
+      ],
+      "properties": {
+        "binding_id": {
+          "type": "string"
+        },
+        "consumer": {
+          "type": "string"
+        },
+        "node_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usage": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "frameGrid": {
+      "type": "object",
+      "required": [
+        "cell_width",
+        "cell_height"
+      ],
+      "properties": {
+        "cell_width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cell_height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rows": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "columns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "margin": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "padding": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "file": "scripts/services/combat_runtime_coordinator.gd",
+      "max_lines": 160,
+      "forbidden_dependencies": ["res://scripts/main.gd", "res://scripts/ui/"]
+    },
+    {
+      "file": "scripts/services/game_session.gd",
+      "max_lines": 320,
+      "forbidden_dependencies": ["res://scripts/main.gd", "res://scripts/ui/", "res://scripts/entities/"]
+    },
+    {
+      "file": "scripts/ui/main_hud_renderer.gd",
+      "max_lines": 260,
+      "forbidden_dependencies": ["res://scripts/main.gd", "res://scripts/services/"]
+    },
+    {
+      "file": "scripts/services/main_input_router.gd",
+      "max_lines": 140,
+      "forbidden_dependencies": ["res://scripts/main.gd", "res://scripts/ui/"]
+    },
+    {
+      "file": "scripts/services/combat_event_resolver.gd",
+      "max_lines": 180,
+      "forbidden_dependencies": ["res://scripts/main.gd", "res://scripts/ui/"]
+    },
+    {
+      "file": "scripts/services/combat_loop_orchestrator.gd",
+      "max_lines": 180,
+      "forbidden_dependencies": ["res://scripts/main.gd", "res://scripts/ui/"]
+    },
+    {
+      "file": "scripts/services/battlefield_slot_geometry.gd",
+      "max_lines": 120,
+      "forbidden_dependencies": ["res://scripts/main.gd", "res://scripts/ui/"]
+    },
+    {
+      "file": "scripts/services/prepare_advisor_service.gd",
+      "max_lines": 220,
+      "forbidden_dependencies": ["res://scripts/main.gd", "res://scripts/ui/"]
+    },
+    {
+      "file": "scripts/ui/battlefield_renderer.gd",
+      "max_lines": 220,
+      "forbidden_dependencies": ["res://scripts/main.gd", "res://scripts/services/"]
+    },
+    {
+      "file": "scripts/ui/formation_overlay_renderer.gd",
+      "max_lines": 220,
+      "forbidden_dependencies": ["res://scripts/main.gd", "res://scripts/services/"]
+    },
+    {
+      "file": "scripts/main.gd",
+      "max_lines": 640,
+      "allowed_dependencies": ["res://scripts/config/", "res://scripts/services/", "res://scripts/ui/", "res://scenes/", "res://assets/"]
+    }
+  ]
+}

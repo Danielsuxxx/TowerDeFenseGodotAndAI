@@ -16,7 +16,13 @@
         "PLAN-011",
         "PLAN-012",
         "PLAN-013",
-        "PLAN-014"
+        "PLAN-014",
+        "PLAN-015",
+        "PLAN-016",
+        "PLAN-017",
+        "PLAN-018",
+        "PLAN-019",
+        "PLAN-020"
       ],
       "gameplay_ids": [
         "SCOPE-P0-FOUNDATION",
@@ -44,7 +50,9 @@
         "UNRESOLVED-MAP-GEOMETRY",
         "UNRESOLVED-INPUT-MODE",
         "UNRESOLVED-COMBAT-STATS",
-        "NON-GOAL-P0-FOUNDATION"
+        "NON-GOAL-P0-FOUNDATION",
+        "EVENT-COMBAT-FEEDBACK",
+        "EVENT-MADNESS-SUPPRESSION"
       ],
       "scene_ids": [
         "SCENE-MAIN-P0-FOUNDATION"
@@ -64,19 +72,31 @@
         "TEST-NORMAL-COOPERATION",
         "TEST-NORMAL-WAVE",
         "TEST-NORMAL-WAVE-RESOLVE",
+        "TEST-NORMAL-COMBAT-FOCUS-PROBE",
         "TEST-EDGE-OCCUPIED-SLOT",
         "TEST-EDGE-INSUFFICIENT-SPIRIT",
         "TEST-EDGE-COMBAT-DEPLOY",
         "TEST-EDGE-MADNESS-RATE",
         "TEST-RESTART-RUNTIME-CONTAINERS",
         "TEST-RESTART-SESSION",
-        "TEST-RESTART-HUD"
+        "TEST-RESTART-HUD",
+        "TEST-NORMAL-WAVE-FEEDBACK-PROBE",
+        "TEST-NORMAL-MADNESS-SUPPRESSION-PROBE",
+        "TEST-NORMAL-ROUTE-STATE-REPORT",
+        "TEST-NORMAL-TACTICAL-FEEL-PROBE",
+        "TEST-NORMAL-BOARD-METADATA-EXPORT"
       ],
       "implementation_files": [
         "project.godot",
         "scenes/main.tscn",
         "scripts/main.gd",
         "scripts/services/game_session.gd",
+		"scripts/ui/main_hud_renderer.gd",
+		"gamegen-kit/tools/validate-change-contract.mjs",
+		"gamegen-kit/tools/validate-module-boundaries.mjs",
+		"gamegen-kit/tools/run-quality-gates.mjs",
+		"resources/architecture/module-boundaries.json",
+		"docs/automation/change-contracts/CHANGE-2026-001.json",
         "tests/smoke.gd",
         "docs/design/pixel-art-style-baseline.md",
         "assets/ui/fonts/simhei-dev.ttf",
@@ -89,7 +109,33 @@
         "assets/generated/style_samples/sailor_sample_v2.png",
         "assets/generated/style_samples/fog_zombie_sample.png",
         "assets/generated/runtime/fog_harbor_outer_1280x720.png",
-        "docs/test/slice-02-map-background-report.md"
+        "docs/test/slice-02-map-background-report.md",
+        "docs/test/2026-07-30-route-scene-logic-pass.md",
+        "gamegen-kit/godep-core/task-routing.json",
+        "gamegen-kit/knowledge/godot-wiki/07-scene-attached-overlays.md",
+        "logs/2026-07-30-kit-overlay-guidance.log",
+        "tests/combat_focus_probe.gd",
+        "docs/test/2026-07-30-playable-experience-slice.md",
+        "logs/2026-07-30-playable-experience-slice.log",
+        "tests/wave_feedback_probe.gd",
+        "docs/test/2026-07-30-combat-feedback-slice.md",
+        "logs/2026-07-30-combat-feedback-slice.log",
+        "scripts/editor/scene_preview_overlay.gd",
+        "docs/design/UI_AND_SCENE_ALIGNMENT_SPEC.md",
+        "tests/madness_suppression_probe.gd",
+        "tests/route_state_report_probe.gd",
+        "tests/tactical_feel_probe.gd",
+        "tests/board_metadata_probe.gd",
+        "work/board-metadata/board-latest.json",
+        "docs/automation/change-contracts/CHANGE-2026-028.json",
+        "docs/automation/change-contracts/CHANGE-2026-029.json",
+        "docs/test/2026-07-30-madness-suppression-slice.md",
+		"logs/2026-07-30-madness-suppression-slice.log",
+		"docs/test/2026-07-31-runtime-refactor-and-bug-audit.md",
+		"logs/2026-07-31-final-main-headless.log",
+		"logs/2026-07-31-final-smoke.log",
+		"logs/2026-07-31-final-victory.log"
+		,"logs/2026-07-31-executable-harness.log"
       ],
       "evidence": [
         "Godot CLI version verified with C:\\Godot_v4.7.1-stable_win64.exe\\Godot_v4.7.1-stable_win64_console.exe --version: 4.7.1.stable.official.a13da4feb.",
@@ -109,8 +155,23 @@
         "User approved the fog-harbor map, Sailor V2 and Fog-Walking Corpse visual direction in the prior task and confirmed IR/binding reconciliation in the current task. Style approval_status is approved.",
         "Accepted runtime map derivative created by centered 16:9 crop and nearest-neighbor resize: assets/generated/runtime/fog_harbor_outer_1280x720.png, 1280x720 RGB, SHA-256 8D1581595430C57DCC313BB93620B6693AA38CBEC2BD922F0188F970E0C7F5BC.",
         "Runtime map background is bound by scripts/main.gd while routes, slots and anchor remain code/IR-defined. Godot import and headless startup evidence: logs/map-background-import-check.log and logs/map-background-smoke.log; visual evidence: logs/slice-02-map-background-preview.png.",
+        "2026-07-30 route scene-logic pass replaced the heavy lane overlay with a low-profile ground-attached guide while keeping enemy movement on the same authoritative waypoints. Evidence: docs/test/2026-07-30-route-scene-logic-pass.md and headless validation from the current turn.",
+        "2026-07-30 kit maintenance added reusable scene-attached overlay guidance for fixed-route tasks, recorded in logs/2026-07-30-kit-overlay-guidance.log.",
         "Context recovery used the user-provided v7 source files and the preserved 2026-07-29 task record to restore corrupted Chinese without inventing missing design. IR validation passed with zero warnings: logs/ir-validation-context-recovery.log.",
-        "Post-recovery Godot 4.7.1 validation passed: editor import exit 0, deployment smoke exit 0, main scene headless exit 0. Evidence: logs/context-recovery-import-check.log, logs/context-recovery-smoke.log, logs/context-recovery-main-headless.log."
+        "Post-recovery Godot 4.7.1 validation passed: editor import exit 0, deployment smoke exit 0, main scene headless exit 0. Evidence: logs/context-recovery-import-check.log, logs/context-recovery-smoke.log, logs/context-recovery-main-headless.log.",
+        "2026-07-30 playable experience slice: visible match controls, selected card/unit information, range previews, combat focus targeting, and phase/result feedback were added under PLAN-016. IR validation, editor import, smoke, and combat-focus runtime probe passed. Evidence: docs/test/2026-07-30-playable-experience-slice.md and logs/2026-07-30-playable-experience-slice.log.",
+        "2026-07-30 combat feedback slice: wave approach delay, spawn-entry pulse, floating combat text, anchor danger tint, wave status panel, and post-wave summary were added under PLAN-017. IR validation, editor import, smoke, spawn, combat-resolve, combat-focus, and wave-feedback probes passed. Evidence: docs/test/2026-07-30-combat-feedback-slice.md and logs/2026-07-30-combat-feedback-slice.log.",
+        "2026-07-30 editor-visible alignment pass: a Godot @tool battlefield preview overlay was added so background, routes, slots, and anchor are visible in the editor without play mode, and UI/scene alignment rules were formalized in docs/design/UI_AND_SCENE_ALIGNMENT_SPEC.md under PLAN-018.",
+		"2026-07-30 madness suppression slice: the approved 20-spirit suppression branch for focused madness enemies was connected to the combat UI and runtime loop, and the full-session victory probe was stabilized with deterministic stepping.",
+		"2026-07-31 runtime refactor: GameSession was rebuilt after encoding-corrupted string literals caused parse risk; HUD rendering was extracted from the main coordinator; main-scene startup, session smoke, anchor reach, defeat, and full victory probes passed. Full IR validation remains blocked by legacy JSON hygiene in governance files."
+		,"2026-07-31 executable harness: the IR validator gained project-root/BOM handling; change contracts, module boundaries, deterministic probe seeds, and a combined quality-gate runner were added. The first high-risk change contract passed IR, architecture, and runtime gates.",
+        "2026-08-04 route-state observability slice: TEST-NORMAL-ROUTE-STATE-REPORT instantiates one enemy per fixed route into a live runtime container, advances both through every waypoint to the shared anchor, and prints configured versus observed waypoints, direction vectors, and an ASCII board projection. IR validation, static parse, runtime probe, grid-route regression, and grid-step regression passed. Evidence: logs/2026-08-04-route-state-ir-validation.log, logs/2026-08-04-route-state-parse.stdout.log, logs/2026-08-04-route-state-runtime.stdout.log, logs/2026-08-04-route-state-grid-route.stdout.log, logs/2026-08-04-route-state-grid-step.stdout.log. grid_step_motion_probe's final movement duration was corrected from 0.20 to 1.0 seconds because 96 px/s cannot traverse the asserted 96px in 0.20 seconds; no gameplay code or route data changed.",
+        "2026-08-04 PLAN-019 authority decision: user delegated the map choice to the gameplay expert, who selected the already runtime-verified 18-slot grid as the more tactically expressive layout. gameplay-ir now aligns its slots, dual routes, and anchor (1032,372) to scripts/config/battlefield_layout.gd and resources/calibration/scene-calibration.v1.json. Post-alignment IR validation, calibration sync, and route-state runtime evidence passed: logs/2026-08-04-grid-authority-ir-validation.log, logs/2026-08-04-grid-authority-calibration-sync.log, logs/2026-08-04-grid-authority-runtime.stdout.log. Legacy reports that describe the early 10-slot slice remain historical records and require a separate documentation-refresh pass.",
+        "2026-08-04 CHANGE-2026-028 engagement recalibration (verified): the tactical_feel_probe control experiment exposed that attack range scale (range_tiles * 78.0) and facing vertical tolerance (72px) in transcendent_unit.gd still encoded the retired pre-grid layout, so on the 96px grid only marginal slots could engage and no wave-1 enemy could be killed. Both constants now derive from BattlefieldLayout.TILE_SIZE. Post-change experiment: no_defense 0 dmg/10 leaks; front_intercept 547.7 dmg/3 kills; merge_weave 362.0 dmg/2 kills; rear_highground 175.3 dmg/0 kills — distinct positional profiles. Regression smoke, victory, anchor-reach, and route-state probes all pass. Evidence: logs/2026-08-04-tactical-feel.stdout.log, logs/2026-08-04-engagement-recal-*.stdout.log. Note: CHANGE-2026-002.json was briefly overwritten during this session and restored from the preserved workspace copy; no content was lost.",
+        "2026-08-04 CHANGE-2026-029 strict Manhattan routes (verified): user flagged diagonal corner-cutting in the board screenshot; the four diagonal segments were absorbed into strict Manhattan turns by folding SLOT-09, SLOT-12, and SLOT-16 into the path (15 deploy slots remain, ids unchanged). Both routes now share convergence tiles (6,2) and (7,2). grid_route_probe gained a Manhattan-adjacency assertion so this class of drift fails loudly next time. Renderer range previews were recalibrated from the stale 78px constant to BattlefieldLayout.TILE_SIZE. surface_bias_probe was retargeted to actual highground slots (SLOT-11/14) after exposing stale ground-slot expectations; stance/pressure/tactical probes retargeted off absorbed slots. All gates pass: IR 0 warnings, calibration sync, grid_route, route_state, tactical_feel (merge_weave now leads with 4 kills via the shared throat), smoke, victory, anchor, stance, pressure, surface_bias. Evidence: logs/2026-08-04-manhattan-*.log.",
+        "2026-08-04 tile-level board metadata exporter (verified): tests/board_metadata_probe.gd projects the layout authority into work/board-metadata/board-latest.json — 40 tiles with row/col keys, terrain layers (route/blocked/slot/open), slot zone/surface/facing/links, and route direction/segment/steps_to_anchor/shared-convergence flags. This is the AI-readable board state for structural review and future art placement gating. Registered as TEST-NORMAL-BOARD-METADATA-EXPORT. Historical slice-01/slice-02/pixel-art baseline documents were bannered as 10-slot-era records pointing at the 15-slot Manhattan authority. Evidence: logs/2026-08-04-board-metadata.log.",
+        "2026-08-04 madness UI-path bugfix (verified): user reported that after a madness promotion the tower stayed on the field. Root cause: main._activate_action('promote') re-read session.selected_slot_id after try_promote had already cleared it on the madness branch, so _remove_unit('') was a no-op and the madness enemy spawned at a fallback position. Existing probes bypassed the action handler with literal slot ids, which is why they stayed green. Fix: handler now uses the slot id captured before try_promote and accepts an optional deterministic promote_roll for testing. New TEST-EDGE-MADNESS-ACTION-PROBE drives the real UI path and asserts the tower is removed and the madness enemy spawns at the origin slot. madness_probe end-state assertion was also rebuilt from a stale 600px magic distance into a full-route anchor-arrival check. Regression: madness, madness_action, madness_suppression, smoke, victory all pass. Evidence: logs/2026-08-04-madness-action.log, logs/2026-08-04-m2-*.log.",
+        "2026-08-04 CHANGE-2026-029 strict Manhattan routes (verified): user flagged diagonal corner-cutting in the board screenshot; the four diagonal segments were absorbed into strict Manhattan turns by folding SLOT-09, SLOT-12, and SLOT-16 into the path (15 deploy slots remain, ids unchanged). Both routes now share convergence tiles (6,2) and (7,2). grid_route_probe gained a Manhattan-adjacency assertion so this class of drift fails loudly next time. Renderer range previews were recalibrated from the stale 78px constant to BattlefieldLayout.TILE_SIZE. surface_bias_probe was retargeted to actual highground slots (SLOT-11/14) after exposing stale ground-slot expectations; stance/pressure/tactical probes retargeted off absorbed slots. All gates pass: IR 0 warnings, calibration sync, grid_route, route_state, tactical_feel (merge_weave now leads with 4 kills via the shared throat), smoke, victory, anchor, stance, pressure, surface_bias. Evidence: logs/2026-08-04-manhattan-*.log."
       ]
     }
   ],

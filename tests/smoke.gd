@@ -3,6 +3,7 @@ extends SceneTree
 const GameSessionScript = preload("res://scripts/services/game_session.gd")
 
 func _init() -> void:
+	seed(20260731)
 	var session: GameSession = GameSessionScript.new()
 	assert(session.current_spirit == 100)
 	assert(session.hand.size() == 5)
@@ -21,9 +22,12 @@ func _init() -> void:
 	assert(session.slot_occupants["SLOT-01"].sequence == 8)
 	var started := session.start_next_wave()
 	assert(started.success and session.phase == GameSession.COMBAT)
+	assert(started.definitions.size() > 0)
 	var combat_deploy := session.try_deploy("SLOT-02")
 	assert(not combat_deploy.success)
 	session.complete_wave()
-	assert(session.phase == GameSession.PREPARE)
+	assert(session.phase == GameSession.WAVE_CLEAR)
+	var advanced := session.acknowledge_wave_clear()
+	assert(advanced.success and session.phase == GameSession.PREPARE)
 	print("SMOKE_PASS: preparation deployment atomicity verified.")
 	quit(0)

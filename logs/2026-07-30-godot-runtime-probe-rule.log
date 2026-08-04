@@ -1,0 +1,27 @@
+2026-07-30
+
+Reason
+- A combat-start bug passed the existing smoke path because session state changed to COMBAT, but enemies still failed to appear at runtime.
+- Root causes were dynamic-engine integration failures rather than high-level combat design errors:
+  - wave definitions were read with the wrong access form
+  - route data reached a typed runtime boundary and failed during enemy configuration
+
+Applied project-side guard
+- Added tests/combat_spawn_probe.gd
+- This probe verifies:
+  - wave start enters combat
+  - enemy spawn queue is populated
+  - spawn system becomes active
+  - runtime enemy nodes are actually instantiated into World/RuntimeEnemies
+
+Applied kit-side guard
+- Updated gamegen-kit/read-gates and system prompt rules.
+- New policy: combat-phase spawn/move/attack/resolve logic is not considered verified until a headless runtime probe proves that scene nodes really instantiate and advance.
+- New policy: Dictionary -> PackedScene instantiate -> typed runtime boundary must be treated as high-risk and requires shortest-path runtime proof.
+
+Operational consequence
+- Future tasks should be less likely to confuse state-machine success with actual runtime success.
+- The preferred validation shape is now:
+  - static / IR validation
+  - targeted headless runtime probe
+  - broader smoke / slice validation

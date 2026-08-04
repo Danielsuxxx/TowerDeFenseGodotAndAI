@@ -1,0 +1,41 @@
+{
+  "id": "CHANGE-2026-024",
+  "status": "draft",
+  "scope": "Make early-wave strategy differences more legible by sharpening the first two wave mixes and surfacing lightweight prepare advice in the HUD.",
+  "risk_level": "low",
+  "source_refs": [
+    "PLAN-018",
+    "PLAN-020"
+  ],
+  "authoritative_modules": [
+    "res://scripts/config/wave_plan_catalog.gd",
+    "res://scripts/main.gd",
+    "res://scripts/ui/main_ui_text.gd",
+    "res://tests/wave_strategy_legibility_probe.gd",
+    "res://tests/hud_message_priority_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not add a new tutorial layer or modal.",
+    "Do not lock placement decisions to fixed pathway-to-surface rules.",
+    "Do not increase permanent HUD clutter."
+  ],
+  "acceptance": [
+    "Wave 1 and wave 2 communicate distinct pressure mixes rather than feeling like the same opening with higher numbers.",
+    "Prepare-phase HUD can surface one lightweight formation or counter hint when the player is idle.",
+    "Selection and feedback still override advice when the player is actively acting."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/wave_strategy_legibility_probe.gd",
+      "res://tests/hud_message_priority_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/prepare_advice_probe.gd",
+      "res://tests/pathway_enemy_duty_probe.gd",
+      "res://tests/ui_layout_probe.gd",
+      "res://tests/smoke.gd"
+    ]
+  }
+}

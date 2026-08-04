@@ -1,0 +1,11 @@
+2026-08-02
+- Captured a recurring verification pain point: structure-layer edits could fail at parse time while the failure only became visible during long probes.
+- Hardened the shared quality harness by adding:
+  - scene parse gate before probe execution
+  - per-step stdout/stderr logs under logs/quality-gates/
+  - explicit timeout classification
+- Updated dev-kit reading and workflow guidance so runtime verification now distinguishes:
+  - scene parse gate
+  - short deterministic probes
+  - long-session probes
+- Recorded the lesson as a reusable dev-kit capability rather than a one-off project fix.

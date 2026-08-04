@@ -1,0 +1,21 @@
+2026-07-30
+
+Reason
+- User approved the conclusion that GDScript should be treated as a high-dynamic language that needs strong constraints, not as a casual scripting layer.
+- Recent combat bugs showed that weak typing, loose dictionary access, and runtime-only engine boundaries create avoidable risk.
+
+Applied project-side action
+- Rewrote scripts/services/game_session.gd into a clean, strongly constrained version.
+- Added explicit scalar types for session state.
+- Replaced loose property-style dictionary assumptions with explicit keyed access.
+- Normalized all player-facing text and removed mojibake from the session authority layer.
+- Kept runtime behavior aligned with the current slice while making the core state machine easier to audit.
+
+Applied kit-side intent
+- This conclusion should be reflected in the dev kit as an ongoing authoring rule:
+  - prefer typed GDScript in authority-layer files
+  - treat dictionary/scene/runtime boundaries as risky
+  - require runtime probes for combat-path verification
+
+Operational consequence
+- Future gameplay iteration should be easier to verify because the session authority layer is now more explicit and less dependent on dynamic assumptions.

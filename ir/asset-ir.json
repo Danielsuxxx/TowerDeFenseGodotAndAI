@@ -4,9 +4,9 @@
       "PLAN-013",
       "PLAN-014"
     ],
-    "text_direction": "2D top-down pixel-art dark fantasy: rain-soaked fog harbor, Victorian steampunk details, occult atmosphere, readable tower-defense battlefield hierarchy. This is a visual sample direction extracted from the confirmed design, not gameplay geometry."
+    "text_direction": "2D illustrated occult-fantasy visual language. Card-facing art uses tarot-inspired framing and clean cel-shaded line art. Battlefield units are simplified in-battle character renders translated from the same costumes, silhouettes and color discipline rather than literal card images."
   },
-  "style_revision": "fog-harbor-sample-r1",
+  "style_revision": "occult-card-illustration-r1",
   "moodboard_refs": [
     "resources/style/style-rules.json"
   ],
@@ -22,7 +22,7 @@
         "PLAN-014"
       ],
       "type": "placeholder",
-      "role": "首个部署切片的统一项目自制像素风占位视觉；由 BattlefieldRenderer/HudRenderer 绘制，不依赖未登记外部贴图。",
+      "role": "Project-authored placeholder used for early slice readability and interaction verification.",
       "dimensions": {
         "width": 48,
         "height": 48
@@ -35,7 +35,7 @@
         "illegal"
       ],
       "layer": "debug_placeholder",
-      "style_revision": "fog-harbor-sample-r1",
+      "style_revision": "occult-card-illustration-r1",
       "generation_status": "placeholder",
       "expected_path": "res://assets/placeholders/debug_placeholder.svg",
       "dependencies": [],
@@ -56,7 +56,7 @@
         "PLAN-014"
       ],
       "type": "scene_visual",
-      "role": "Accepted fog-harbor visual-direction source. Contains no gameplay geometry and is not loaded directly at runtime.",
+      "role": "Earlier fog-harbor scene-direction sample produced under the retired pixel baseline. Kept only as a historical reference until a new illustrated sample is approved.",
       "dimensions": {
         "width": 5504,
         "height": 3072
@@ -67,7 +67,7 @@
       ],
       "layer": "background",
       "style_revision": "fog-harbor-sample-r1",
-      "generation_status": "accepted",
+      "generation_status": "needs_review",
       "expected_path": "res://assets/generated/style_samples/fog_harbor_map_sample.png",
       "dependencies": [],
       "provenance": {
@@ -87,7 +87,7 @@
         "PLAN-014"
       ],
       "type": "sprite",
-      "role": "Moodboard candidate: Sailor friendly-unit visual sample, not a runtime sprite.",
+      "role": "Earlier Sailor style sample from the retired pixel baseline. Must not be treated as the approved look for card art or battlefield units under the new illustrated direction.",
       "dimensions": {
         "width": 1376,
         "height": 768
@@ -116,7 +116,7 @@
         "PLAN-014"
       ],
       "type": "ui",
-      "role": "开发期 UI 中文字体；用于 HUD 可读性验证，不代表最终可再发行字体。",
+      "role": "Development-only Chinese UI font kept only for temporary readability checks.",
       "dimensions": {
         "width": 1,
         "height": 1
@@ -126,8 +126,8 @@
         "regular"
       ],
       "layer": "ui_text",
-      "style_revision": "fog-harbor-sample-r1",
-      "generation_status": "accepted",
+      "style_revision": "occult-card-illustration-r1",
+      "generation_status": "needs_review",
       "expected_path": "res://assets/ui/fonts/simhei-dev.ttf",
       "dependencies": [],
       "provenance": {
@@ -148,7 +148,7 @@
         "PLAN-014"
       ],
       "type": "sprite",
-      "role": "Accepted fog-walking corpse visual-direction sample; not a transparent runtime sprite sheet.",
+      "role": "Earlier enemy moodboard sample from the retired pixel baseline. Needs replacement under the new illustrated direction.",
       "dimensions": {
         "width": 1376,
         "height": 768
@@ -159,7 +159,7 @@
       ],
       "layer": "unit",
       "style_revision": "fog-harbor-sample-r1",
-      "generation_status": "accepted",
+      "generation_status": "needs_review",
       "expected_path": "res://assets/generated/style_samples/fog_zombie_sample.png",
       "dependencies": [
         "ASSET-MAP-FOG-HARBOR-SAMPLE",
@@ -182,7 +182,7 @@
         "PLAN-014"
       ],
       "type": "sprite",
-      "role": "Accepted Sailor visual-direction sample using the map as a style reference; selected over the first candidate, but not a transparent runtime sprite sheet.",
+      "role": "Earlier revised Sailor sample from the retired pixel baseline. Preserved for traceability only.",
       "dimensions": {
         "width": 1376,
         "height": 768
@@ -193,7 +193,7 @@
       ],
       "layer": "unit",
       "style_revision": "fog-harbor-sample-r1",
-      "generation_status": "accepted",
+      "generation_status": "needs_review",
       "expected_path": "res://assets/generated/style_samples/sailor_sample_v2.png",
       "dependencies": [
         "ASSET-MAP-FOG-HARBOR-SAMPLE"
@@ -215,7 +215,7 @@
         "PLAN-014"
       ],
       "type": "scene_visual",
-      "role": "Accepted 1280×720 nearest-neighbor runtime derivative used behind code-defined routes, slots, units and anchor.",
+      "role": "Retired runtime background derivative from the earlier fog-harbor pixel baseline. Removed from active scene binding and retained in IR only as historical traceability.",
       "dimensions": {
         "width": 1280,
         "height": 720
@@ -226,7 +226,7 @@
       ],
       "layer": "background",
       "style_revision": "fog-harbor-sample-r1",
-      "generation_status": "accepted",
+      "generation_status": "needs_review",
       "expected_path": "res://assets/generated/runtime/fog_harbor_outer_1280x720.png",
       "dependencies": [
         "ASSET-MAP-FOG-HARBOR-SAMPLE"
@@ -237,19 +237,26 @@
         "brief_path": "docs/assets/briefs/fog-harbor-map-sample.md"
       },
       "requested_by_task": "asset_fillback",
-      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
-      "fillback_binding": "BIND-MAP-BACKGROUND"
+      "replaces_placeholder": null,
+      "fillback_binding": null
     },
     {
       "id": "ASSET-UI-FONT-NOTO-SANS-CJK-SC",
-      "source_refs": ["PLAN-015"],
+      "source_refs": [
+        "PLAN-015"
+      ],
       "type": "ui",
-      "role": "可再发行的开发期与运行时中文 UI 字体；随附 OFL-1.1 许可文本。",
-      "dimensions": {"width": 1, "height": 1},
+      "role": "Redistributable Chinese UI font for development and runtime.",
+      "dimensions": {
+        "width": 1,
+        "height": 1
+      },
       "transparent_background": true,
-      "states": ["regular"],
+      "states": [
+        "regular"
+      ],
       "layer": "ui_text",
-      "style_revision": "fog-harbor-sample-r1",
+      "style_revision": "occult-card-illustration-r1",
       "generation_status": "accepted",
       "expected_path": "res://assets/ui/fonts/NotoSansSC-wght.ttf",
       "dependencies": [],
@@ -264,17 +271,31 @@
     },
     {
       "id": "ASSET-SAILOR-RUNTIME-SHEET",
-      "source_refs": ["PLAN-013", "PLAN-014", "PLAN-015"],
+      "source_refs": [
+        "PLAN-013",
+        "PLAN-014",
+        "PLAN-015"
+      ],
       "type": "sprite_sheet",
-      "role": "水手四方向 4×4 运行时精灵表；当前已抠图，待在下一视觉接入切片配置帧切换。",
-      "dimensions": {"width": 1254, "height": 1254},
+      "role": "Current transparent Sailor runtime sheet. Usable for slice continuity, but it must be replaced by a battlefield-unit render derived from the new illustrated character direction.",
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
       "transparent_background": true,
-      "states": ["down", "left", "right", "up"],
+      "states": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
       "layer": "unit",
       "style_revision": "fog-harbor-sample-r1",
-      "generation_status": "accepted",
+      "generation_status": "needs_review",
       "expected_path": "res://assets/generated/runtime/sailor_sheet_4x4.png",
-      "dependencies": ["ASSET-SAMPLE-SAILOR-V2"],
+      "dependencies": [
+        "ASSET-SAMPLE-SAILOR-V2"
+      ],
       "provenance": {
         "origin": "OpenAI image generation in this Codex task; chroma-key source retained at res://assets/generated/runtime/sailor_sheet_chromakey_source.png",
         "license_status": "UNRESOLVED: generated-art distribution terms and ownership still require release review",
@@ -300,8 +321,9 @@
     "no_missing_assets": true
   },
   "open_questions": [
-    "The fog-harbor style direction and three preferred samples are user-approved.",
-    "Sailor V2 and Fog-Walking Corpse remain moodboard references until transparent runtime sprite sheets are produced.",
-    "Release licensing for the generated source art and development Chinese font remains unresolved."
+    "The project baseline has moved from fog-harbor pixel samples to the illustrated occult card direction captured in style-rules.json.",
+    "Card presentation and battlefield unit presentation must share one identity system, but battlefield characters must remain direct gameplay renders rather than literal cards.",
+    "Current fog-harbor samples and the Sailor runtime sheet are retained only as temporary slice support and all require replacement or explicit re-approval under the new style direction.",
+    "Release licensing for generated source art remains unresolved."
   ]
 }

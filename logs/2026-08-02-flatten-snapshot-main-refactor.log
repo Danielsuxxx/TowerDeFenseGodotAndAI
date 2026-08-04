@@ -1,0 +1,5 @@
+2026-08-02
+- Used docs/state/flatten-snapshot.md as the pre-change structural check before editing gameplay runtime coordination.
+- Identified main.gd concentration as the first refactor target and extracted combat runtime coordination into scripts/services/combat_runtime_coordinator.gd.
+- Preserved legacy probe compatibility by exposing main.enemy_definitions as a passthrough to the coordinator-owned definitions.
+- Verified smoke, anchor reach, victory, and defeat probes with Godot 4.7.1 console after the refactor.

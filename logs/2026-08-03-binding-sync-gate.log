@@ -1,0 +1,15 @@
+2026-08-03
+
+Summary
+- Added a binding-sync validation gate for the current project and dev kit.
+
+What it checks
+- scene-ir asset bindings reference known assets
+- metadata assets with runtime binding targets are represented in scene-ir binding intent
+- asset-ir and project metadata do not silently drift on style revision or runtime path
+- fillback bindings declared in asset-ir are represented in metadata binding targets
+
+Why
+- Calibration sync already protects “where things are”.
+- Binding sync now protects “who is supposed to consume which semantic asset”.
+- This reduces the chance that placeholder replacement or later art fillback quietly detaches from runtime scene intent.

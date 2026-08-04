@@ -1,0 +1,38 @@
+{
+  "id": "CHANGE-2026-006",
+  "status": "draft",
+  "scope": "Extract battlefield background, route, ritual-field, and anchor drawing out of main.gd while preserving approved graybox geometry and runtime feedback presentation.",
+  "risk_level": "high",
+  "source_refs": ["PLAN-003", "PLAN-004", "PLAN-013", "PLAN-014", "PLAN-018"],
+  "authoritative_modules": [
+    "res://scripts/main.gd",
+    "res://scripts/ui/battlefield_renderer.gd",
+    "res://scripts/config/battlefield_layout.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change approved route coordinates, ritual node coordinates, slot coordinates, map geometry, or asset bindings.",
+    "Do not change anchor position, anchor pulse behavior, or route-spawn flash presentation semantics.",
+    "Do not start formal art replacement in this change."
+  ],
+  "acceptance": [
+    "main.gd delegates battlefield background, route, ritual-field, and anchor drawing to a separate renderer module.",
+    "Route flashes, ritual overlays, danger tint, and anchor pulse visuals remain intact.",
+    "Input-routing, madness, madness suppression, anchor, victory, defeat, smoke, and combat-focus probes still pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260802,
+    "probe_scripts": [
+      "res://tests/input_routing_probe.gd",
+      "res://tests/madness_probe.gd",
+      "res://tests/madness_suppression_probe.gd",
+      "res://tests/anchor_reach_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/defeat_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd",
+      "res://tests/combat_focus_probe.gd"
+    ]
+  }
+}

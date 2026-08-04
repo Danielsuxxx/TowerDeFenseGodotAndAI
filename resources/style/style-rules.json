@@ -3,8 +3,8 @@
     "PLAN-013",
     "PLAN-014"
   ],
-  "style_revision": "fog-harbor-sample-r1",
-  "text_direction": "2D top-down pixel-art dark fantasy: rain-soaked fog harbor, Victorian steampunk details, occult atmosphere, readable tower-defense battlefield hierarchy. This is a visual sample direction extracted from the confirmed design, not gameplay geometry.",
+  "style_revision": "occult-card-illustration-r1",
+  "text_direction": "2D illustrated occult-fantasy visual language. Card art and roster-facing character presentation use decorative tarot-inspired framing, clean line art, flat-to-cel shading, muted gray-violet environments, restrained metallic ornament, and selective bright accent colors. Battlefield units and enemies are not shown as literal cards; they are simplified in-battle character renders derived from the same costume language, silhouette logic, palette discipline, and line treatment so the card-facing identity and battlefield read stay consistent.",
   "moodboard_refs": [
     "docs/assets/briefs/fog-harbor-map-sample.md",
     "docs/assets/briefs/sailor-sample.md",
@@ -12,26 +12,62 @@
   ],
   "palette": {
     "primary": [
-      "coal black #101923",
-      "blue gray #263c49",
-      "wet stone #435764",
-      "brass #c59a51",
-      "spirit cyan #69d9dc",
-      "pollution violet-black #351f3d",
-      "danger crimson #d45b66"
+      "charcoal ink #26232b",
+      "storm gray #5d5966",
+      "mist violet #8e8798",
+      "pale parchment #ece7ef",
+      "aged brass #b89358",
+      "deep umber #5b3d34"
     ],
-    "contrast_rule": "Environment remains low-saturation. Friendly units use readable blue/cyan or pale-gold accents. Enemies use gray-green and violet-black pollution. Reserve crimson/high contrast for danger and madness."
+    "accent": [
+      "spirit cyan #88d7d8",
+      "ritual gold #e2c770",
+      "poison violet #7d5f9d",
+      "grave moss #71806a",
+      "hero green #7eb04c"
+    ],
+    "contrast_rule": "Keep most surfaces soft and muted. Reserve the strongest local contrast for faces, hands, weapons, magical focal points, and gameplay-readable accents. Battlefield readability must survive simplification from card art to in-battle unit render."
   },
   "rendering": {
-    "perspective": "fixed top-down or slight oblique top-down, designed for a 2D tower-defense battlefield",
-    "line_rule": "hard pixel edges, clustered pixels, no anti-aliasing, no painterly brush strokes",
-    "lighting_rule": "cold rainy blue-gray ambient light with sparse warm brass gas lamps; cyan spirit glow is a focal accent",
-    "texture_rule": "limited palette, wet stone reflections, brass patina, gothic masonry and light fog; texture must not obscure units, routes or build slots"
+    "camera_rule": "Battlefield scenes use fixed top-down or slight oblique top-down composition for play readability. Card-facing unit art may use frontal or slight three-quarter character staging, but must remain translatable into the battlefield camera.",
+    "line_rule": "Clean confident outlines with controlled interior line breaks; not pixel art, not painterly texture-heavy rendering, not soft airbrush illustration.",
+    "shading_rule": "Flat-to-cel shading with a small number of shadow bands and selective rim highlights. Prefer shape design over noise texture.",
+    "material_rule": "Cloth, leather, brass and ritual stone should read through large value grouping and crisp edges instead of dense texture.",
+    "battlefield_rule": "Map backdrops stay understated and low-noise. Decorative motifs belong mainly to UI, card presentation, summon panels and character framing, while the battlefield keeps open negative space for routes, slots, units and anchor readability."
+  },
+  "presentation_modes": {
+    "card_portrait": {
+      "use_cases": [
+        "card face",
+        "roster portrait",
+        "promotion preview",
+        "character splash"
+      ],
+      "rules": [
+        "Use elongated vertical composition, decorative occult frame language, and strong centered character staging.",
+        "Let costume motifs and face readability carry identity.",
+        "Do not treat the frame as part of the runtime battlefield sprite."
+      ]
+    },
+    "battlefield_unit": {
+      "use_cases": [
+        "deployed unit",
+        "enemy sprite",
+        "combat silhouette",
+        "selection feedback"
+      ],
+      "rules": [
+        "Translate the same character identity into a simplified gameplay-readable in-battle render.",
+        "Preserve hair shape, coat blocks, weapon read, faction accent color, and silhouette hierarchy from the card version.",
+        "No ornate card border, no large background panel, no typography baked into the unit render."
+      ]
+    }
   },
   "negative_constraints": [
     "Do not add text, UI labels, logos, watermarks, characters beyond the requested subject, or third-party intellectual-property elements.",
     "Do not encode enemy routes, build slots, forbidden cells, collision, navigation, or anchor trigger geometry into generated scene art.",
-    "Do not use anti-aliased illustration, 3D render, anime portrait framing, photorealism, or soft blurred pixel imitation."
+    "Do not revert to low-resolution pixel art, fake pixel filters, 3D renders, photorealism, or overly soft painterly gradients.",
+    "Do not place literal card borders around deployed battlefield units or enemies."
   ],
   "approval_status": "approved"
 }

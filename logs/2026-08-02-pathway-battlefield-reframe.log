@@ -1,0 +1,12 @@
+2026-08-02
+- Reframed the project from generic lane-defense placeholders toward a Lord-of-the-Mysteries-first pathway design.
+- Reset the first five starting units around pathway-authentic Sequence 9/8/7 progressions:
+  - Tyrant: Sailor -> Folk of Rage -> Seafarer
+  - Visionary: Spectator -> Telepathist -> Psychiatrist
+  - Red Priest: Hunter -> Provoker -> Pyromaniac
+  - Justiciar: Arbiter -> Sheriff -> Interrogator
+  - Fool: Seer -> Clown -> Magician
+- Extended the baseline from “early playable sequence names only” to full 9 -> 0 ladders for all five chosen pathways, while keeping runtime implementation scoped to early sequences first.
+- Recorded translation-sensitive naming choices for the Justiciar path to avoid future design/code drift across fan-source variants.
+- Declared fixed_waypoints to be a prototype battlefield strategy rather than the intended final fantasy.
+- Recommended long-term evolution toward ritual-anchor defense with guided dynamic approach instead of permanent classic lane defense.

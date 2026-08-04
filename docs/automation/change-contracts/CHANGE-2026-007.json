@@ -1,0 +1,40 @@
+{
+  "id": "CHANGE-2026-007",
+  "status": "draft",
+  "scope": "Add prepare-phase and post-wave threat preview so the minimum slice communicates the next wave's composition and pressure more clearly without changing approved combat values.",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-004", "PLAN-005", "PLAN-011", "PLAN-017"],
+  "authoritative_modules": [
+    "res://scripts/services/game_session.gd",
+    "res://scripts/ui/main_hud_renderer.gd",
+    "res://scripts/ui/main_ui_text.gd",
+    "res://scripts/main.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change approved wave composition, route coordinates, combat values, or asset bindings.",
+    "Do not alter wave-start timing, suppression cost rules, or wave-clear reward behavior.",
+    "Do not start formal art replacement in this change."
+  ],
+  "acceptance": [
+    "Prepare and wave-clear states expose the next wave composition and total enemy count in the HUD.",
+    "The preview includes a readable pressure hint that helps the player choose between deployment, promotion, and saving spirit.",
+    "Preview, anchor, victory, defeat, smoke, combat focus, and madness probes still pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260802,
+    "probe_scripts": [
+      "res://tests/wave_preview_probe.gd",
+      "res://tests/input_routing_probe.gd",
+      "res://tests/madness_probe.gd",
+      "res://tests/madness_suppression_probe.gd",
+      "res://tests/anchor_reach_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/defeat_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd",
+      "res://tests/combat_focus_probe.gd"
+    ]
+  }
+}

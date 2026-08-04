@@ -3,11 +3,19 @@ extends RefCounted
 
 signal changed
 
+const PathwayRoster = preload("res://scripts/config/pathway_roster.gd")
+const WavePlanCatalog = preload("res://scripts/config/wave_plan_catalog.gd")
+const BattlefieldLayout = preload("res://scripts/config/battlefield_layout.gd")
+const BattlefieldStanceService = preload("res://scripts/services/battlefield_stance_service.gd")
+const PromotionRiskService = preload("res://scripts/services/promotion_risk_service.gd")
+const WavePreviewService = preload("res://scripts/services/wave_preview_service.gd")
+
 const PREPARE := "PREPARE"
 const COMBAT := "COMBAT"
 const WAVE_CLEAR := "WAVE_CLEAR"
 const VICTORY := "VICTORY"
 const DEFEAT := "DEFEAT"
+
 const INITIAL_SPIRIT := 100
 const INITIAL_ANCHOR_INTEGRITY := 10
 const DEPLOY_COST := 30
@@ -15,30 +23,20 @@ const MAX_UNITS := 8
 const WAVE_CLEAR_REWARD := 15
 const SELL_REFUND_RATIO := 0.5
 const SUPPRESSION_COST := 20
-const PROMOTION_COSTS := {9: 40, 8: 70, 7: 110, 6: 160, 5: 230, 4: 320, 3: 440, 2: 600}
-const MADNESS_RATES := {8: 0.02, 7: 0.05, 6: 0.10, 5: 0.20, 4: 0.35, 3: 0.45, 2: 0.60, 1: 0.80}
+const ANCHOR_PRESSURE_PER_DAMAGE := 0.03
+const SUPPRESSION_PRESSURE_PER_DAMAGE := 2
 
-const CARD_DEFINITIONS := [
-	{"id":"CARD_SAILOR_S9", "name":"水手", "pathway":"隐士", "silhouette":"sailor", "color":Color("#3d8fad"), "attack":18.0, "range_tiles":1.2, "attacks_per_second":0.85, "slows":true},
-	{"id":"CARD_MINDREADER_S9", "name":"读心者", "pathway":"隐士", "silhouette":"reader", "color":Color("#80c6c6"), "attack":14.0, "range_tiles":3.0, "attacks_per_second":0.75, "slows":false},
-	{"id":"CARD_HUNTER_S9", "name":"猎人", "pathway":"猎人", "silhouette":"hunter", "color":Color("#c86f58"), "attack":28.0, "range_tiles":3.5, "attacks_per_second":0.6, "slows":false},
-	{"id":"CARD_JUDGE_S9", "name":"审判者", "pathway":"审判", "silhouette":"judge", "color":Color("#dec67a"), "attack":20.0, "range_tiles":2.5, "attacks_per_second":0.7, "slows":false},
-	{"id":"CARD_DIVINER_S9", "name":"占卜家", "pathway":"占卜", "silhouette":"diviner", "color":Color("#aa91d1"), "attack":16.0, "range_tiles":3.0, "attacks_per_second":0.8, "slows":false}
-]
+const PROMOTION_COSTS = PathwayRoster.PROMOTION_COSTS
+const MADNESS_RATES = PathwayRoster.MADNESS_RATES
+const CARD_DEFINITIONS: Array[Dictionary] = PathwayRoster.CARD_DEFINITIONS
 
-const WAVE_DEFINITIONS := [
-	[{"id":"fog_zombie", "count":10}],
-	[{"id":"fog_zombie", "count":6}, {"id":"mirror_wraith", "count":4}],
-	[{"id":"fog_zombie", "count":4}, {"id":"iron_abomination", "count":2}, {"id":"corruption_preacher", "count":1}],
-	[{"id":"fog_zombie", "count":8}, {"id":"ritual_berserker", "count":1}]
-]
-
-var phase := PREPARE
-var current_spirit := INITIAL_SPIRIT
-var total_earned := INITIAL_SPIRIT
-var total_spent := 0
-var anchor_integrity := INITIAL_ANCHOR_INTEGRITY
-var wave := 0
+const WAVE_DEFINITIONS: Array[Dictionary] = WavePlanCatalog.WAVE_DEFINITIONS
+var phase: String = PREPARE
+var current_spirit: int = INITIAL_SPIRIT
+var total_earned: int = INITIAL_SPIRIT
+var total_spent: int = 0
+var anchor_integrity: int = INITIAL_ANCHOR_INTEGRITY
+var wave: int = 0
 var hand: Array[Dictionary] = []
 var selected_card_id := ""
 var selected_slot_id := ""
@@ -61,54 +59,54 @@ func reset() -> void:
 	hand.clear()
 	for card in CARD_DEFINITIONS:
 		hand.append(card.duplicate(true))
-	event_log = ["准备期开始：选择一张非凡者卡牌，再点击空闲部署格。"]
+	event_log = ["Prepare: select a card, then select an empty slot."]
 	changed.emit()
 
 func select_card(card_id: String) -> void:
 	if phase != PREPARE:
 		return
-	for card in hand:
-		if card.id == card_id:
-			selected_card_id = card_id
-			selected_slot_id = ""
-			event_log.push_front("已选择「%s」，请选择部署格。" % card.name)
-			changed.emit()
-			return
+	if _hand_index(card_id) < 0:
+		return
+	selected_card_id = card_id
+	selected_slot_id = ""
+	_log("Card selected.")
 
 func select_unit(slot_id: String) -> void:
-	if slot_occupants.has(slot_id):
-		selected_card_id = ""
-		selected_slot_id = slot_id
-		event_log.push_front("已选择 %s。按 U 升序列，按 S 出售。" % slot_occupants[slot_id].name)
-		changed.emit()
+	if not slot_occupants.has(slot_id):
+		return
+	selected_card_id = ""
+	selected_slot_id = slot_id
+	_log("Unit selected.")
 
 func try_deploy(slot_id: String) -> Dictionary:
-	var result := {"success": false, "reason": "未知错误"}
 	if phase != PREPARE:
-		result.reason = "当前不是准备期"
-		return result
+		return _failure("Deployment is only available in PREPARE.")
 	if selected_card_id.is_empty():
-		result.reason = "请先选择一张手牌"
-		return result
+		return _failure("Select a card first.")
 	if slot_occupants.has(slot_id):
-		result.reason = "该部署格已被占用"
-		return result
+		return _failure("That slot is already occupied.")
+	var slot_surface := BattlefieldLayout.slot_surface(slot_id)
 	if slot_occupants.size() >= MAX_UNITS:
-		result.reason = "已达到场上单位上限"
-		return result
+		return _failure("Unit limit reached.")
 	if current_spirit < DEPLOY_COST:
-		result.reason = "灵性不足"
-		return result
+		return _failure("Not enough spirit.")
 	var card_index := _hand_index(selected_card_id)
 	if card_index < 0:
-		result.reason = "所选卡牌已不在手牌中"
-		return result
+		return _failure("Selected card is unavailable.")
 	var unit: Dictionary = hand[card_index].duplicate(true)
-	unit.sequence = 9
-	unit.invested_spirit = DEPLOY_COST
-	unit.madness = false
-	unit.cooperation = false
-	unit.slow_multiplier = 1.0
+	unit["sequence"] = 9
+	unit["invested_spirit"] = DEPLOY_COST
+	unit["madness"] = false
+	unit["cooperation"] = false
+	unit["slow_multiplier"] = 1.0
+	unit["facing"] = BattlefieldLayout.slot_facing(slot_id)
+	unit["slot_surface"] = slot_surface
+	unit["slot_zone"] = BattlefieldLayout.slot_zone(slot_id)
+	PathwayRoster.apply_sequence_state(unit, 9)
+	unit["facing"] = BattlefieldLayout.slot_facing(slot_id)
+	unit["slot_surface"] = slot_surface
+	unit["slot_zone"] = BattlefieldLayout.slot_zone(slot_id)
+	unit = BattlefieldStanceService.apply_stance(unit, slot_id)
 	current_spirit -= DEPLOY_COST
 	total_spent += DEPLOY_COST
 	hand.remove_at(card_index)
@@ -116,93 +114,117 @@ func try_deploy(slot_id: String) -> Dictionary:
 	selected_card_id = ""
 	selected_slot_id = slot_id
 	_recalculate_cooperation()
-	event_log.push_front("部署成功：%s 驻守 %s，消耗 30 灵性。" % [unit.name, slot_id])
-	changed.emit()
-	return {"success": true, "reason": "部署成功", "unit": unit}
+	_log("Unit deployed.")
+	return {"success": true, "reason": "Deployment complete.", "unit": unit}
 
 func try_sell(slot_id: String) -> Dictionary:
-	var result := {"success": false, "reason": "未知错误"}
 	if phase != PREPARE:
-		result.reason = "出售只允许在准备期"
-		return result
+		return _failure("Selling is only available in PREPARE.")
 	if not slot_occupants.has(slot_id):
-		result.reason = "该部署格没有可出售单位"
-		return result
+		return _failure("No unit is assigned to that slot.")
 	var unit: Dictionary = slot_occupants[slot_id]
-	var refund := int(round(float(unit.invested_spirit) * SELL_REFUND_RATIO))
+	var refund := int(round(float(unit["invested_spirit"]) * SELL_REFUND_RATIO))
 	slot_occupants.erase(slot_id)
 	current_spirit += refund
 	total_earned += refund
 	selected_slot_id = ""
 	_recalculate_cooperation()
-	event_log.push_front("出售 %s，返还 %d 灵性。" % [unit.name, refund])
-	changed.emit()
-	return {"success": true, "reason": "出售成功", "refund": refund}
+	_log("Unit sold.")
+	return {"success": true, "reason": "Unit sold.", "refund": refund}
 
 func try_promote(slot_id: String, roll: float = -1.0) -> Dictionary:
-	var result := {"success": false, "reason": "未知错误", "madness": false}
 	if phase != PREPARE:
-		result.reason = "升序列只允许在准备期"
-		return result
+		return _failure("Promotion is only available in PREPARE.")
 	if not slot_occupants.has(slot_id):
-		result.reason = "请先选择场上单位"
-		return result
+		return _failure("Select a deployed unit first.")
 	var unit: Dictionary = slot_occupants[slot_id]
-	var sequence: int = unit.sequence
+	var sequence := int(unit["sequence"])
 	if sequence <= 1:
-		result.reason = "已经达到一序"
-		return result
-	var cost: int = PROMOTION_COSTS[sequence]
+		return _failure("Unit is already at the highest sequence.")
+	var cost := int(PROMOTION_COSTS[sequence])
 	if current_spirit < cost:
-		result.reason = "灵性不足"
-		return result
+		return _failure("Not enough spirit.")
+
 	var target_sequence := sequence - 1
 	current_spirit -= cost
 	total_spent += cost
-	unit.invested_spirit += cost
-	var rate := _madness_rate(slot_id, target_sequence)
+	unit["invested_spirit"] = int(unit["invested_spirit"]) + cost
+	var preview := _promotion_risk_breakdown(slot_id, target_sequence)
+	var rate := float(preview["rate"])
 	var resolved_roll := randf() if roll < 0.0 else roll
 	if resolved_roll < rate:
 		slot_occupants.erase(slot_id)
 		selected_slot_id = ""
+		unit["sequence"] = target_sequence
+		unit["madness"] = true
+		PathwayRoster.apply_sequence_state(unit, target_sequence)
 		_recalculate_cooperation()
-		event_log.push_front("%s 升至 %d 序时失控（%.0f%%）。" % [unit.name, target_sequence, rate * 100.0])
-		changed.emit()
-		return {"success": true, "reason": "失控", "madness": true, "unit": unit, "target_sequence": target_sequence, "rate": rate}
-	unit.sequence = target_sequence
-	unit.attack *= 1.6
-	unit.attacks_per_second *= 1.2
+		_log("Promotion caused madness.")
+		return {"success": true, "reason": "Promotion caused madness at %d%% risk." % int(round(rate * 100.0)), "madness": true, "unit": unit, "target_sequence": target_sequence, "rate": rate}
+
+	unit["sequence"] = target_sequence
+	PathwayRoster.apply_sequence_state(unit, target_sequence)
+	unit = BattlefieldStanceService.apply_stance(unit, slot_id)
 	slot_occupants[slot_id] = unit
-	event_log.push_front("%s 稳定升至 %d 序（失控率 %.0f%%）。" % [unit.name, target_sequence, rate * 100.0])
-	changed.emit()
-	return {"success": true, "reason": "升序列成功", "madness": false, "unit": unit, "rate": rate}
+	_log("Promotion complete.")
+	return {"success": true, "reason": "Promotion complete. Madness risk was %d%%." % int(round(rate * 100.0)), "madness": false, "unit": unit, "rate": rate}
+
+func suppression_cost() -> int:
+	return PromotionRiskService.suppression_cost(SUPPRESSION_COST, INITIAL_ANCHOR_INTEGRITY, anchor_integrity, slot_occupants, SUPPRESSION_PRESSURE_PER_DAMAGE)
+
+func try_suppress_madness(enemy_id: String) -> Dictionary:
+	if phase != COMBAT:
+		return _failure("Suppression is only available in COMBAT.")
+	if not enemy_id.begins_with("madness_"):
+		return _failure("Focused enemy is not a madness unit.")
+	var cost := suppression_cost()
+	if current_spirit < cost:
+		return _failure("Not enough spirit.")
+	current_spirit -= cost
+	total_spent += cost
+	_log("Madness suppressed.")
+	return {"success": true, "reason": "Madness suppressed for %d spirit." % cost, "cost": cost}
 
 func start_next_wave() -> Dictionary:
 	if phase != PREPARE:
-		return {"success": false, "reason": "当前不能开始波次"}
+		return _failure("Cannot start a wave from this phase.")
 	if wave >= WAVE_DEFINITIONS.size():
-		return {"success": false, "reason": "所有波次已完成"}
+		return _failure("All waves are complete.")
 	wave += 1
 	phase = COMBAT
 	selected_card_id = ""
-	event_log.push_front("第 %d 波开始：战斗期禁止部署、出售和升序列。" % wave)
-	changed.emit()
-	return {"success": true, "reason": "波次开始", "wave": wave, "definitions": WAVE_DEFINITIONS[wave - 1]}
+	selected_slot_id = ""
+	var wave_data: Dictionary = WAVE_DEFINITIONS[wave - 1]
+	_log("Wave started.")
+	return {
+		"success": true,
+		"reason": "Wave started.",
+		"wave": wave,
+		"definitions": Array(wave_data.get("entries", [])),
+		"intent_id": String(wave_data.get("intent_id", "")),
+		"intent_title": String(wave_data.get("intent_title", "")),
+		"intent_hint": String(wave_data.get("intent_hint", ""))
+	}
+
+func acknowledge_wave_clear() -> Dictionary:
+	if phase != WAVE_CLEAR:
+		return _failure("No wave-clear acknowledgement is pending.")
+	phase = PREPARE
+	_log("Prepare phase resumed.")
+	return {"success": true, "reason": "Prepare phase resumed."}
 
 func resolve_enemy_killed(reward: int) -> void:
 	current_spirit += reward
 	total_earned += reward
-	event_log.push_front("敌人已击败，获得 %d 灵性。" % reward)
-	changed.emit()
+	_log("Enemy defeated.")
 
 func resolve_enemy_reached_anchor() -> void:
 	anchor_integrity = max(0, anchor_integrity - 1)
 	if anchor_integrity <= 0:
 		phase = DEFEAT
-		event_log.push_front("现实锚点破碎：防线失守。")
+		_log("Anchor failed.")
 	else:
-		event_log.push_front("敌人抵达锚点，完整度 %d / %d。" % [anchor_integrity, INITIAL_ANCHOR_INTEGRITY])
-	changed.emit()
+		_log("Enemy reached the anchor.")
 
 func complete_wave() -> void:
 	if phase != COMBAT:
@@ -211,50 +233,85 @@ func complete_wave() -> void:
 	total_earned += WAVE_CLEAR_REWARD
 	while hand.size() < CARD_DEFINITIONS.size():
 		hand.append(CARD_DEFINITIONS[hand.size()].duplicate(true))
-	if wave >= WAVE_DEFINITIONS.size():
-		phase = VICTORY
-		event_log.push_front("四波敌潮已清除：首轮胜利。")
-	else:
-		phase = WAVE_CLEAR
-		event_log.push_front("第 %d 波结算：获得 15 灵性，手牌已补满。按空格继续。" % wave)
-		phase = PREPARE
-	changed.emit()
+	phase = VICTORY if wave >= WAVE_DEFINITIONS.size() else WAVE_CLEAR
+	_log("Wave resolved.")
 
 func selected_card() -> Dictionary:
 	var index := _hand_index(selected_card_id)
 	return hand[index] if index >= 0 else {}
 
+func promotion_preview(slot_id: String) -> Dictionary:
+	if not slot_occupants.has(slot_id):
+		return {}
+	var unit: Dictionary = slot_occupants[slot_id]
+	var sequence := int(unit["sequence"])
+	if sequence <= 1 or not PROMOTION_COSTS.has(sequence):
+		return {}
+	var target_sequence := sequence - 1
+	var preview := _promotion_risk_breakdown(slot_id, target_sequence)
+	return {
+		"cost": int(PROMOTION_COSTS[sequence]),
+		"target_sequence": target_sequence,
+		"rate": float(preview["rate"]),
+		"base_rate": float(preview["base_rate"]),
+		"formation_guard": float(preview["formation_guard"]),
+		"calm_aura": float(preview["calm_aura"]),
+		"fate_guard": float(preview["fate_guard"]),
+		"anchor_pressure": float(preview["anchor_pressure"])
+	}
+
+func next_wave_preview() -> Dictionary:
+	return WavePreviewService.build_preview(wave, WAVE_DEFINITIONS)
+
+func _failure(reason: String) -> Dictionary:
+	return {"success": false, "reason": reason, "madness": false}
+
+func _log(message: String) -> void:
+	event_log.push_front(message)
+	changed.emit()
+
 func _hand_index(card_id: String) -> int:
-	for index in hand.size():
-		if hand[index].id == card_id:
+	for index in range(hand.size()):
+		if String(hand[index]["id"]) == card_id:
 			return index
 	return -1
-
 func _madness_rate(slot_id: String, target_sequence: int) -> float:
-	var neighbors := 0
-	for other_slot in slot_occupants:
-		if other_slot != slot_id and _are_orthogonal_neighbors(slot_id, other_slot):
-			neighbors += 1
-	return clamp(float(MADNESS_RATES[target_sequence]) - neighbors * 0.08, 0.05, 0.80)
+	return float(_promotion_risk_breakdown(slot_id, target_sequence)["rate"])
+
+func _promotion_risk_breakdown(slot_id: String, target_sequence: int) -> Dictionary:
+	return PromotionRiskService.promotion_risk_breakdown(slot_id, target_sequence, slot_occupants, MADNESS_RATES, ANCHOR_PRESSURE_PER_DAMAGE, INITIAL_ANCHOR_INTEGRITY, anchor_integrity, Callable(self, "_are_orthogonal_neighbors"))
 
 func _recalculate_cooperation() -> void:
-	for slot_id in slot_occupants:
+	for slot_id_variant in slot_occupants:
+		var slot_id := String(slot_id_variant)
 		var unit: Dictionary = slot_occupants[slot_id]
-		unit.cooperation = false
-		unit.slow_multiplier = 1.0
-		for other_slot in slot_occupants:
-			if other_slot != slot_id and _are_orthogonal_neighbors(slot_id, other_slot):
-				var other: Dictionary = slot_occupants[other_slot]
-				if unit.pathway == other.pathway and unit.slows:
-					unit.cooperation = true
-					unit.slow_multiplier = 1.15
+		unit = BattlefieldStanceService.apply_stance(unit, slot_id)
+		unit["cooperation"] = false
+		unit["linked_allies"] = 0
+		unit["formation_attack_bonus"] = float(unit.get("stance_attack_bonus", 1.0))
+		unit["effective_range_tiles"] = float(unit.get("range_tiles", 0.0)) * float(unit.get("stance_range_bonus", 1.0))
+		unit["effective_attack_speed"] = float(unit.get("attacks_per_second", 0.0)) * float(unit.get("stance_attack_speed_bonus", 1.0))
+		unit["effective_block_count"] = max(0, int(unit.get("block_count", 0)) + int(unit.get("stance_block_bonus", 0)))
+		unit["slow_multiplier"] = 1.0
+		if String(unit.get("pathway", "")) == "visionary":
+			unit["focus_bonus"] = float(unit.get("focus_bonus", 1.0)) * float(unit.get("stance_focus_bonus", 1.0))
+			unit["suppression_discount"] = int(unit.get("suppression_discount", 0)) + int(unit.get("stance_suppression_discount_bonus", 0))
+		elif String(unit.get("pathway", "")) == "red_priest":
+			unit["execute_bonus"] = float(unit.get("execute_bonus", 1.0)) * float(unit.get("stance_execute_bonus", 1.0))
+		elif String(unit.get("pathway", "")) == "justiciar":
+			unit["madness_bonus"] = float(unit.get("madness_bonus", 1.0)) * float(unit.get("stance_madness_bonus", 1.0))
+		for other_slot_variant in slot_occupants:
+			var other_slot := String(other_slot_variant)
+			if other_slot == slot_id or not _are_orthogonal_neighbors(slot_id, other_slot):
+				continue
+			unit["linked_allies"] = int(unit.get("linked_allies", 0)) + 1
+			var other: Dictionary = slot_occupants[other_slot]
+			if String(unit["pathway"]) == String(other["pathway"]) and bool(unit["slows"]):
+				unit["cooperation"] = true
+				unit["slow_multiplier"] = 1.15
+		var links := int(unit.get("linked_allies", 0))
+		if links > 0:
+			unit["formation_attack_bonus"] = float(unit.get("formation_attack_bonus", 1.0)) + minf(0.12, 0.04 * float(links))
 		slot_occupants[slot_id] = unit
-
 func _are_orthogonal_neighbors(a: String, b: String) -> bool:
-	var ai := int(a.get_slice("-", 1)) - 1
-	var bi := int(b.get_slice("-", 1)) - 1
-	var ar := ai / 5
-	var ac := ai % 5
-	var br := bi / 5
-	var bc := bi % 5
-	return abs(ar - br) + abs(ac - bc) == 1
+	return BattlefieldLayout.are_linked_slots(a, b)

@@ -1,0 +1,42 @@
+{
+  "id": "CHANGE-2026-020",
+  "status": "draft",
+  "scope": "Encode wave-by-wave tactical intent into the combat slice so each wave pushes a different board question instead of reusing the same formation logic every round.",
+  "risk_level": "medium",
+  "source_refs": [
+    "PLAN-003",
+    "PLAN-014",
+    "PLAN-016",
+    "PLAN-018"
+  ],
+  "authoritative_modules": [
+    "res://scripts/services/game_session.gd",
+    "res://scripts/services/combat_state.gd",
+    "res://scripts/services/wave_preview_service.gd",
+    "res://tests/wave_tactical_intent_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not add more than four waves to the minimum slice.",
+    "Do not replace the current enemy roster.",
+    "Do not make the preview system depend on formal art."
+  ],
+  "acceptance": [
+    "Each of the four waves carries a distinct tactical intent readable from preview data.",
+    "Wave route plans can override default enemy bias when needed to create wave identity.",
+    "The minimum slice asks for front, flank, weave, and anchor thinking across the four-wave run."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/wave_tactical_intent_probe.gd",
+      "res://tests/prepare_advice_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/pressure_tactics_probe.gd",
+      "res://tests/combat_spawn_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/smoke.gd"
+    ]
+  }
+}

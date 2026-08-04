@@ -1,0 +1,28 @@
+2026-08-02
+- Replaced the first five placeholder combat-class identities with pathway-authentic Sequence 9 titles while preserving existing card ids for probe compatibility.
+- Added full 9 -> 0 sequence ladders to runtime card definition data for:
+  - Tyrant
+  - Visionary
+  - Red Priest
+  - Justiciar
+  - Fool
+- Added sequence-state application so promotion now updates:
+  - current sequence title
+  - role text
+  - core attack cadence
+  - pathway-specific early-sequence traits
+- Reassigned early-sequence battlefield identities:
+  - Tyrant/Sailor line now owns storm drag and early splash pressure
+  - Visionary/Spectator line now owns focus support, calm aura, and suppression discount
+  - Red Priest/Hunter line now owns execute pressure and early fireburst
+  - Justiciar/Arbiter line now owns anti-madness verdict pressure and exposure ripple
+  - Fool/Seer line now owns omen exposure and focused fate bonus
+- Updated HUD and selection text to show pathway-authentic display names instead of generic placeholder labels.
+- Updated role_identity_probe to validate the new Spectator and Seer responsibilities instead of the previous placeholder Diviner logic.
+- Validation results:
+  - smoke probe: pass
+  - role identity probe: pass
+  - anchor reach probe: pass
+  - victory probe: pass
+- Known follow-up:
+  - role_identity_probe still exits with leaked CanvasItem/ObjectDB/resource warnings from temporary Node2D test objects; behavior passes but cleanup polish remains.

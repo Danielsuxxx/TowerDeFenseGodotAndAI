@@ -1,0 +1,34 @@
+{
+  "project_name": "REPLACE_ME",
+  "planning_title": "Optional planning title",
+  "status": "planning",
+  "current_slice": "Describe the current vertical slice or milestone.",
+  "progress_snapshot": {
+    "updated_at": "2026-07-31",
+    "dimensions": {
+      "engineering_stability": {
+        "score": 0,
+        "summary": "How stable the runtime, architecture, and validation gates are."
+      },
+      "gameplay_completion": {
+        "score": 0,
+        "summary": "How much of the approved playable loop is actually implemented."
+      },
+      "scene_blockout_completion": {
+        "score": 0,
+        "summary": "How much of the battlefield coordinate, route, slot, and anchor blockout is real."
+      },
+      "vision_realization": {
+        "score": 0,
+        "summary": "How close the current build is to the user's intended game fantasy and feel."
+      },
+      "art_implementation": {
+        "status": "not_started",
+        "summary": "Formal production art progress stays separate from blockout progress."
+      }
+    },
+    "next_focus": [
+      "List the next concrete work items here."
+    ]
+  }
+}

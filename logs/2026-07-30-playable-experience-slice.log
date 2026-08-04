@@ -1,0 +1,9 @@
+2026-07-30 playable experience slice
+Scope: visible match controls, card/unit information, range previews, combat focus targeting, phase and result feedback.
+Godot: 4.7.1.stable.official.a13da4feb
+IR validation: PASS, 0 warnings.
+Godot editor import: PASS, exit 0.
+Smoke probe: PASS, exit 0.
+Combat focus probe: PASS, exit 0.
+Manual window observation: PASS for preparation action bar, selected-card information, deployed-unit range/action state, and combat focus instruction/threat count.
+Known limit: placeholder battlefield presentation remains intentionally unresolved pending the later art unification pass.

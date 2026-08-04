@@ -1,0 +1,15 @@
+2026-08-02
+- Added pathway-specific madness enemy metadata so madness bodies no longer read as one shared corruption shell.
+- Madness enemies now carry pathway inversion marks for:
+  - Tyrant
+  - Visionary
+  - Red Priest
+  - Justiciar
+  - Fool
+- Added a pathway-labeled madness reversal popup when a promoted unit loses control.
+- Cleaned temporary node lifecycle in role_identity_probe so the earlier test-exit leak warnings no longer reproduced in the current pass.
+- Validation results:
+  - madness probe: pass
+  - madness suppression probe: pass
+  - role identity probe: pass
+  - sequence progression probe: pass

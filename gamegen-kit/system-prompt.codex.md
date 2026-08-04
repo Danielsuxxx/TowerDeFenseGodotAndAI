@@ -30,6 +30,8 @@
 - 路径策略只能是 `fixed_waypoints`、`path2d`、`astar_grid`、`navigation_agent` 之一。固定路线没有明确需求时不要引入 Experimental `NavigationAgent2D`。
 - 图像不拥有玩法语义。路径、建造格、禁建区、碰撞、导航、终点触发范围只能来自 Gameplay/Scene IR；美术按 `guides/art-assets.md` 的链路交接给宿主生成环境。
 - **代码与美术在开发期交织**：实现某个功能点时发现缺视觉资产，不得跳过 IR 直接在工程引用未登记图片。先在 `asset-ir.json` 登记 `generation_status: planned` 条目并用 `placeholder_policy` 占位让代码跑通，输出 brief 交宿主环境生成；资产产出后回填 `generation_status: accepted`、替换占位引用为真实路径、重跑受影响 Test IR。前置规划链和按需交织闭环共用同一 asset-ir 和 generation_status 状态机。
+- 当背景已绑定但主循环尚未稳定时，优先补“轻量标定层”而不是投入正式审美统一。标定层应在 Godot 的窗口/世界坐标体系内记录入口、拐点、锚点、部署区等参考点，用同一组坐标驱动逻辑与调试呈现，避免基于截图或局部视图反复目测修点。
+- 路线、格位、锚点等覆盖层的审美统一排在完整玩法主循环之后；在此之前只要求可校准、可验证、可重开，不要求正式美术完成度。
 
 ## 验证状态规则
 
@@ -50,3 +52,42 @@
 7. **风险与待确认项**：阻塞项、版本风险、下一步必须由用户确认的决定。
 
 未经用户确认时，输出停在 IR 草案、问题与计划，不输出正式游戏代码或资源变更。
+
+## Runtime probe supplement (2026-07-30)
+
+- For combat-phase systems, do not treat session state changes alone as sufficient evidence.
+- Verification must include at least one headless runtime probe proving that the relevant runtime nodes were actually instantiated into the scene tree and advanced as expected.
+- Treat `Dictionary -> PackedScene instantiate -> typed array / signal / runtime node` boundaries as high-risk engine integration points; without a shortest-path runtime probe, they must not be reported as fully verified.
+
+## GDScript constraint supplement (2026-07-30)
+
+- Treat GDScript as a high-dynamic language that requires strong constraints, especially in authority-layer and combat-path files.
+- Prefer explicit scalar types, typed arrays, typed dictionaries where practical, and explicit keyed access over loose dynamic assumptions.
+- Do not treat GDScript like a casual glue script when it owns gameplay state, economy, combat resolution, or runtime scene orchestration.
+- When a file crosses dictionary data, PackedScene instantiation, signals, and runtime nodes, increase skepticism and pair the implementation with a headless runtime probe.
+
+## Progress reporting supplement (2026-07-31)
+
+- Do not report a single blended progress percentage for a game project.
+- Progress snapshots must track five separate dimensions:
+  - `engineering_stability`
+  - `gameplay_completion`
+  - `scene_blockout_completion`
+  - `vision_realization`
+  - `art_implementation`
+- `scene_blockout_completion` and `art_implementation` are different. Graybox routes, slots, debug markers, and coordinate calibration do not count as formal art implementation.
+- `vision_realization` measures closeness to the user's intended game, not closeness to runtime completeness.
+- If formal art production has not started, report `art_implementation.status = not_started`.
+- Store project-local snapshots in `docs/state/project-state.json` and keep them aligned with the shared template.
+
+## Flatten snapshot supplement (2026-08-02)
+
+- For structurally complex runtime tasks, generate or refresh the project flatten snapshot before editing coordinator files.
+- The flatten snapshot is a compact overview of live scene structure, runtime containers, active contracts, progress state, and verification entrypoints.
+- Use it as a project-orientation layer, not as a substitute for direct source inspection.
+
+## Runtime gate hardening supplement (2026-08-02)
+
+- When editing `main.gd`, battlefield authority files, scene structure, or other high-fanout runtime coordination code, require a scene parse gate before long probes.
+- Do not interpret a timed-out long probe as equivalent to a gameplay failure without checking whether a compile/parse error, stale Godot process, or wrapper-level waiting issue happened first.
+- Prefer the shared quality harness so each gate step leaves separate stdout/stderr logs and the failure happens as early as possible.

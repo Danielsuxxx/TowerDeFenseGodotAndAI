@@ -26,18 +26,24 @@ const REQUIRED_ROOTS = {
 };
 
 function parseArgs(argv) {
-  const result = { kitRoot: path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), irDir: null, strict: false };
+  const result = {
+    kitRoot: path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
+    projectRoot: process.cwd(),
+    irDir: null,
+    strict: false
+  };
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
     if (argument === '--kit-root') result.kitRoot = path.resolve(argv[++index] ?? '');
+    else if (argument === '--project-root') result.projectRoot = path.resolve(argv[++index] ?? '');
     else if (argument === '--ir-dir') result.irDir = argv[++index] ?? null;
     else if (argument === '--strict') result.strict = true;
     else if (argument === '--help' || argument === '-h') {
-      console.log('Usage: node tools/validate-ir.mjs [--kit-root <kit-root>] [--ir-dir <ir-directory>] [--strict]');
+      console.log('Usage: node tools/validate-ir.mjs [--kit-root <kit-root>] [--project-root <project-root>] [--ir-dir <ir-directory>] [--strict]');
       process.exit(0);
     } else throw new Error(`Unknown argument: ${argument}`);
   }
-  result.irDir = path.resolve(result.kitRoot, result.irDir ?? 'templates');
+  result.irDir = path.resolve(result.projectRoot, result.irDir ?? 'ir');
   return result;
 }
 
@@ -63,7 +69,8 @@ function asArray(value, label, { nonEmpty = false } = {}) {
 }
 function readJson(filePath) {
   try {
-    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    // UTF-8 BOM is a transport artifact, not part of a canonical JSON value.
+    return JSON.parse(fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, ''));
   } catch (cause) {
     error(`Invalid JSON: ${filePath}: ${cause.message}`);
     return null;

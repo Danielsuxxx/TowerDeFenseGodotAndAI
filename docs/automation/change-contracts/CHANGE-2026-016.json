@@ -1,0 +1,38 @@
+{
+  "id": "CHANGE-2026-016",
+  "status": "draft",
+  "scope": "Automate runtime battlefield screenshot capture so development runs can produce a current frame image without manual user screenshots.",
+  "risk_level": "medium",
+  "source_refs": [
+    "PLAN-014",
+    "PLAN-016",
+    "PLAN-018"
+  ],
+  "authoritative_modules": [
+    "res://scripts/main.gd",
+    "res://scripts/services/runtime_capture_service.gd",
+    "res://tests/runtime_capture_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change approved gameplay values, route geometry, slot geometry, or combat rules.",
+    "Do not make screenshot capture depend on external desktop automation.",
+    "Do not introduce formal art assets or new runtime input requirements."
+  ],
+  "acceptance": [
+    "A development run can automatically save a current battlefield image into a project-local capture folder.",
+    "The capture path is stable enough for repeated inspection and does not require manual screenshot steps.",
+    "The automated capture path does not break existing runtime gates or input routing."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/runtime_capture_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/input_routing_probe.gd",
+      "res://tests/combat_focus_probe.gd",
+      "res://tests/smoke.gd"
+    ]
+  }
+}

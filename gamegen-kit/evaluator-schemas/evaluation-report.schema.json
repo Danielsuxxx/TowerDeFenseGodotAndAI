@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gamegen-kit/evaluator-schemas/evaluation-report.schema.json",
+  "title": "AI Game Evaluation Report",
+  "type": "object",
+  "required": [
+    "report_version",
+    "evaluated_at",
+    "scope",
+    "build_ref",
+    "inputs",
+    "summary",
+    "issues",
+    "human_review"
+  ],
+  "properties": {
+    "report_version": {
+      "type": "string"
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "logic",
+        "runtime",
+        "visual",
+        "consistency",
+        "player_proxy",
+        "mixed"
+      ]
+    },
+    "build_ref": {
+      "type": "string",
+      "description": "Build ID, commit hash, branch label, or local run label."
+    },
+    "inputs": {
+      "type": "object",
+      "required": [
+        "design_refs",
+        "runtime_refs",
+        "visual_refs"
+      ],
+      "properties": {
+        "design_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "runtime_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "visual_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "behavior_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "comparison_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "verdict",
+        "confidence",
+        "headline"
+      ],
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "warning",
+            "fail"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "headline": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    },
+    "human_review": {
+      "type": "object",
+      "required": [
+        "required",
+        "reasons"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "issue": {
+      "type": "object",
+      "required": [
+        "id",
+        "dimension",
+        "verdict",
+        "severity",
+        "confidence",
+        "title",
+        "evidence",
+        "probable_cause",
+        "suggested_fix_direction",
+        "human_review_needed"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "dimension": {
+          "type": "string",
+          "enum": [
+            "logic",
+            "runtime",
+            "readability",
+            "feedback",
+            "pacing",
+            "style",
+            "content",
+            "learning",
+            "target"
+          ]
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "warning",
+            "fail"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "probable_cause": {
+          "type": "string"
+        },
+        "suggested_fix_direction": {
+          "type": "string"
+        },
+        "human_review_needed": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

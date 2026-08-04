@@ -1,0 +1,16 @@
+2026-08-03
+
+Summary
+- Promoted scene calibration from passive documentation into executable validation.
+- Locked the current project baseline to graybox-first gameplay + window-coordinate calibration + asset metadata binding.
+
+Changes
+- Added `gamegen-kit/tools/validate-calibration-sync.mjs`.
+- Wired calibration sync into `gamegen-kit/tools/run-quality-gates.mjs`.
+- Updated read-gate and workflow docs to require calibration sync when a project-local calibration file exists.
+- Added `docs/design/GRAYBOX_CALIBRATION_EXECUTION_BASELINE.md` as the project-facing execution note.
+
+Why
+- Recent route/background drift showed that human screenshot inspection is not reliable enough as the placement authority.
+- The project already had calibration labels and asset metadata, but they were not yet hard enough to prevent silent divergence.
+- This change keeps gameplay and scene work moving without prematurely forcing formal art production.

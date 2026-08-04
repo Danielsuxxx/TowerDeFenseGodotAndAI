@@ -1,0 +1,38 @@
+{
+  "id": "CHANGE-2026-023",
+  "status": "draft",
+  "scope": "Reduce HUD instruction noise by making the message strip single-focus and action-prioritized instead of concatenating multiple guidance sources.",
+  "risk_level": "low",
+  "source_refs": [
+    "PLAN-018",
+    "PLAN-016"
+  ],
+  "authoritative_modules": [
+    "res://scripts/main.gd",
+    "res://scripts/ui/main_hud_renderer.gd",
+    "res://scripts/ui/main_ui_text.gd",
+    "res://tests/hud_message_priority_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not add new combat mechanics.",
+    "Do not expand the HUD with additional permanent panels.",
+    "Do not reintroduce concatenated selection-plus-feedback message strings."
+  ],
+  "acceptance": [
+    "The top message strip shows one current priority message instead of combining multiple sources.",
+    "Transient feedback overrides lower-priority instructional text.",
+    "Prepare and selection prompts are shorter and more action-oriented."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/hud_message_priority_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/ui_layout_probe.gd",
+      "res://tests/wave_feedback_readability_probe.gd",
+      "res://tests/smoke.gd"
+    ]
+  }
+}

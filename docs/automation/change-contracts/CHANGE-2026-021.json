@@ -1,0 +1,43 @@
+{
+  "id": "CHANGE-2026-021",
+  "status": "draft",
+  "scope": "Improve wave readability with lighter but more precise tactical feedback at wave start, during combat, and when the anchor is hit.",
+  "risk_level": "low",
+  "source_refs": [
+    "PLAN-003",
+    "PLAN-014",
+    "PLAN-016",
+    "PLAN-018"
+  ],
+  "authoritative_modules": [
+    "res://scripts/main.gd",
+    "res://scripts/services/combat_state.gd",
+    "res://scripts/ui/main_hud_renderer.gd",
+    "res://scripts/ui/main_ui_text.gd",
+    "res://tests/wave_feedback_readability_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not add new combat systems.",
+    "Do not increase UI clutter with additional permanent panels.",
+    "Do not remove the existing wave-preview panel."
+  ],
+  "acceptance": [
+    "Wave start feedback includes tactical intent rather than only a generic start message.",
+    "Combat HUD can surface a concise tactical hint while the wave is active.",
+    "Anchor-hit feedback explicitly tells the player that the current line is leaking."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/wave_feedback_readability_probe.gd",
+      "res://tests/wave_feedback_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/wave_tactical_intent_probe.gd",
+      "res://tests/pressure_tactics_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/smoke.gd"
+    ]
+  }
+}

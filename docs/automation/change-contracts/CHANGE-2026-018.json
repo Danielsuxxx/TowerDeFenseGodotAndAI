@@ -1,0 +1,43 @@
+{
+  "id": "CHANGE-2026-018",
+  "status": "draft",
+  "scope": "Deepen battlefield strategy by binding deploy slots to meaningful stance zones so frontline, flank, weave, rear, and anchor placements create distinct tactical value without hard restrictions.",
+  "risk_level": "medium",
+  "source_refs": [
+    "PLAN-003",
+    "PLAN-014",
+    "PLAN-016",
+    "PLAN-018"
+  ],
+  "authoritative_modules": [
+    "res://scripts/config/battlefield_layout.gd",
+    "res://scripts/services/battlefield_stance_service.gd",
+    "res://scripts/services/prepare_advisor_service.gd",
+    "res://tests/battlefield_stance_probe.gd",
+    "res://tests/prepare_advice_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not hard-lock pathways to specific surfaces or slot families.",
+    "Do not replace the current two-route board with a new route topology.",
+    "Do not add formal art assets or external dependencies."
+  ],
+  "acceptance": [
+    "At least one real flank family exists on the board and affects pathway stance outcomes.",
+    "Prepare advice reacts to more than intercept density alone and reflects the new tactical layers.",
+    "Players still retain placement freedom, but poor placement now trades efficiency for flexibility."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/battlefield_stance_probe.gd",
+      "res://tests/prepare_advice_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/formation_overlay_probe.gd",
+      "res://tests/input_routing_probe.gd",
+      "res://tests/combat_focus_probe.gd",
+      "res://tests/smoke.gd"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "CHANGE-2026-014",
+  "status": "draft",
+  "scope": "Clarify enemy-type × pathway-duty relationships by giving runtime enemies explicit threat traits and making each pathway react more distinctly to swarm, fast, durable, control, boss, and madness threats.",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-003", "PLAN-005", "PLAN-010", "PLAN-011", "PLAN-017", "PLAN-018"],
+  "authoritative_modules": [
+    "res://scripts/entities/enemy.gd",
+    "res://scripts/entities/transcendent_unit.gd",
+    "res://scripts/services/combat_runtime_coordinator.gd",
+    "res://tests/pathway_enemy_duty_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change slot coordinates, route coordinates, anchor coordinates, or calibration data.",
+    "Do not change approved wave composition or current enemy base health / reward tables.",
+    "Do not remove existing stance, promotion-tension, or pathway-sequence progression behavior."
+  ],
+  "acceptance": [
+    "Runtime enemies expose explicit type traits that gameplay logic can read instead of relying only on enemy ids.",
+    "Each pathway gains at least one clearer preferred target class in real combat logic.",
+    "The resulting differences are probeable and readable without requiring formal art.",
+    "Calibration sync, binding sync, pathway-duty, stance, promotion tension, sequence progression, madness suppression, formation, preview, prepare-signal, anchor, victory, defeat, smoke, and combat-focus probes still pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/pathway_enemy_duty_probe.gd",
+      "res://tests/battlefield_stance_probe.gd",
+      "res://tests/promotion_tension_probe.gd",
+      "res://tests/sequence_progression_probe.gd",
+      "res://tests/madness_suppression_probe.gd",
+      "res://tests/formation_synergy_probe.gd",
+      "res://tests/formation_overlay_probe.gd",
+      "res://tests/prepare_advice_probe.gd",
+      "res://tests/wave_preview_probe.gd",
+      "res://tests/input_routing_probe.gd",
+      "res://tests/madness_probe.gd",
+      "res://tests/anchor_reach_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/defeat_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd",
+      "res://tests/combat_focus_probe.gd"
+    ]
+  }
+}

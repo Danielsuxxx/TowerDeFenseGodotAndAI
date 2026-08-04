@@ -1,0 +1,13 @@
+2026-07-30
+
+Reason
+- Project work validated a reusable 2D asset production pattern that was richer than the existing generic asset-request and fillback notes.
+- The kit needed a first-class guide for the staged path from style sample approval to runtime-ready asset binding.
+
+Actions
+- Added `gamegen-kit/guides/2d-asset-production-loop.md`.
+- Routed `asset_request` and `asset_fillback` tasks through that guide in `gamegen-kit/godep-core/task-routing.json`.
+- Linked the existing art guide to the new production-loop guide.
+
+Outcome
+- Future 2D art work can distinguish style-validation samples from runtime asset fillback, keep placeholder discipline, verify transparency and dimensions, and rerun affected tests after binding changes.

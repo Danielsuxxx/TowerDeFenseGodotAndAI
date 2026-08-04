@@ -1,0 +1,78 @@
+{
+  "version": "v1",
+  "routes": [
+    {
+      "task_type": "logic_evaluation",
+      "description": "Evaluate whether game rules, state transitions, economy, and wave resolution match design intent.",
+      "primary_scope": "logic",
+      "recommended_inputs": [
+        "plan-index.json",
+        "gameplay-ir.json",
+        "scene-ir.json",
+        "test-ir.json",
+        "runtime probe logs"
+      ],
+      "required_outputs": [
+        "evaluation-report.schema.json"
+      ]
+    },
+    {
+      "task_type": "runtime_evaluation",
+      "description": "Evaluate whether runtime nodes, signals, and scene behavior actually occur as intended in the live scene tree.",
+      "primary_scope": "runtime",
+      "recommended_inputs": [
+        "headless probe results",
+        "scene-tree observations",
+        "runtime logs",
+        "combat probes"
+      ],
+      "required_outputs": [
+        "evaluation-report.schema.json"
+      ]
+    },
+    {
+      "task_type": "visual_readability_evaluation",
+      "description": "Evaluate whether players can read the battlefield, units, enemies, UI, and event feedback.",
+      "primary_scope": "visual",
+      "recommended_inputs": [
+        "screenshots",
+        "video clips",
+        "style-rules.json",
+        "asset-ir.json"
+      ],
+      "required_outputs": [
+        "evaluation-report.schema.json"
+      ]
+    },
+    {
+      "task_type": "consistency_evaluation",
+      "description": "Evaluate whether mechanics, tone, feedback, content, and style align into one coherent build.",
+      "primary_scope": "consistency",
+      "recommended_inputs": [
+        "style-rules.json",
+        "asset-ir.json",
+        "gameplay-ir.json",
+        "scene-ir.json",
+        "screenshots",
+        "play clips"
+      ],
+      "required_outputs": [
+        "evaluation-report.schema.json"
+      ]
+    },
+    {
+      "task_type": "player_proxy_evaluation",
+      "description": "Evaluate likely friction, misunderstanding, or exploitation from simulated player styles.",
+      "primary_scope": "player_proxy",
+      "recommended_inputs": [
+        "interaction scripts",
+        "runtime probes",
+        "screenshots",
+        "evaluation prompts for conservative/aggressive/novice/optimizer proxies"
+      ],
+      "required_outputs": [
+        "evaluation-report.schema.json"
+      ]
+    }
+  ]
+}

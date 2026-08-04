@@ -1,14 +1,26 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/editor/scene_preview_overlay.gd" id="2_preview"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
 
 [node name="World" type="Node2D" parent="."]
 
+[node name="BuildSlots" type="Node2D" parent="World"]
+
+[node name="BattlefieldRenderer" type="Node2D" parent="World"]
+
+[node name="EditorPreviewOverlay" type="Node2D" parent="World"]
+script = ExtResource("2_preview")
+
 [node name="RuntimeUnits" type="Node2D" parent="World"]
 
 [node name="RuntimeEnemies" type="Node2D" parent="World"]
 
 [node name="RuntimeProjectiles" type="Node2D" parent="World"]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="HudRenderer" type="Node2D" parent="HUD"]

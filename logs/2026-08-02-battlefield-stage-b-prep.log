@@ -1,0 +1,9 @@
+2026-08-02
+- Began the first structural battlefield upgrade away from anonymous dual-lane defense.
+- Added semantic battlefield authority for:
+  - ingress breaches
+  - ritual seal nodes
+  - central weave
+  - anchor gate
+- Kept fixed waypoint runtime movement intact, but reframed those paths as prototype intrusion lines inside a ritual-anchor defense space.
+- Updated scene IR rationale so fixed_waypoints are explicitly treated as a transitional scaffold rather than the intended final battlefield identity.

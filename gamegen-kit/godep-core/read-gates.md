@@ -48,3 +48,67 @@
 - 静态校验通过后才可做 Godot 导入或 headless 检查。
 - 运行/体验验证必须覆盖 `test-ir.json` 的正常、边界、重开路径。
 - 没有运行证据时，仅可标记 `implemented_unverified` 或 `blocked`。
+## 4.1 Runtime probe supplement (2026-07-30)
+
+- For any newly added combat-phase spawn, movement, attack, hit, or wave-resolution logic, add at least one Godot headless runtime probe.
+- The probe must verify not only state changes, but that the relevant scene nodes actually enqueue, instantiate, and advance in the live scene tree.
+- Any chain that crosses `Dictionary -> Scene instantiate -> typed Array / signal / runtime node` is high-risk and requires shortest-path runtime proof before it can be reported as verified.
+
+## GDScript constraint supplement (2026-07-30)
+
+- Treat GDScript as a high-dynamic language that requires strong constraints, especially in authority-layer and combat-path files.
+- Prefer explicit scalar types, typed arrays, typed dictionaries where practical, and explicit keyed access over loose dynamic assumptions.
+- Do not treat GDScript like a casual glue script when it owns gameplay state, economy, combat resolution, or runtime scene orchestration.
+- When a file crosses dictionary data, PackedScene instantiation, signals, and runtime nodes, increase skepticism and pair the implementation with a headless runtime probe.
+
+## Executable change contract (2026-07-31)
+
+- Every medium, high, or critical implementation task must create one project-local JSON change contract from `templates/change-contract.json` before changing Godot runtime files.
+- A contract names its authoritative modules, forbidden changes, observable acceptance conditions, deterministic seed, focused probes, and regression probes.
+- A contract with invalid JSON, missing deterministic probes, or a failed quality gate cannot be marked `verified`.
+- Run the project quality harness with `node gamegen-kit/tools/run-quality-gates.mjs --kit-root gamegen-kit --project-root . --contract <project-relative-contract.json> --godot <godot-console-executable>`.
+
+## Flatten snapshot supplement (2026-08-02)
+
+- For structurally complex Godot tasks, refresh and read the project flatten snapshot before editing runtime coordination files.
+- The default generator is `node gamegen-kit/tools/render-flatten-snapshot.mjs --project-root .`.
+- The default output is `docs/state/flatten-snapshot.md`.
+- Treat the flatten snapshot as an orientation layer that complements, but does not replace, IR, source files, or change contracts.
+- If the flatten snapshot and the live source disagree, report the drift and prefer live source plus approved IR over the stale snapshot.
+
+## Runtime gate hardening supplement (2026-08-02)
+
+- For scene-structure or coordinator-file changes, do not jump directly from source edits to long probes.
+- First pass a **scene parse gate**: headless-open the main scene and confirm that runtime scripts compile and the scene instantiates.
+- Then run short deterministic probes, then long victory/defeat probes.
+- Treat `probe timeout` and `probe failure` as different classes:
+  - timeout may indicate process hygiene, wrapper waiting issues, or a missing fast-fail gate;
+  - failure may indicate a real compile or gameplay issue.
+- Prefer the shared quality harness for final gate runs so each step leaves separate stdout/stderr logs and parse errors fail earlier.
+
+## Calibration sync supplement (2026-08-03)
+
+- For gameplay-facing 2D scenes that keep a project-local calibration file, treat calibration as an executable gate rather than a passive note.
+- The default project contract is:
+  - `scripts/config/battlefield_layout.gd` or equivalent layout authority
+  - `resources/calibration/scene-calibration.v1.json`
+  - `resources/assets/project-asset-metadata.seed.json`
+- Fail the gate when any of the following happens:
+  - slot, route, or anchor coordinates drift between layout authority and calibration authority
+  - route-render authority and runtime enemy-route authority diverge
+  - asset metadata points at non-existent calibration ids
+- This gate is still logic-first. It protects placement confidence before final art, and should not be confused with aesthetic review.
+
+## Binding sync supplement (2026-08-03)
+
+- When a project has both `ir/scene-ir.json` and project-local asset metadata, treat scene binding intent and asset binding intent as a shared executable contract.
+- The minimum synchronized set is:
+  - `ir/scene-ir.json`
+  - `resources/assets/project-asset-metadata.seed.json`
+  - `ir/asset-ir.json`
+- Fail the gate when:
+  - scene-ir references an unknown asset id
+  - metadata declares runtime binding targets but scene-ir has no matching asset-binding presence
+  - asset-ir and metadata drift on runtime path or style revision for the same semantic asset
+  - fillback bindings exist in asset-ir but are not represented in metadata binding targets
+- This gate protects the binding layer, not final art quality.

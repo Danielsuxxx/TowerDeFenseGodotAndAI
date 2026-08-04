@@ -1,5 +1,7 @@
 # 切片 01：准备期部署灰盒验证报告
 
+> **历史记录（2026-08-04 标注）**：本文描述的 10 格布局已被取代。当前权威为 PLAN-019/PLAN-020 确认的 15 格严格曼哈顿网格（锚点 1032,372），详见 `ir/gameplay-ir.json` 与 `resources/calibration/scene-calibration.v1.json`。本文仅作为早期验证证据保留。
+
 ## 范围
 
 - 验证 `BOOT → PREPARE` 的初始化结果。

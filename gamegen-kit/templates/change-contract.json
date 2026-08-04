@@ -1,0 +1,16 @@
+{
+  "id": "CHANGE-YYYY-NNN",
+  "status": "draft",
+  "scope": "Describe one bounded gameplay or technical change.",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-000"],
+  "authoritative_modules": ["res://scripts/services/example.gd"],
+  "forbidden_changes": ["No unapproved gameplay values or asset bindings."],
+  "acceptance": ["Describe an observable success condition."],
+  "verification": {
+    "deterministic": true,
+    "seed": 0,
+    "probe_scripts": ["res://tests/example_probe.gd"],
+    "regression_probes": ["res://tests/smoke.gd"]
+  }
+}

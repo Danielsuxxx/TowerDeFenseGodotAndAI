@@ -1,0 +1,40 @@
+{
+  "id": "CHANGE-2026-025",
+  "status": "draft",
+  "scope": "Resolve the board-vs-line conflict by making enemy travel read as ingress-to-grid-center movement and by removing legacy route-line rendering from the battlefield view.",
+  "risk_level": "medium",
+  "source_refs": [
+    "PLAN-017",
+    "PLAN-020"
+  ],
+  "authoritative_modules": [
+    "res://scripts/config/battlefield_layout.gd",
+    "res://scripts/ui/battlefield_renderer.gd",
+    "res://scripts/main.gd",
+    "res://scripts/editor/scene_preview_overlay.gd",
+    "res://tests/grid_route_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not reintroduce a second visual route language on top of the tile board.",
+    "Do not move deploy slots or anchor geometry in this change.",
+    "Do not add freehand route lines across the board to compensate for tile readability."
+  ],
+  "acceptance": [
+    "Battlefield view no longer shows legacy route lines that conflict with tile-route rendering.",
+    "Enemy route point data aligns with route tile centers rather than an unrelated path sketch.",
+    "Ingress markers and spawn feedback remain readable after the route-line removal."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260804,
+    "probe_scripts": [
+      "res://tests/grid_route_probe.gd",
+      "res://tests/combat_spawn_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/ui_layout_probe.gd",
+      "res://tests/runtime_capture_probe.gd",
+      "res://tests/smoke.gd"
+    ]
+  }
+}

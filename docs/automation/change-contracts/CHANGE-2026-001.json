@@ -1,0 +1,33 @@
+{
+  "id": "CHANGE-2026-001",
+  "status": "verified",
+  "scope": "Repair the session authority parse failure, extract HUD presentation from the main scene coordinator, and stabilize core runtime probes without changing approved gameplay values or map geometry.",
+  "risk_level": "high",
+  "source_refs": ["PLAN-004", "PLAN-005", "PLAN-007", "PLAN-008", "PLAN-009", "PLAN-011", "PLAN-016", "PLAN-017"],
+  "authoritative_modules": [
+    "res://scripts/services/game_session.gd",
+    "res://scripts/main.gd",
+    "res://scripts/ui/main_hud_renderer.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change approved combat values, wave composition, route coordinates, map geometry, or asset bindings.",
+    "Do not move economy, phase, or settlement ownership out of GameSession."
+  ],
+  "acceptance": [
+    "The main scene starts without script parse errors.",
+    "Deployment, victory, defeat, and anchor-reach runtime probes pass.",
+    "HUD presentation is owned by a separate renderer module."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260731,
+    "probe_scripts": [
+      "res://tests/anchor_reach_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/defeat_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd"
+    ]
+  }
+}

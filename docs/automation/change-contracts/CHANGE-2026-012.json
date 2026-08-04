@@ -1,0 +1,47 @@
+{
+  "id": "CHANGE-2026-012",
+  "status": "draft",
+  "scope": "Make promotion, madness, and suppression tension more felt by introducing anchor-pressure risk, fate-based stability support, dynamic suppression pressure, and readable promotion-risk breakdown text.",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-005", "PLAN-008", "PLAN-010", "PLAN-016", "PLAN-017", "PLAN-018"],
+  "authoritative_modules": [
+    "res://scripts/services/game_session.gd",
+    "res://scripts/config/pathway_roster.gd",
+    "res://scripts/main.gd",
+    "res://tests/promotion_tension_probe.gd",
+    "res://tests/madness_suppression_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change approved slot coordinates, route coordinates, anchor coordinates, or asset bindings.",
+    "Do not change wave composition, spawn timing, or anchor integrity maximum values.",
+    "Do not remove existing pathway-specific combat identity that already passes sequence progression probes."
+  ],
+  "acceptance": [
+    "Promotion risk becomes higher after anchor damage and lower when supported by stabilizing nearby pathways.",
+    "Suppression cost remains 20 in the baseline one-madness/no-anchor-damage case, but scales upward under battlefield pressure.",
+    "Selected-unit detail surfaces promotion risk in a more explainable way instead of showing only a flat percentage.",
+    "Calibration sync, sequence progression, madness suppression, formation, preview, prepare-signal, anchor, victory, defeat, smoke, and combat-focus probes still pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/promotion_tension_probe.gd",
+      "res://tests/sequence_progression_probe.gd",
+      "res://tests/madness_suppression_probe.gd",
+      "res://tests/formation_synergy_probe.gd",
+      "res://tests/formation_overlay_probe.gd",
+      "res://tests/prepare_advice_probe.gd",
+      "res://tests/wave_preview_probe.gd",
+      "res://tests/input_routing_probe.gd",
+      "res://tests/madness_probe.gd",
+      "res://tests/anchor_reach_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/defeat_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd",
+      "res://tests/combat_focus_probe.gd"
+    ]
+  }
+}

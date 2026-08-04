@@ -1,0 +1,15 @@
+2026-08-02
+- Strengthened the visible and readable feel of early pathway promotion for the five chosen pathways.
+- Added promotion-result feedback text and combat popups so successful advancement now clearly names the new sequence title.
+- Added lightweight pathway/sequence visual marks to runtime unit drawing so Sequence 8 and Sequence 7 units read differently from Sequence 9 placeholders.
+- Added sequence_progression_probe to verify that all five pathways gain a real 8 -> 7 gameplay shift:
+  - Tyrant: storm bounce pressure
+  - Visionary: full calm/suppression support
+  - Red Priest: flame burst
+  - Justiciar: ripple verdict damage
+  - Fool: stronger fate pressure
+- Validation results:
+  - sequence progression probe: pass
+  - smoke probe: pass
+  - victory probe: pass
+  - role identity probe: pass (with existing temporary-node cleanup warnings still present)

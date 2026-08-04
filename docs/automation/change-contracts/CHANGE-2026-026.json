@@ -1,0 +1,40 @@
+{
+  "id": "CHANGE-2026-026",
+  "status": "draft",
+  "scope": "Strengthen the board-game feel by making enemies snap and briefly pause at grid centers instead of reading as uninterrupted line glides.",
+  "risk_level": "medium",
+  "source_refs": [
+    "PLAN-017",
+    "PLAN-020"
+  ],
+  "authoritative_modules": [
+    "res://scripts/entities/enemy.gd",
+    "res://tests/grid_step_motion_probe.gd",
+    "res://tests/blocking_probe.gd",
+    "res://tests/combat_resolve_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not replace combat movement with a new animation subsystem.",
+    "Do not remove slow, block, or anchor-reach semantics.",
+    "Do not reintroduce freeform line-path presentation."
+  ],
+  "acceptance": [
+    "Enemies visibly snap to route grid centers and hold there briefly before the next step.",
+    "Blocking and clean combat resolution still function after the movement change.",
+    "Fast and durable enemies may retain different movement feel without breaking the shared grid-step model."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260804,
+    "probe_scripts": [
+      "res://tests/grid_step_motion_probe.gd",
+      "res://tests/blocking_probe.gd",
+      "res://tests/combat_resolve_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/grid_route_probe.gd",
+      "res://tests/combat_spawn_probe.gd",
+      "res://tests/smoke.gd"
+    ]
+  }
+}

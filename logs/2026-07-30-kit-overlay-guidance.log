@@ -1,0 +1,11 @@
+2026-07-30
+
+Reason
+- Fixed-route tasks had clear data authority rules but lacked a reusable rule for how code-defined overlays should visually attach to an already accepted background.
+
+Actions
+- Added `gamegen-kit/knowledge/godot-wiki/07-scene-attached-overlays.md`.
+- Routed `fixed_enemy_route` tasks through that note in `gamegen-kit/godep-core/task-routing.json`.
+
+Outcome
+- Future fixed-route work will read both movement/path evidence and scene-attached overlay guidance before choosing how to visualize routes above approved art.

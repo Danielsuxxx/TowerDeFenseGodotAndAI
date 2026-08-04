@@ -1,0 +1,45 @@
+{
+  "id": "CHANGE-2026-019",
+  "status": "draft",
+  "scope": "Bind enemy pressure profiles and unit slot duties together so route pressure actually changes tactical value instead of remaining a presentation-only label.",
+  "risk_level": "medium",
+  "source_refs": [
+    "PLAN-003",
+    "PLAN-014",
+    "PLAN-016",
+    "PLAN-018"
+  ],
+  "authoritative_modules": [
+    "res://scripts/entities/enemy.gd",
+    "res://scripts/entities/transcendent_unit.gd",
+    "res://scripts/services/game_session.gd",
+    "res://scripts/services/prepare_advisor_service.gd",
+    "res://scripts/services/wave_preview_service.gd",
+    "res://tests/pressure_tactics_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not add new enemy families or new waves.",
+    "Do not hard-lock player placement choices.",
+    "Do not rewrite the whole combat loop."
+  ],
+  "acceptance": [
+    "North and south pressure routes apply real runtime enemy profile differences.",
+    "At least two pathways gain different combat value from the same enemy depending on slot duty.",
+    "Prepare advice can point at route-duty tradeoffs instead of only raw density gaps."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/pressure_tactics_probe.gd",
+      "res://tests/prepare_advice_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/battlefield_stance_probe.gd",
+      "res://tests/formation_overlay_probe.gd",
+      "res://tests/input_routing_probe.gd",
+      "res://tests/combat_focus_probe.gd",
+      "res://tests/smoke.gd"
+    ]
+  }
+}

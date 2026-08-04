@@ -1,0 +1,104 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+ROUTE_STATE_REPORT_JSON_BEGIN
+{
+  "probe": "route_state_report",
+  "strategy": "fixed_waypoints",
+  "anchor": {"x": 1032, "y": 372},
+  "routes": [
+    {
+      "route_index": 0,
+      "pressure": "north_pressure",
+      "runtime_steps": 84,
+      "configured_waypoints": [
+        {"index": 0, "x": 96, "y": 180},
+        {"index": 1, "x": 192, "y": 180},
+        {"index": 2, "x": 288, "y": 180},
+        {"index": 3, "x": 384, "y": 180},
+        {"index": 4, "x": 480, "y": 180},
+        {"index": 5, "x": 576, "y": 276},
+        {"index": 6, "x": 672, "y": 276},
+        {"index": 7, "x": 768, "y": 276},
+        {"index": 8, "x": 864, "y": 372},
+        {"index": 9, "x": 1032, "y": 372}
+      ],
+      "observed_waypoints": [
+        {"index": 0, "x": 96, "y": 180},
+        {"index": 1, "x": 192, "y": 180},
+        {"index": 2, "x": 288, "y": 180},
+        {"index": 3, "x": 384, "y": 180},
+        {"index": 4, "x": 480, "y": 180},
+        {"index": 5, "x": 576, "y": 276},
+        {"index": 6, "x": 672, "y": 276},
+        {"index": 7, "x": 768, "y": 276},
+        {"index": 8, "x": 864, "y": 372},
+        {"index": 9, "x": 1032, "y": 372}
+      ],
+      "direction_vectors": [
+      {"from": 0, "to": 1, "dx": 96, "dy": 0},
+      {"from": 1, "to": 2, "dx": 96, "dy": 0},
+      {"from": 2, "to": 3, "dx": 96, "dy": 0},
+      {"from": 3, "to": 4, "dx": 96, "dy": 0},
+      {"from": 4, "to": 5, "dx": 96, "dy": 96},
+      {"from": 5, "to": 6, "dx": 96, "dy": 0},
+      {"from": 6, "to": 7, "dx": 96, "dy": 0},
+      {"from": 7, "to": 8, "dx": 96, "dy": 96},
+      {"from": 8, "to": 9, "dx": 168, "dy": 0}
+      ],
+      "anchor_reached": true
+    },
+    {
+      "route_index": 1,
+      "pressure": "south_pressure",
+      "runtime_steps": 103,
+      "configured_waypoints": [
+        {"index": 0, "x": 96, "y": 564},
+        {"index": 1, "x": 192, "y": 564},
+        {"index": 2, "x": 288, "y": 564},
+        {"index": 3, "x": 384, "y": 564},
+        {"index": 4, "x": 480, "y": 564},
+        {"index": 5, "x": 576, "y": 468},
+        {"index": 6, "x": 672, "y": 468},
+        {"index": 7, "x": 768, "y": 468},
+        {"index": 8, "x": 864, "y": 372},
+        {"index": 9, "x": 1032, "y": 372}
+      ],
+      "observed_waypoints": [
+        {"index": 0, "x": 96, "y": 564},
+        {"index": 1, "x": 192, "y": 564},
+        {"index": 2, "x": 288, "y": 564},
+        {"index": 3, "x": 384, "y": 564},
+        {"index": 4, "x": 480, "y": 564},
+        {"index": 5, "x": 576, "y": 468},
+        {"index": 6, "x": 672, "y": 468},
+        {"index": 7, "x": 768, "y": 468},
+        {"index": 8, "x": 864, "y": 372},
+        {"index": 9, "x": 1032, "y": 372}
+      ],
+      "direction_vectors": [
+      {"from": 0, "to": 1, "dx": 96, "dy": 0},
+      {"from": 1, "to": 2, "dx": 96, "dy": 0},
+      {"from": 2, "to": 3, "dx": 96, "dy": 0},
+      {"from": 3, "to": 4, "dx": 96, "dy": 0},
+      {"from": 4, "to": 5, "dx": 96, "dy": -96},
+      {"from": 5, "to": 6, "dx": 96, "dy": 0},
+      {"from": 6, "to": 7, "dx": 96, "dy": 0},
+      {"from": 7, "to": 8, "dx": 96, "dy": -96},
+      {"from": 8, "to": 9, "dx": 168, "dy": 0}
+      ],
+      "anchor_reached": true
+    }
+  ]
+}
+ROUTE_STATE_REPORT_JSON_END
+ROUTE_STATE_REPORT_ASCII_BEGIN
+Legend: N=north route, S=south route, M=merged anchor approach, #=blocked, .=open
+      c0 c1 c2 c3 c4 c5 c6 c7
+r0 |  N  N  N  N  .  .  .  #
+r1 |  .  .  .  .  N  N  N  .
+r2 |  #  #  #  #  #  .  .  M
+r3 |  .  .  .  .  S  S  S  .
+r4 |  S  S  S  S  .  .  .  #
+anchor -> (1032, 372)
+ROUTE_STATE_REPORT_ASCII_END
+ROUTE_STATE_PASS: two runtime enemies advanced through every configured waypoint and reached the shared anchor.

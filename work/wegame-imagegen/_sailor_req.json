@@ -1,0 +1,10 @@
+{
+  "model": "gemini-3-pro-image-preview",
+  "stream": false,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Generate a 4x4 game sprite sheet on a fully transparent background. Subject: a chibi top-down sailor defender character for a low-saturation occult-fantasy tower defense game. Design: storm-hardened young sailor, weathered teal-blue coat with brass buttons, rolled-up sleeves, a single harpoon held in the right hand (ONE weapon only, never dual-wielding), short tousled hair, determined calm expression. Palette discipline: coal black, blue-grey, muted teal, brass accents; no bright saturated colors. Grid layout rules (STRICT): exactly 4 rows x 4 columns of equal square cells with clear empty space between cells. Row 1 = character facing DOWN (toward viewer), 4 walk-cycle frames left to right. Row 2 = facing LEFT, 4 walk frames. Row 3 = facing RIGHT, 4 walk frames. Row 4 = facing UP (back view), 4 walk frames. Consistent size and silhouette in every cell; feet near the bottom of each cell; crisp clean edges suitable for downscaling to 96px; no ground shadow, no background scenery, no text, no grid lines, no borders."
+    }
+  ]
+}

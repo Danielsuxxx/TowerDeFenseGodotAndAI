@@ -7,7 +7,10 @@
     "PLAN-004",
     "PLAN-005",
     "PLAN-013",
-    "PLAN-014"
+    "PLAN-014",
+    "PLAN-016",
+    "PLAN-017",
+    "PLAN-018"
   ],
   "engine": {
     "family": "Godot 4.x",
@@ -34,7 +37,7 @@
     {
       "path": "World/BuildSlots",
       "type": "Node2D",
-      "role": "authoritative build-slot presentation container",
+      "role": "grid-slot presentation container aligned to the battlefield layout authority",
       "source_refs": [
         "PLAN-003",
         "PLAN-005"
@@ -79,7 +82,7 @@
     {
       "path": "World/BattlefieldRenderer",
       "type": "Node2D",
-      "role": "project-authored pixel-art graybox visual renderer; it reads confirmed geometry but does not define it",
+      "role": "project-authored tile-grid graybox visual renderer; it reads confirmed geometry but does not define it",
       "source_refs": [
         "PLAN-003",
         "PLAN-013",
@@ -96,14 +99,25 @@
         "PLAN-009",
         "PLAN-014"
       ]
+    },
+    {
+      "path": "World/EditorPreviewOverlay",
+      "type": "Node2D",
+      "role": "editor-visible tool overlay that previews background, routes, slots, and anchor without redefining gameplay authority",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-014",
+        "PLAN-018"
+      ]
     }
   ],
   "path_strategy": {
-    "kind": "path2d",
-    "rationale": "Two authored, fixed enemy routes have confirmed points in gameplay-ir.map. Path2D remains the future technical projection; this deployment-only slice only renders their IR-defined visual guide.",
+    "kind": "fixed_waypoints",
+    "rationale": "The current playable slice still runs on explicit waypoint arrays, but the visible battlefield is now expressed as a tile-grid board with predeclared pressure corridors, deploy surfaces, and an anchor approach. fixed_waypoints remain the implementation scaffold while the player-facing language shifts toward a grid strategy battlefield.",
     "source_refs": [
       "PLAN-003",
-      "PLAN-014"
+      "PLAN-014",
+      "PLAN-018"
     ],
     "evidence_refs": [
       "gamegen-kit/knowledge/godot-wiki/03-pathfinding-and-navigation.md",
@@ -157,6 +171,28 @@
         "PLAN-009",
         "PLAN-011"
       ]
+    },
+    {
+      "name": "combat_feedback",
+      "emitter": "Main combat presentation layer",
+      "consumer": "HUD/HudRenderer",
+      "effect": "Track wave totals plus spawn, hit, kill, leak, anchor-danger, and settlement summary as readable on-screen feedback only.",
+      "source_refs": [
+        "PLAN-004",
+        "PLAN-011",
+        "PLAN-017"
+      ]
+    },
+    {
+      "name": "madness_suppressed",
+      "emitter": "HUD match action dispatch",
+      "consumer": "GameSession and Main combat layer",
+      "effect": "Spend the approved suppression cost, remove the focused madness enemy, and surface a readable suppression confirmation without changing combat reward ownership.",
+      "source_refs": [
+        "PLAN-008",
+        "PLAN-009",
+        "PLAN-016"
+      ]
     }
   ],
   "data_bindings": [
@@ -186,7 +222,7 @@
     {
       "id": "RES-MAIN-SCENE",
       "path": "res://scenes/main.tscn",
-      "role": "future main scene",
+      "role": "runtime main scene for the tile-grid graybox battlefield slice",
       "source_refs": [
         "PLAN-001",
         "PLAN-002"
@@ -199,12 +235,37 @@
       "source_refs": [
         "PLAN-005"
       ]
+    },
+    {
+      "id": "RES-EDITOR-PREVIEW-OVERLAY",
+      "path": "res://scripts/editor/scene_preview_overlay.gd",
+      "role": "tool script for editor-visible battlefield preview and calibration overlay",
+      "source_refs": [
+        "PLAN-018"
+      ]
+    },
+    {
+      "id": "RES-SCENE-CALIBRATION",
+      "path": "res://resources/calibration/scene-calibration.v1.json",
+      "role": "authoritative scene and HUD calibration label source for asset binding, preview, and later fillback",
+      "source_refs": [
+        "PLAN-018"
+      ]
+    },
+    {
+      "id": "RES-BATTLEFIELD-LAYOUT",
+      "path": "res://scripts/config/battlefield_layout.gd",
+      "role": "battlefield authority for grid coordinates, deploy surfaces, anchor lane, slots, and current pressure-route waypoints",
+      "source_refs": [
+        "PLAN-003",
+        "PLAN-018"
+      ]
     }
   ],
   "asset_bindings": [
     {
       "asset_id": "ASSET-PLACEHOLDER-DEBUG",
-      "consumer": "Procedural slot, route, anchor, unit-silhouette and HUD placeholders that remain active above the accepted background.",
+      "consumer": "Procedural tile-grid board, route-guide, anchor, unit-silhouette and HUD placeholders used until formal art replaces them.",
       "source_refs": [
         "PLAN-013"
       ]
@@ -213,15 +274,6 @@
       "asset_id": "ASSET-UI-FONT-SIMHEI-DEV",
       "consumer": "HudRenderer draw_string calls in scripts/main.gd",
       "source_refs": [
-        "PLAN-014"
-      ]
-    },
-    {
-      "asset_id": "ASSET-MAP-FOG-HARBOR-RUNTIME",
-      "consumer": "scripts/main.gd MAP_BACKGROUND preload and BattlefieldRenderer background draw",
-      "source_refs": [
-        "PLAN-003",
-        "PLAN-013",
         "PLAN-014"
       ]
     }
@@ -240,12 +292,44 @@
         "PLAN-005",
         "PLAN-014"
       ]
+    },
+    {
+      "action": "click_match_action",
+      "source_refs": [
+        "PLAN-004",
+        "PLAN-007",
+        "PLAN-016"
+      ],
+      "role": "Screen-rendered action controls dispatch existing GameSession operations for starting a wave, continuing after settlement, promotion, selling, and restarting."
+    },
+    {
+      "action": "click_enemy_focus",
+      "source_refs": [
+        "PLAN-002",
+        "PLAN-003",
+        "PLAN-004",
+        "PLAN-016"
+      ],
+      "role": "During COMBAT, selects a live runtime enemy as the non-authoritative preferred target for friendly auto-attacks."
+    },
+    {
+      "action": "click_match_suppress",
+      "source_refs": [
+        "PLAN-008",
+        "PLAN-009",
+        "PLAN-016"
+      ],
+      "role": "During COMBAT, suppresses the currently focused madness enemy for 20 spirit when legal."
     }
   ],
   "debug_views": [
     "Spirit balance and phase label.",
     "Hand count and BuildSlot occupancy count.",
-    "Development-only event log for deployment success/failure."
+    "Development-only event log for deployment success/failure.",
+    "Visible action bar, phase-specific objective and focused-enemy feedback for the playable experience slice.",
+    "Combat progress, floating combat feedback, and per-wave settlement summary.",
+    "Focused-madness suppression affordance and suppression result feedback.",
+    "Editor-visible battlefield preview layer for background, routes, slots, and anchor without entering play mode."
   ],
   "gameplay_mappings": [
     {
@@ -350,7 +434,7 @@
   "implementation_status": "runtime_verified",
   "open_questions": [
     "Combat collision layers remain deferred until the combat slice.",
-    "The accepted fog-harbor runtime background is bound; code-defined routes, slots and anchor remain authoritative gameplay geometry.",
+    "This slice now relies on a logic-first tile-grid graybox board; formal battlefield art remains intentionally deferred until the gameplay loop and placement language feel right.",
     "Accepted Sailor V2 and Fog-Walking Corpse samples remain unbound until transparent runtime sprite sheets are produced.",
     "Final redistributable Chinese font and generated-art licensing remain unresolved."
   ]

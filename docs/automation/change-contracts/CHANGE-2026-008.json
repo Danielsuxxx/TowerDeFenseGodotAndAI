@@ -1,0 +1,41 @@
+{
+  "id": "CHANGE-2026-008",
+  "status": "draft",
+  "scope": "Add prepare-phase tactical advice that recommends the next best board action based on current formation, spirit, and next-wave pressure without changing approved combat values.",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-004", "PLAN-005", "PLAN-011", "PLAN-017", "PLAN-018"],
+  "authoritative_modules": [
+    "res://scripts/services/prepare_advisor_service.gd",
+    "res://scripts/ui/main_hud_renderer.gd",
+    "res://scripts/ui/main_ui_text.gd",
+    "res://scripts/main.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change approved wave composition, slot coordinates, combat values, or asset bindings.",
+    "Do not alter deployment cost, promotion cost tables, suppression cost rules, or wave timing.",
+    "Do not start formal art replacement in this change."
+  ],
+  "acceptance": [
+    "Prepare and wave-clear states expose a readable tactical recommendation for the next best board action.",
+    "Advice reflects formation gaps, available promotions, and next-wave pressure without changing gameplay authority.",
+    "Decision advice, wave preview, anchor, victory, defeat, smoke, combat focus, and madness probes still pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/prepare_advice_probe.gd",
+      "res://tests/wave_preview_probe.gd",
+      "res://tests/input_routing_probe.gd",
+      "res://tests/madness_probe.gd",
+      "res://tests/madness_suppression_probe.gd",
+      "res://tests/anchor_reach_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/defeat_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd",
+      "res://tests/combat_focus_probe.gd"
+    ]
+  }
+}

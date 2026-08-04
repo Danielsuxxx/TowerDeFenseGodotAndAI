@@ -1,0 +1,553 @@
+{
+  "$schema": "res://resources/assets/asset-metadata.min.schema.json",
+  "project_id": "MY-TOWER-DEFENSE",
+  "style_revision": "occult-card-illustration-r1",
+  "assets": [
+    {
+      "asset_id": "ASSET-UNIT-SAILOR-BATTLEFIELD",
+      "family": "unit",
+      "presentation_mode": "battlefield_unit",
+      "subject_ref": "TOWER-SAILOR-S9",
+      "binding_targets": [
+        {
+          "binding_id": "BIND-UNIT-SAILOR-BATTLEFIELD",
+          "consumer": "res://scenes/towers/transcendent_unit.tscn",
+          "node_path": "Sprite2D",
+          "usage": "battlefield_unit_runtime"
+        }
+      ],
+      "style_revision": "occult-card-illustration-r1",
+      "source_kind": "atlas",
+      "status": "planned",
+      "calibration_refs": [
+        "CAL-SLOT-01",
+        "CAL-SLOT-02",
+        "CAL-SLOT-03",
+        "CAL-SLOT-04",
+        "CAL-SLOT-05",
+        "CAL-SLOT-06",
+        "CAL-SLOT-07",
+        "CAL-SLOT-08",
+        "CAL-SLOT-10",
+        "CAL-SLOT-11",
+        "CAL-SLOT-13",
+        "CAL-SLOT-14",
+        "CAL-SLOT-15",
+        "CAL-SLOT-17",
+        "CAL-SLOT-18"
+      ],
+      "expected_runtime_path": "res://assets/generated/runtime/units/sailor_battlefield_sheet.png",
+      "atlas_ref": "ATLAS-BATTLEFIELD-UNITS-R1",
+      "slice_key": "TOWER-SAILOR-S9_idle_down_0",
+      "frame_grid": {
+        "cell_width": 96,
+        "cell_height": 96,
+        "rows": 4,
+        "columns": 4,
+        "margin": 0,
+        "padding": 0
+      },
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "license_status": "PENDING_GENERATION_AND_REVIEW"
+    },
+    {
+      "asset_id": "ASSET-UNIT-MINDREADER-BATTLEFIELD",
+      "family": "unit",
+      "presentation_mode": "battlefield_unit",
+      "subject_ref": "TOWER-MINDREADER-S9",
+      "binding_targets": [
+        {
+          "binding_id": "BIND-UNIT-MINDREADER-BATTLEFIELD",
+          "consumer": "res://scenes/towers/transcendent_unit.tscn",
+          "node_path": "Sprite2D",
+          "usage": "battlefield_unit_runtime"
+        }
+      ],
+      "style_revision": "occult-card-illustration-r1",
+      "source_kind": "atlas",
+      "status": "planned",
+      "calibration_refs": [
+        "CAL-SLOT-01",
+        "CAL-SLOT-02",
+        "CAL-SLOT-03",
+        "CAL-SLOT-04",
+        "CAL-SLOT-05",
+        "CAL-SLOT-06",
+        "CAL-SLOT-07",
+        "CAL-SLOT-08",
+        "CAL-SLOT-10",
+        "CAL-SLOT-11",
+        "CAL-SLOT-13",
+        "CAL-SLOT-14",
+        "CAL-SLOT-15",
+        "CAL-SLOT-17",
+        "CAL-SLOT-18"
+      ],
+      "expected_runtime_path": "res://assets/generated/runtime/units/mindreader_battlefield_sheet.png",
+      "atlas_ref": "ATLAS-BATTLEFIELD-UNITS-R1",
+      "slice_key": "TOWER-MINDREADER-S9_idle_down_0",
+      "frame_grid": {
+        "cell_width": 96,
+        "cell_height": 96,
+        "rows": 4,
+        "columns": 4,
+        "margin": 0,
+        "padding": 0
+      },
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "license_status": "PENDING_GENERATION_AND_REVIEW"
+    },
+    {
+      "asset_id": "ASSET-UNIT-HUNTER-BATTLEFIELD",
+      "family": "unit",
+      "presentation_mode": "battlefield_unit",
+      "subject_ref": "TOWER-HUNTER-S9",
+      "binding_targets": [
+        {
+          "binding_id": "BIND-UNIT-HUNTER-BATTLEFIELD",
+          "consumer": "res://scenes/towers/transcendent_unit.tscn",
+          "node_path": "Sprite2D",
+          "usage": "battlefield_unit_runtime"
+        }
+      ],
+      "style_revision": "occult-card-illustration-r1",
+      "source_kind": "atlas",
+      "status": "planned",
+      "calibration_refs": [
+        "CAL-SLOT-01",
+        "CAL-SLOT-02",
+        "CAL-SLOT-03",
+        "CAL-SLOT-04",
+        "CAL-SLOT-05",
+        "CAL-SLOT-06",
+        "CAL-SLOT-07",
+        "CAL-SLOT-08",
+        "CAL-SLOT-10",
+        "CAL-SLOT-11",
+        "CAL-SLOT-13",
+        "CAL-SLOT-14",
+        "CAL-SLOT-15",
+        "CAL-SLOT-17",
+        "CAL-SLOT-18"
+      ],
+      "expected_runtime_path": "res://assets/generated/runtime/units/hunter_battlefield_sheet.png",
+      "atlas_ref": "ATLAS-BATTLEFIELD-UNITS-R1",
+      "slice_key": "TOWER-HUNTER-S9_idle_down_0",
+      "frame_grid": {
+        "cell_width": 96,
+        "cell_height": 96,
+        "rows": 4,
+        "columns": 4,
+        "margin": 0,
+        "padding": 0
+      },
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "license_status": "PENDING_GENERATION_AND_REVIEW"
+    },
+    {
+      "asset_id": "ASSET-UNIT-JUDGE-BATTLEFIELD",
+      "family": "unit",
+      "presentation_mode": "battlefield_unit",
+      "subject_ref": "TOWER-JUDGE-S9",
+      "binding_targets": [
+        {
+          "binding_id": "BIND-UNIT-JUDGE-BATTLEFIELD",
+          "consumer": "res://scenes/towers/transcendent_unit.tscn",
+          "node_path": "Sprite2D",
+          "usage": "battlefield_unit_runtime"
+        }
+      ],
+      "style_revision": "occult-card-illustration-r1",
+      "source_kind": "atlas",
+      "status": "planned",
+      "calibration_refs": [
+        "CAL-SLOT-01",
+        "CAL-SLOT-02",
+        "CAL-SLOT-03",
+        "CAL-SLOT-04",
+        "CAL-SLOT-05",
+        "CAL-SLOT-06",
+        "CAL-SLOT-07",
+        "CAL-SLOT-08",
+        "CAL-SLOT-10",
+        "CAL-SLOT-11",
+        "CAL-SLOT-13",
+        "CAL-SLOT-14",
+        "CAL-SLOT-15",
+        "CAL-SLOT-17",
+        "CAL-SLOT-18"
+      ],
+      "expected_runtime_path": "res://assets/generated/runtime/units/judge_battlefield_sheet.png",
+      "atlas_ref": "ATLAS-BATTLEFIELD-UNITS-R1",
+      "slice_key": "TOWER-JUDGE-S9_idle_down_0",
+      "frame_grid": {
+        "cell_width": 96,
+        "cell_height": 96,
+        "rows": 4,
+        "columns": 4,
+        "margin": 0,
+        "padding": 0
+      },
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "license_status": "PENDING_GENERATION_AND_REVIEW"
+    },
+    {
+      "asset_id": "ASSET-UNIT-DIVINER-BATTLEFIELD",
+      "family": "unit",
+      "presentation_mode": "battlefield_unit",
+      "subject_ref": "TOWER-DIVINER-S9",
+      "binding_targets": [
+        {
+          "binding_id": "BIND-UNIT-DIVINER-BATTLEFIELD",
+          "consumer": "res://scenes/towers/transcendent_unit.tscn",
+          "node_path": "Sprite2D",
+          "usage": "battlefield_unit_runtime"
+        }
+      ],
+      "style_revision": "occult-card-illustration-r1",
+      "source_kind": "atlas",
+      "status": "planned",
+      "calibration_refs": [
+        "CAL-SLOT-01",
+        "CAL-SLOT-02",
+        "CAL-SLOT-03",
+        "CAL-SLOT-04",
+        "CAL-SLOT-05",
+        "CAL-SLOT-06",
+        "CAL-SLOT-07",
+        "CAL-SLOT-08",
+        "CAL-SLOT-10",
+        "CAL-SLOT-11",
+        "CAL-SLOT-13",
+        "CAL-SLOT-14",
+        "CAL-SLOT-15",
+        "CAL-SLOT-17",
+        "CAL-SLOT-18"
+      ],
+      "expected_runtime_path": "res://assets/generated/runtime/units/diviner_battlefield_sheet.png",
+      "atlas_ref": "ATLAS-BATTLEFIELD-UNITS-R1",
+      "slice_key": "TOWER-DIVINER-S9_idle_down_0",
+      "frame_grid": {
+        "cell_width": 96,
+        "cell_height": 96,
+        "rows": 4,
+        "columns": 4,
+        "margin": 0,
+        "padding": 0
+      },
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "license_status": "PENDING_GENERATION_AND_REVIEW"
+    },
+    {
+      "asset_id": "ASSET-ENEMY-FOG-ZOMBIE-BATTLEFIELD",
+      "family": "enemy",
+      "presentation_mode": "battlefield_enemy",
+      "subject_ref": "ENEMY-FOG-ZOMBIE",
+      "binding_targets": [
+        {
+          "binding_id": "BIND-ENEMY-FOG-ZOMBIE-BATTLEFIELD",
+          "consumer": "res://scenes/enemies/enemy.tscn",
+          "node_path": "Sprite2D",
+          "usage": "battlefield_enemy_runtime"
+        }
+      ],
+      "style_revision": "occult-card-illustration-r1",
+      "source_kind": "atlas",
+      "status": "planned",
+      "calibration_refs": [
+        "CAL-ROUTE-A-ENTRY",
+        "CAL-ROUTE-B-ENTRY",
+        "CAL-ANCHOR-MAIN"
+      ],
+      "expected_runtime_path": "res://assets/generated/runtime/enemies/fog_zombie_battlefield_sheet.png",
+      "atlas_ref": "ATLAS-BATTLEFIELD-ENEMIES-R1",
+      "slice_key": "ENEMY-FOG-ZOMBIE_walk_right_0",
+      "frame_grid": {
+        "cell_width": 96,
+        "cell_height": 96,
+        "rows": 4,
+        "columns": 4,
+        "margin": 0,
+        "padding": 0
+      },
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "license_status": "PENDING_GENERATION_AND_REVIEW"
+    },
+    {
+      "asset_id": "ASSET-ENEMY-MIRROR-WRAITH-BATTLEFIELD",
+      "family": "enemy",
+      "presentation_mode": "battlefield_enemy",
+      "subject_ref": "ENEMY-MIRROR-WRAITH",
+      "binding_targets": [
+        {
+          "binding_id": "BIND-ENEMY-MIRROR-WRAITH-BATTLEFIELD",
+          "consumer": "res://scenes/enemies/enemy.tscn",
+          "node_path": "Sprite2D",
+          "usage": "battlefield_enemy_runtime"
+        }
+      ],
+      "style_revision": "occult-card-illustration-r1",
+      "source_kind": "atlas",
+      "status": "planned",
+      "calibration_refs": [
+        "CAL-ROUTE-A-ENTRY",
+        "CAL-ROUTE-B-ENTRY",
+        "CAL-ANCHOR-MAIN"
+      ],
+      "expected_runtime_path": "res://assets/generated/runtime/enemies/mirror_wraith_battlefield_sheet.png",
+      "atlas_ref": "ATLAS-BATTLEFIELD-ENEMIES-R1",
+      "slice_key": "ENEMY-MIRROR-WRAITH_walk_right_0",
+      "frame_grid": {
+        "cell_width": 96,
+        "cell_height": 96,
+        "rows": 4,
+        "columns": 4,
+        "margin": 0,
+        "padding": 0
+      },
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "license_status": "PENDING_GENERATION_AND_REVIEW"
+    },
+    {
+      "asset_id": "ASSET-ENEMY-IRON-ABOMINATION-BATTLEFIELD",
+      "family": "enemy",
+      "presentation_mode": "battlefield_enemy",
+      "subject_ref": "ENEMY-IRON-ABOMINATION",
+      "binding_targets": [
+        {
+          "binding_id": "BIND-ENEMY-IRON-ABOMINATION-BATTLEFIELD",
+          "consumer": "res://scenes/enemies/enemy.tscn",
+          "node_path": "Sprite2D",
+          "usage": "battlefield_enemy_runtime"
+        }
+      ],
+      "style_revision": "occult-card-illustration-r1",
+      "source_kind": "atlas",
+      "status": "planned",
+      "calibration_refs": [
+        "CAL-ROUTE-A-ENTRY",
+        "CAL-ROUTE-B-ENTRY",
+        "CAL-ANCHOR-MAIN"
+      ],
+      "expected_runtime_path": "res://assets/generated/runtime/enemies/iron_abomination_battlefield_sheet.png",
+      "atlas_ref": "ATLAS-BATTLEFIELD-ENEMIES-R1",
+      "slice_key": "ENEMY-IRON-ABOMINATION_walk_right_0",
+      "frame_grid": {
+        "cell_width": 96,
+        "cell_height": 96,
+        "rows": 4,
+        "columns": 4,
+        "margin": 0,
+        "padding": 0
+      },
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "license_status": "PENDING_GENERATION_AND_REVIEW"
+    },
+    {
+      "asset_id": "ASSET-ENEMY-CORRUPTION-PREACHER-BATTLEFIELD",
+      "family": "enemy",
+      "presentation_mode": "battlefield_enemy",
+      "subject_ref": "ENEMY-CORRUPTION-PREACHER",
+      "binding_targets": [
+        {
+          "binding_id": "BIND-ENEMY-CORRUPTION-PREACHER-BATTLEFIELD",
+          "consumer": "res://scenes/enemies/enemy.tscn",
+          "node_path": "Sprite2D",
+          "usage": "battlefield_enemy_runtime"
+        }
+      ],
+      "style_revision": "occult-card-illustration-r1",
+      "source_kind": "atlas",
+      "status": "planned",
+      "calibration_refs": [
+        "CAL-ROUTE-A-ENTRY",
+        "CAL-ROUTE-B-ENTRY",
+        "CAL-ANCHOR-MAIN"
+      ],
+      "expected_runtime_path": "res://assets/generated/runtime/enemies/corruption_preacher_battlefield_sheet.png",
+      "atlas_ref": "ATLAS-BATTLEFIELD-ENEMIES-R1",
+      "slice_key": "ENEMY-CORRUPTION-PREACHER_walk_right_0",
+      "frame_grid": {
+        "cell_width": 96,
+        "cell_height": 96,
+        "rows": 4,
+        "columns": 4,
+        "margin": 0,
+        "padding": 0
+      },
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "license_status": "PENDING_GENERATION_AND_REVIEW"
+    },
+    {
+      "asset_id": "ASSET-ENEMY-RITUAL-BERSERKER-BATTLEFIELD",
+      "family": "enemy",
+      "presentation_mode": "battlefield_enemy",
+      "subject_ref": "ENEMY-RITUAL-BERSERKER",
+      "binding_targets": [
+        {
+          "binding_id": "BIND-ENEMY-RITUAL-BERSERKER-BATTLEFIELD",
+          "consumer": "res://scenes/enemies/enemy.tscn",
+          "node_path": "Sprite2D",
+          "usage": "battlefield_enemy_runtime"
+        }
+      ],
+      "style_revision": "occult-card-illustration-r1",
+      "source_kind": "atlas",
+      "status": "planned",
+      "calibration_refs": [
+        "CAL-ROUTE-A-ENTRY",
+        "CAL-ROUTE-B-ENTRY",
+        "CAL-ANCHOR-MAIN"
+      ],
+      "expected_runtime_path": "res://assets/generated/runtime/enemies/ritual_berserker_battlefield_sheet.png",
+      "atlas_ref": "ATLAS-BATTLEFIELD-ENEMIES-R1",
+      "slice_key": "ENEMY-RITUAL-BERSERKER_walk_right_0",
+      "frame_grid": {
+        "cell_width": 128,
+        "cell_height": 128,
+        "rows": 4,
+        "columns": 4,
+        "margin": 0,
+        "padding": 0
+      },
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "license_status": "PENDING_GENERATION_AND_REVIEW"
+    },
+    {
+      "asset_id": "ASSET-ENEMY-MADNESS-UNIT-BATTLEFIELD",
+      "family": "enemy",
+      "presentation_mode": "battlefield_enemy",
+      "subject_ref": "ENEMY-MADNESS-UNIT",
+      "binding_targets": [
+        {
+          "binding_id": "BIND-ENEMY-MADNESS-UNIT-BATTLEFIELD",
+          "consumer": "res://scenes/enemies/madness_unit.tscn",
+          "node_path": "Sprite2D",
+          "usage": "battlefield_enemy_runtime"
+        }
+      ],
+      "style_revision": "occult-card-illustration-r1",
+      "source_kind": "atlas",
+      "status": "planned",
+      "calibration_refs": [
+        "CAL-ROUTE-A-ENTRY",
+        "CAL-ROUTE-B-ENTRY",
+        "CAL-ANCHOR-MAIN"
+      ],
+      "expected_runtime_path": "res://assets/generated/runtime/enemies/madness_unit_battlefield_sheet.png",
+      "atlas_ref": "ATLAS-BATTLEFIELD-ENEMIES-R1",
+      "slice_key": "ENEMY-MADNESS-UNIT_walk_right_0",
+      "frame_grid": {
+        "cell_width": 96,
+        "cell_height": 96,
+        "rows": 4,
+        "columns": 4,
+        "margin": 0,
+        "padding": 0
+      },
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "license_status": "PENDING_GENERATION_AND_REVIEW"
+    },
+    {
+      "asset_id": "ASSET-HUD-SPIRIT-ICON",
+      "family": "icon",
+      "presentation_mode": "hud",
+      "subject_ref": "ECONOMY-SPIRIT",
+      "binding_targets": [
+        {
+          "binding_id": "BIND-HUD-SPIRIT-ICON",
+          "consumer": "res://scripts/main.gd",
+          "node_path": "HUD/HudRenderer",
+          "usage": "hud_resource_icon"
+        }
+      ],
+      "style_revision": "occult-card-illustration-r1",
+      "source_kind": "atlas",
+      "status": "planned",
+      "calibration_refs": [
+        "CAL-HUD-TOP-BAR",
+        "CAL-HUD-RESOURCE-ROW"
+      ],
+      "expected_runtime_path": "res://assets/generated/runtime/ui/hud_icons_r1.png",
+      "atlas_ref": "ATLAS-HUD-ICONS-R1",
+      "slice_key": "HUD-SPIRIT-ICON_default",
+      "frame_grid": {
+        "cell_width": 64,
+        "cell_height": 64,
+        "rows": 2,
+        "columns": 4,
+        "margin": 0,
+        "padding": 0
+      },
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "license_status": "PENDING_GENERATION_AND_REVIEW"
+    },
+    {
+      "asset_id": "ASSET-HUD-HAND-COUNT-ICON",
+      "family": "icon",
+      "presentation_mode": "hud",
+      "subject_ref": "HUD-HAND-COUNT",
+      "binding_targets": [
+        {
+          "binding_id": "BIND-HUD-HAND-COUNT-ICON",
+          "consumer": "res://scripts/main.gd",
+          "node_path": "HUD/HudRenderer",
+          "usage": "hud_hand_icon"
+        }
+      ],
+      "style_revision": "occult-card-illustration-r1",
+      "source_kind": "atlas",
+      "status": "planned",
+      "calibration_refs": [
+        "CAL-HUD-HAND-ROW"
+      ],
+      "expected_runtime_path": "res://assets/generated/runtime/ui/hud_icons_r1.png",
+      "atlas_ref": "ATLAS-HUD-ICONS-R1",
+      "slice_key": "HUD-HAND-COUNT-ICON_default",
+      "frame_grid": {
+        "cell_width": 64,
+        "cell_height": 64,
+        "rows": 2,
+        "columns": 4,
+        "margin": 0,
+        "padding": 0
+      },
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "license_status": "PENDING_GENERATION_AND_REVIEW"
+    },
+    {
+      "asset_id": "ASSET-HUD-FOCUS-TARGET-ICON",
+      "family": "icon",
+      "presentation_mode": "hud",
+      "subject_ref": "EVENT-COMBAT-FOCUS",
+      "binding_targets": [
+        {
+          "binding_id": "BIND-HUD-FOCUS-TARGET-ICON",
+          "consumer": "res://scripts/main.gd",
+          "node_path": "HUD/HudRenderer",
+          "usage": "hud_focus_target_icon"
+        }
+      ],
+      "style_revision": "occult-card-illustration-r1",
+      "source_kind": "atlas",
+      "status": "planned",
+      "calibration_refs": [
+        "CAL-HUD-TOP-BAR",
+        "CAL-HUD-FEEDBACK-ROW"
+      ],
+      "expected_runtime_path": "res://assets/generated/runtime/ui/hud_icons_r1.png",
+      "atlas_ref": "ATLAS-HUD-ICONS-R1",
+      "slice_key": "HUD-FOCUS-TARGET-ICON_default",
+      "frame_grid": {
+        "cell_width": 64,
+        "cell_height": 64,
+        "rows": 2,
+        "columns": 4,
+        "margin": 0,
+        "padding": 0
+      },
+      "replaces_placeholder": "ASSET-PLACEHOLDER-DEBUG",
+      "license_status": "PENDING_GENERATION_AND_REVIEW"
+    }
+  ]
+}

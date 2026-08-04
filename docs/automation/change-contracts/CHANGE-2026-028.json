@@ -1,0 +1,34 @@
+{
+  "id": "CHANGE-2026-028",
+  "status": "verified",
+  "scope": "Recalibrate combat engagement geometry to the confirmed 96px tile grid: attack range scale and facing vertical tolerance in transcendent_unit.gd still encode the retired 78px-era layout, so most of the 18 confirmed slots cannot engage the route at all (headless tactical_feel_probe shows 0 damage from weave/rear slots and zero kills anywhere).",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-015", "PLAN-019"],
+  "authoritative_modules": [
+    "res://scripts/entities/transcendent_unit.gd",
+    "res://scripts/config/battlefield_layout.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change enemy health, speed, wave composition, rewards, or economy values.",
+    "Do not change slot positions, routes, anchor, or the 18-slot grid authority.",
+    "Do not add new units, pathways, or combat systems; this is a geometry recalibration of existing attack rules."
+  ],
+  "acceptance": [
+    "tactical_feel_probe shows front, weave, and rear deployments each deal damage and produce distinct kill/leak profiles.",
+    "At least one defensive deployment can kill wave-1 enemies before they leak, proving a playable baseline.",
+    "Victory, anchor-reach, smoke, and route-state regression probes still pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260804,
+    "probe_scripts": [
+      "res://tests/tactical_feel_probe.gd",
+      "res://tests/route_state_report_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/anchor_reach_probe.gd"
+    ]
+  }
+}

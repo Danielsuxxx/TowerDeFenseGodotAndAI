@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Godot Task Evidence Routing",
-  "source_snapshot": "godot-docs@b4bb59f (latest snapshot; lock target engine patch before use)",
-  "methodology_doc": "guides/tower-defense-methodology.md (from transcript E:/AI生成游戏/GenGame/全集_逐字稿.txt; experience-level, not Godot API authority)",
+  "source_snapshot": "godot-docs@b4bb59f",
+  "methodology_doc": "guides/tower-defense-methodology.md",
   "routing_rules": [
     {
       "task_type": "map_build_grid",
-      "keywords": ["地图", "建造格", "格坐标", "点击建造"],
-      "methodology_refs": ["§4", "§6"],
+      "keywords": ["map", "build grid", "tile", "slot"],
+      "methodology_refs": ["section-4", "section-6"],
       "required_wiki": ["knowledge/godot-wiki/02-tilemap-and-build-grid.md", "knowledge/godot-wiki/01-scenes-signals-input.md"],
       "required_api": ["knowledge/godot-api/tilemaplayer-astargrid.md", "knowledge/godot-api/control-input-timer-tween.md"],
       "api_atoms": ["TileMapLayer", "local_to_map", "map_to_local", "InputEvent"],
@@ -15,105 +15,48 @@
     },
     {
       "task_type": "fixed_enemy_route",
-      "keywords": ["固定敌人路线", "路径点", "Path2D", "PathFollow2D"],
-      "methodology_refs": ["§5", "§7"],
-      "required_wiki": ["knowledge/godot-wiki/03-pathfinding-and-navigation.md"],
+      "keywords": ["fixed route", "waypoint", "Path2D", "PathFollow2D"],
+      "methodology_refs": ["section-5", "section-7"],
+      "required_wiki": ["knowledge/godot-wiki/03-pathfinding-and-navigation.md", "knowledge/godot-wiki/07-scene-attached-overlays.md", "knowledge/godot-wiki/08-window-coordinate-calibration.md"],
       "required_api": ["knowledge/godot-api/node-packedscene-resource.md"],
       "api_atoms": ["Path2D", "PathFollow2D", "Node lifecycle"],
       "ir_targets": ["gameplay-ir.map", "scene-ir.path_strategy", "scene-ir.runtime_instances"]
     },
     {
-      "task_type": "dynamic_blocking",
-      "keywords": ["动态堵路", "格子寻路", "AStarGrid2D"],
-      "methodology_refs": ["§4", "§7"],
-      "required_wiki": ["knowledge/godot-wiki/03-pathfinding-and-navigation.md", "knowledge/godot-wiki/02-tilemap-and-build-grid.md"],
-      "required_api": ["knowledge/godot-api/tilemaplayer-astargrid.md"],
-      "api_atoms": ["AStarGrid2D", "set_point_solid", "update", "get_id_path"],
-      "ir_targets": ["gameplay-ir.map", "scene-ir.path_strategy", "test-ir.edge_cases"]
+      "task_type": "combat_runtime",
+      "keywords": ["combat", "attack", "spawn", "wave", "projectile"],
+      "methodology_refs": ["section-7", "section-8"],
+      "required_wiki": ["knowledge/godot-wiki/04-collision-and-combat.md", "knowledge/godot-wiki/05-ui-timer-tween-resources.md"],
+      "required_api": ["knowledge/godot-api/area2d-collisionshape2d.md", "knowledge/godot-api/node-packedscene-resource.md"],
+      "api_atoms": ["PackedScene.instantiate", "Node.add_child", "Area2D", "Timer"],
+      "ir_targets": ["gameplay-ir.events", "gameplay-ir.invariants", "scene-ir.runtime_instances", "test-ir.normal_loop"]
     },
     {
-      "task_type": "dynamic_navigation",
-      "keywords": ["动态避障", "导航网格", "NavigationRegion2D", "NavigationAgent2D"],
-      "methodology_refs": ["§7"],
-      "required_wiki": ["knowledge/godot-wiki/03-pathfinding-and-navigation.md"],
-      "required_api": ["knowledge/godot-api/navigationagent2d-navigationregion2d.md"],
-      "api_atoms": ["NavigationRegion2D", "NavigationAgent2D", "get_next_path_position", "is_navigation_finished"],
-      "risk": "NavigationAgent2D and NavigationRegion2D are Experimental in the source snapshot; fixed routes must not select this without a confirmed need.",
-      "ir_targets": ["scene-ir.path_strategy", "scene-ir.open_questions", "test-ir.edge_cases"]
-    },
-    {
-      "task_type": "combat_range_projectile_core",
-      "keywords": ["塔射程", "投射物", "终点", "攻击", "命中"],
-      "methodology_refs": ["§8"],
-      "required_wiki": ["knowledge/godot-wiki/04-collision-and-combat.md"],
-      "required_api": ["knowledge/godot-api/area2d-collisionshape2d.md"],
-      "api_atoms": ["Area2D", "CollisionShape2D", "area_entered", "body_entered"],
-      "ir_targets": ["gameplay-ir.events", "gameplay-ir.invariants", "scene-ir.collision_matrix"]
-    },
-    {
-      "task_type": "wave_cooldown_buff",
-      "keywords": ["波次", "冷却", "Buff", "计时"],
-      "methodology_refs": ["§7"],
-      "required_wiki": ["knowledge/godot-wiki/05-ui-timer-tween-resources.md"],
-      "required_api": ["knowledge/godot-api/control-input-timer-tween.md"],
-      "api_atoms": ["Timer", "timeout", "wait_time", "one_shot"],
-      "ir_targets": ["gameplay-ir.waves", "gameplay-ir.events", "test-ir.normal_loop"]
-    },
-    {
-      "task_type": "hit_feedback_fx",
-      "keywords": ["飘字", "命中", "枪口特效", "动画"],
-      "methodology_refs": ["§5", "§8"],
-      "required_wiki": ["knowledge/godot-wiki/05-ui-timer-tween-resources.md"],
-      "required_api": ["knowledge/godot-api/control-input-timer-tween.md"],
-      "api_atoms": ["Tween", "Node.create_tween", "SceneTree.create_tween"],
-      "ir_targets": ["asset-ir.assets", "scene-ir.asset_bindings", "test-ir.observables"]
-    },
-    {
-      "task_type": "hud_pause_build_menu",
-      "keywords": ["HUD", "暂停", "建造菜单", "GUI"],
-      "methodology_refs": ["§9"],
+      "task_type": "hud_input",
+      "keywords": ["HUD", "menu", "GUI", "input", "Control"],
+      "methodology_refs": ["section-9"],
       "required_wiki": ["knowledge/godot-wiki/01-scenes-signals-input.md", "knowledge/godot-wiki/05-ui-timer-tween-resources.md"],
       "required_api": ["knowledge/godot-api/control-input-timer-tween.md"],
-      "api_atoms": ["Control", "_gui_input", "accept_event", "mouse_filter", "InputEvent"],
+      "api_atoms": ["Control", "InputEvent", "_gui_input"],
       "ir_targets": ["scene-ir.nodes", "scene-ir.input", "test-ir.observables"]
     },
     {
-      "task_type": "resource_instantiation",
-      "keywords": ["资源实例化", "PackedScene", "ResourceLoader", "生命周期"],
-      "methodology_refs": ["§3", "§5"],
-      "required_wiki": ["knowledge/godot-wiki/01-scenes-signals-input.md", "knowledge/godot-wiki/05-ui-timer-tween-resources.md"],
-      "required_api": ["knowledge/godot-api/node-packedscene-resource.md"],
-      "api_atoms": ["PackedScene.instantiate", "Node.add_child", "ResourceLoader.load", "Node._ready"],
-      "ir_targets": ["scene-ir.runtime_instances", "scene-ir.resources", "traceability.json"]
+      "task_type": "asset_request",
+      "keywords": ["asset", "sprite", "atlas", "art"],
+      "methodology_refs": ["section-1.3", "section-3.2"],
+      "required_wiki": ["guides/art-assets.md", "guides/2d-asset-production-loop.md", "guides/asset-metadata-and-atlas-contract.md"],
+      "required_api": [],
+      "api_atoms": [],
+      "ir_targets": ["asset-ir.assets", "asset-ir.placeholder_policy", "scene-ir.asset_bindings"]
     },
     {
       "task_type": "automated_validation",
-      "keywords": ["自动验证", "CLI", "headless", "日志"],
-      "methodology_refs": ["§11"],
+      "keywords": ["validation", "headless", "test", "replay"],
+      "methodology_refs": ["section-11"],
       "required_wiki": ["knowledge/godot-wiki/06-cli-debug-validation.md"],
       "required_api": [],
-      "api_atoms": ["--headless", "--path", "--scene", "--log-file", "--import"],
+      "api_atoms": ["--headless", "--path", "--script", "--log-file"],
       "ir_targets": ["test-ir.evidence_required", "traceability.json"]
-    },
-    {
-      "task_type": "asset_request",
-      "keywords": ["缺图", "需要贴图", "需要模型", "需要精灵", "资产请求", "交织"],
-      "methodology_refs": ["§1.3", "§3.2", "§11"],
-      "required_wiki": [],
-      "required_api": [],
-      "api_atoms": [],
-      "ir_targets": ["asset-ir.assets", "asset-ir.placeholder_policy", "scene-ir.asset_bindings"],
-      "description": "实现期发现缺视觉资产：在 asset-ir 新增 generation_status=planned 条目，先用 placeholder 让代码跑通，输出 brief 交给宿主环境生成。不得跳过 IR 直接在工程里引用未登记图片。"
-    },
-    {
-      "task_type": "asset_fillback",
-      "keywords": ["资产回填", "图片到位", "替换占位", "资产验收"],
-      "methodology_refs": ["§1.3", "§3.2", "§11"],
-      "required_wiki": [],
-      "required_api": [],
-      "api_atoms": [],
-      "ir_targets": ["asset-ir.assets", "scene-ir.asset_bindings", "test-ir.normal_loop", "test-ir.edge_cases", "traceability.json"],
-      "description": "资产产出后回填：更新 generation_status=generated→accepted，更新 expected_path/replaces_placeholder/fillback_binding，替换 scene-ir 中的 placeholder 绑定，重跑受影响 Test IR 路径。"
     }
   ]
 }

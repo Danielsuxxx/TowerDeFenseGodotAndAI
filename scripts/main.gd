@@ -1,121 +1,156 @@
 extends Node2D
 
 const GameSessionScript = preload("res://scripts/services/game_session.gd")
-const MAP_BACKGROUND = preload("res://assets/generated/runtime/fog_harbor_outer_1280x720.png")
+const CombatStateScript = preload("res://scripts/services/combat_state.gd")
+const CombatRuntimeCoordinatorScript = preload("res://scripts/services/combat_runtime_coordinator.gd")
+const CombatEventResolverScript = preload("res://scripts/services/combat_event_resolver.gd")
+const CombatLoopOrchestratorScript = preload("res://scripts/services/combat_loop_orchestrator.gd")
+const BattlefieldSlotGeometry = preload("res://scripts/services/battlefield_slot_geometry.gd")
+const PrepareAdvisorService = preload("res://scripts/services/prepare_advisor_service.gd")
+const RuntimeCaptureServiceScript = preload("res://scripts/services/runtime_capture_service.gd")
+const MainInputRouter = preload("res://scripts/services/main_input_router.gd")
+const BattlefieldRendererScript = preload("res://scripts/ui/battlefield_renderer.gd")
+const FormationOverlayRendererScript = preload("res://scripts/ui/formation_overlay_renderer.gd")
+const BattlefieldLayout = preload("res://scripts/config/battlefield_layout.gd")
+const MainUiText = preload("res://scripts/ui/main_ui_text.gd")
+const MainHudRenderer = preload("res://scripts/ui/main_hud_renderer.gd")
 const UNIT_SCENE = preload("res://scenes/towers/transcendent_unit.tscn")
-const ENEMY_SCENE = preload("res://scenes/enemies/enemy.tscn")
-const VIEW_SIZE := Vector2(1280, 720)
-const SLOT_SIZE := Vector2(92, 64)
-const CARD_SIZE := Vector2(190, 96)
-const ANCHOR_POSITION := Vector2(930, 360)
-const ENEMY_ROUTES := [
-	[
-		Vector2(78, 238),
-		Vector2(184, 238),
-		Vector2(262, 298),
-		Vector2(408, 298),
-		Vector2(500, 236),
-		Vector2(620, 236),
-		Vector2(714, 322),
-		Vector2(846, 322),
-		ANCHOR_POSITION
-	],
-	[
-		Vector2(78, 548),
-		Vector2(184, 548),
-		Vector2(262, 486),
-		Vector2(408, 486),
-		Vector2(500, 548),
-		Vector2(620, 548),
-		Vector2(714, 454),
-		Vector2(846, 454),
-		ANCHOR_POSITION
-	]
-]
+
+const VIEW_SIZE := BattlefieldLayout.VIEW_SIZE
+const SLOT_SIZE := BattlefieldLayout.SLOT_SIZE
+const CARD_SIZE := BattlefieldLayout.CARD_SIZE
+const ANCHOR_POSITION := BattlefieldLayout.ANCHOR_POSITION
+const CALIBRATION_GUIDE_COLOR := Color(0.95, 0.82, 0.42, 0.70)
+const SPAWN_INTERVAL := BattlefieldLayout.SPAWN_INTERVAL
+const WAVE_START_DELAY := BattlefieldLayout.WAVE_START_DELAY
+const ENEMY_ROUTES := BattlefieldLayout.ENEMY_ROUTES
+const INGRESS_POINTS = BattlefieldLayout.INGRESS_POINTS
+const APPROACH_NODES = BattlefieldLayout.APPROACH_NODES
+const RITUAL_NODES = BattlefieldLayout.RITUAL_NODES
 
 var session: GameSession
+var combat_state
 var slots: Array[Dictionary] = []
 var feedback := ""
 var feedback_color := Color("#9dd7d1")
 var feedback_age := 0.0
 var hover_slot_id := ""
 var ui_font: FontFile = FontFile.new()
+var map_background: Texture2D = null
 var units_by_slot: Dictionary = {}
+var show_calibration := false
+var focused_enemy: TowerDefenseEnemy = null
+var hud_renderer := MainHudRenderer.new()
+var battlefield_renderer := BattlefieldRendererScript.new()
+var formation_overlay_renderer := FormationOverlayRendererScript.new()
+var combat_runtime := CombatRuntimeCoordinatorScript.new()
+var combat_event_resolver := CombatEventResolverScript.new()
+var combat_loop_orchestrator := CombatLoopOrchestratorScript.new()
+var runtime_capture_service := RuntimeCaptureServiceScript.new()
+var enemy_definitions: Dictionary:
+	get:
+		return combat_runtime.enemy_definitions
+	set(value):
+		combat_runtime.enemy_definitions = value
+
+# Legacy probe compatibility fields. Tests still poke these directly.
 var spawn_queue: Array[Dictionary] = []
 var spawn_elapsed := 0.0
 var spawn_active := false
-var enemy_definitions := {
-	"fog_zombie": {"id":"fog_zombie", "max_health":72.0, "move_speed":44.0, "reward":5, "color":Color("#9baeb2")},
-	"mirror_wraith": {"id":"mirror_wraith", "max_health":108.0, "move_speed":58.0, "reward":8, "color":Color("#b7a9d4")},
-	"iron_abomination": {"id":"iron_abomination", "max_health":240.0, "move_speed":30.0, "reward":15, "color":Color("#958a77")},
-	"corruption_preacher": {"id":"corruption_preacher", "max_health":180.0, "move_speed":38.0, "reward":20, "color":Color("#9f6174")},
-	"ritual_berserker": {"id":"ritual_berserker", "max_health":620.0, "move_speed":34.0, "reward":50, "color":Color("#bc4f4f")}
-}
+var route_spawn_flash: Array[float] = []
+var combat_popups: Array[Dictionary] = []
+var anchor_pulse := 0.0
+var anchor_danger_flash := 0.0
+var madness_alert_age := 0.0
+var madness_event_count := 0
+var combat_intro_age := 0.0
+var wave_total_enemies := 0
+var wave_spawned_enemies := 0
+var wave_killed_enemies := 0
+var wave_leaked_enemies := 0
+var wave_suppressed_enemies := 0
+var wave_spirit_gained := 0
+var last_wave_summary := ""
 
-var ink := Color("#101923")
-var fog_dark := Color("#182733")
-var fog_mid := Color("#263c49")
-var stone := Color("#435764")
 var brass_dark := Color("#71562d")
 var brass := Color("#c59a51")
 var spirit := Color("#69d9dc")
 var parchment := Color("#26343b")
 var warning := Color("#d45b66")
+var route_entry := Color(0.49, 0.26, 0.46, 0.26)
 
 func _ready() -> void:
 	var font_error := ui_font.load_dynamic_font("res://assets/ui/fonts/NotoSansSC-wght.ttf")
 	assert(font_error == OK)
 	session = GameSessionScript.new()
+	combat_state = CombatStateScript.new()
+	combat_state.reset_all(ENEMY_ROUTES.size())
+	combat_runtime.configure_runtime(ENEMY_ROUTES, $World/RuntimeEnemies, _on_enemy_damaged, _on_enemy_defeated, _on_enemy_reached_anchor)
+	_sync_legacy_refs_from_combat_state()
 	session.changed.connect(_on_session_changed)
 	_create_slots()
 	queue_redraw()
+	runtime_capture_service.request_startup_capture(self, get_viewport())
+
+func capture_runtime_snapshot_to(absolute_path: String, delay_frames: int = 1) -> String:
+	return await runtime_capture_service.capture_to_path(self, get_viewport(), absolute_path, delay_frames)
 
 func _create_slots() -> void:
-	var positions := [Vector2(200,320),Vector2(350,320),Vector2(500,320),Vector2(650,320),Vector2(800,320),Vector2(200,400),Vector2(350,400),Vector2(500,400),Vector2(650,400),Vector2(800,400)]
-	for index in positions.size():
-		slots.append({"id":"SLOT-%02d" % (index + 1), "center":positions[index]})
+	slots = BattlefieldLayout.build_slots()
 
 func _process(delta: float) -> void:
+	_sync_combat_state_from_legacy_fields()
 	if feedback_age > 0.0:
 		feedback_age -= delta
 		queue_redraw()
+	if combat_state.tick_visuals(delta):
+		queue_redraw()
+	if focused_enemy != null and not is_instance_valid(focused_enemy):
+		focused_enemy = null
+		queue_redraw()
 	if session.phase == GameSession.COMBAT:
 		_process_combat(delta)
+	_sync_legacy_refs_from_combat_state()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		hover_slot_id = _slot_at(event.position)
+		hover_slot_id = MainInputRouter.slot_at(event.position, slots, SLOT_SIZE)
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		var card_index := _card_at(event.position)
-		if card_index >= 0:
-			session.select_card(session.hand[card_index].id)
-			_set_feedback("已选择 %s。点击一座空闲部署格。" % session.hand[card_index].name, spirit)
+		var action_id := MainInputRouter.action_at(event.position)
+		if not action_id.is_empty():
+			_activate_action(action_id)
 			return
-		var slot_id := _slot_at(event.position)
+		if session.phase == GameSession.COMBAT:
+			var enemy := combat_runtime.pick_enemy_at(event.position, $World/RuntimeEnemies)
+			if enemy != null:
+				focused_enemy = enemy
+				_set_feedback(MainUiText.focus_feedback(enemy.enemy_id), spirit)
+				return
+		var card_index := MainInputRouter.card_at(event.position, session.hand.size())
+		if card_index >= 0:
+			var selected_card: Dictionary = session.hand[card_index]
+			session.select_card(String(selected_card["id"]))
+			_set_feedback(MainUiText.card_selected_feedback(String(selected_card["name"])), spirit)
+			return
+		var slot_id := MainInputRouter.slot_at(event.position, slots, SLOT_SIZE)
 		if not slot_id.is_empty():
 			if session.slot_occupants.has(slot_id) and session.selected_card_id.is_empty():
 				session.select_unit(slot_id)
 				_set_feedback(session.event_log[0], spirit)
 				return
 			var result := session.try_deploy(slot_id)
-			if result.success:
-				_spawn_unit(slot_id, result.unit)
-			_set_feedback(result.reason, spirit if result.success else warning)
+			if bool(result["success"]):
+				_spawn_unit(slot_id, result["unit"])
+			_set_feedback(String(result["reason"]), spirit if bool(result["success"]) else warning)
 			return
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_SPACE:
-			_start_wave()
-		elif event.keycode == KEY_U and not session.selected_slot_id.is_empty():
-			var promotion := session.try_promote(session.selected_slot_id)
-			if promotion.success and promotion.madness:
-				_remove_unit(session.selected_slot_id)
-			_set_feedback(promotion.reason, warning if promotion.get("madness", false) else spirit)
-		elif event.keycode == KEY_S and not session.selected_slot_id.is_empty():
-			var sold := session.try_sell(session.selected_slot_id)
-			if sold.success:
-				_remove_unit(session.selected_slot_id)
-			_set_feedback(sold.reason, spirit if sold.success else warning)
+		var command := MainInputRouter.key_command(event.keycode, not session.selected_slot_id.is_empty())
+		if String(command.get("type", "")) == "action":
+			_activate_action(String(command["id"]))
+		elif String(command.get("type", "")) == "toggle_calibration":
+			show_calibration = not show_calibration
+			_set_feedback("Calibration %s" % ("ON" if show_calibration else "OFF"), spirit)
 
 func _on_session_changed() -> void:
 	queue_redraw()
@@ -126,204 +161,408 @@ func _set_feedback(text: String, color: Color) -> void:
 	feedback_age = 3.0
 	queue_redraw()
 
+func _add_combat_popup(world_position: Vector2, text: String, color: Color, lifetime: float = 0.95) -> void:
+	combat_state.add_popup(world_position, text, color, lifetime)
+	_sync_legacy_refs_from_combat_state()
+	queue_redraw()
+
+func _activate_action(action_id: String, promote_roll: float = -1.0) -> void:
+	match action_id:
+		"primary":
+			if session.phase == GameSession.WAVE_CLEAR:
+				var advanced := session.acknowledge_wave_clear()
+				_set_feedback(String(advanced["reason"]), spirit if bool(advanced["success"]) else warning)
+			elif session.phase == GameSession.PREPARE:
+				_start_wave()
+			elif session.phase == GameSession.VICTORY or session.phase == GameSession.DEFEAT:
+				_restart_session()
+		"promote":
+			if session.selected_slot_id.is_empty():
+				_set_feedback(MainUiText.feedback_need_unit_for_promote(), warning)
+				return
+			var slot_id := session.selected_slot_id
+			var before_unit: Dictionary = session.slot_occupants.get(slot_id, {}).duplicate(true)
+			var promotion := session.try_promote(slot_id, promote_roll)
+			if bool(promotion["success"]) and bool(promotion["madness"]):
+				_remove_unit(slot_id)
+				_spawn_madness_enemy(slot_id, promotion["unit"])
+				_add_combat_popup(BattlefieldSlotGeometry.slot_center(slots, slot_id) + Vector2(0, -36), MainUiText.promotion_popup(String(promotion["unit"]["name"])), warning, 1.1)
+				_set_feedback(MainUiText.madness_promotion_feedback(String(before_unit.get("name", "Unknown")), String(promotion["unit"].get("name", "Unknown")), int(round(float(promotion.get("rate", 0.0)) * 100.0))), warning)
+			elif bool(promotion["success"]):
+				_refresh_unit_visual(slot_id)
+				_add_combat_popup(BattlefieldSlotGeometry.slot_center(slots, slot_id) + Vector2(0, -36), MainUiText.promotion_popup(String(promotion["unit"]["name"])), Color("#d7e8a2"), 1.1)
+				_set_feedback(MainUiText.promotion_feedback(String(before_unit.get("name", "Unknown")), String(promotion["unit"].get("name", "Unknown")), int(round(float(promotion.get("rate", 0.0)) * 100.0))), spirit)
+			elif not bool(promotion["success"]):
+				_set_feedback(String(promotion["reason"]), warning)
+		"sell":
+			if session.selected_slot_id.is_empty():
+				_set_feedback(MainUiText.feedback_need_unit_for_sell(), warning)
+				return
+			var sold := session.try_sell(session.selected_slot_id)
+			if bool(sold["success"]):
+				_remove_unit(session.selected_slot_id)
+			_set_feedback(String(sold["reason"]), spirit if bool(sold["success"]) else warning)
+		"suppress":
+			if not _can_suppress_focused_madness():
+				_set_feedback(MainUiText.feedback_cannot_suppress(), warning)
+				return
+			var suppress_result := session.try_suppress_madness(focused_enemy.enemy_id)
+			if not bool(suppress_result["success"]):
+				_set_feedback(String(suppress_result["reason"]), warning)
+				return
+			combat_state.mark_enemy_suppressed()
+			_add_combat_popup(focused_enemy.position + Vector2(0, -36), MainUiText.suppress_popup(), Color("#8fe2dc"), 0.95)
+			var suppressed_enemy := focused_enemy
+			focused_enemy = null
+			if is_instance_valid(suppressed_enemy):
+				suppressed_enemy.queue_free()
+			_set_feedback(String(suppress_result["reason"]), spirit)
+			_sync_legacy_refs_from_combat_state()
+		"restart":
+			_restart_session()
+
 func _spawn_unit(slot_id: String, unit_data: Dictionary) -> void:
 	var instance: TranscendentUnit = UNIT_SCENE.instantiate()
-	instance.position = _slot_center(slot_id)
+	instance.position = BattlefieldSlotGeometry.slot_center(slots, slot_id)
 	instance.configure(unit_data, slot_id)
 	$World/RuntimeUnits.add_child(instance)
 	units_by_slot[slot_id] = instance
+
+func _refresh_unit_visual(slot_id: String) -> void:
+	if units_by_slot.has(slot_id) and session.slot_occupants.has(slot_id):
+		var instance: TranscendentUnit = units_by_slot[slot_id]
+		instance.configure(session.slot_occupants[slot_id], slot_id)
 
 func _remove_unit(slot_id: String) -> void:
 	if units_by_slot.has(slot_id):
 		units_by_slot[slot_id].queue_free()
 		units_by_slot.erase(slot_id)
 
+func _restart_session() -> void:
+	for child in $World/RuntimeUnits.get_children():
+		child.queue_free()
+	for child in $World/RuntimeEnemies.get_children():
+		child.queue_free()
+	for child in $World/RuntimeProjectiles.get_children():
+		child.queue_free()
+	units_by_slot.clear()
+	combat_state.reset_all(ENEMY_ROUTES.size())
+	_sync_legacy_refs_from_combat_state()
+	focused_enemy = null
+	session.reset()
+	_set_feedback(MainUiText.restart_feedback(), spirit)
+
 func _start_wave() -> void:
 	var started := session.start_next_wave()
-	if not started.success:
-		_set_feedback(started.reason, warning)
+	if not bool(started["success"]):
+		_set_feedback(String(started["reason"]), warning)
 		return
-	spawn_queue.clear()
-	for entry in started.definitions:
-		for count in int(entry.count):
-			spawn_queue.append({"id":entry.id, "route":(spawn_queue.size() + count) % 2})
-	spawn_elapsed = 0.8
-	spawn_active = true
-	_set_feedback("第 %d 波开始。战斗期禁止部署。" % started.wave, warning)
+	combat_state.begin_wave(
+		started["definitions"],
+		ENEMY_ROUTES.size(),
+		WAVE_START_DELAY,
+		String(started.get("intent_id", "")),
+		String(started.get("intent_title", "")),
+		String(started.get("intent_hint", ""))
+	)
+	_sync_legacy_refs_from_combat_state()
+	_set_feedback(MainUiText.wave_start_intent_feedback(int(started["wave"]), String(started.get("intent_title", "")), String(started.get("intent_hint", ""))), warning)
 
 func _process_combat(delta: float) -> void:
-	if spawn_active:
-		spawn_elapsed += delta
-		if spawn_elapsed >= 0.8 and not spawn_queue.is_empty():
-			spawn_elapsed = 0.0
-			_spawn_enemy(spawn_queue.pop_front())
-		if spawn_queue.is_empty():
-			spawn_active = false
-	var enemies: Array[Node] = []
-	for child in $World/RuntimeEnemies.get_children():
-		enemies.append(child)
-	for unit in units_by_slot.values():
-		if is_instance_valid(unit):
-			unit.tick_attack(delta, enemies)
-	if not spawn_active and $World/RuntimeEnemies.get_child_count() == 0:
-		session.complete_wave()
+	var step := combat_loop_orchestrator.process_step(
+		delta,
+		combat_state,
+		combat_runtime,
+		units_by_slot,
+		$World/RuntimeEnemies,
+		focused_enemy,
+		SPAWN_INTERVAL
+	)
+	for spawn_result_variant in step["spawn_results"]:
+		var spawn_result: Dictionary = spawn_result_variant
+		var entry_point: Vector2 = spawn_result["entry_point"]
+		_add_combat_popup(entry_point + Vector2(0, -18), MainUiText.spawn_popup(), Color("#d7c99f"), 0.75)
+	if bool(step["ready_to_resolve"]):
+		var completion := combat_loop_orchestrator.resolve_wave_completion(session, combat_state, warning, spirit)
+		if not completion.is_empty():
+			_set_feedback(String(completion["summary"]), Color(completion["color"]))
+			_sync_legacy_refs_from_combat_state()
 
 func _spawn_enemy(request: Dictionary) -> void:
-	var enemy: TowerDefenseEnemy = ENEMY_SCENE.instantiate()
-	enemy.configure(enemy_definitions[request.id], ENEMY_ROUTES[request.route])
-	enemy.defeated.connect(_on_enemy_defeated)
-	enemy.reached_anchor.connect(_on_enemy_reached_anchor)
-	$World/RuntimeEnemies.add_child(enemy)
+	var spawn_result := combat_runtime.spawn_enemy(request)
+	combat_state.mark_enemy_spawned(int(spawn_result["route_index"]))
+	var entry_point: Vector2 = spawn_result["entry_point"]
+	_add_combat_popup(entry_point + Vector2(0, -18), MainUiText.spawn_popup(), Color("#d7c99f"), 0.75)
+
+func _spawn_madness_enemy(slot_id: String, unit_data: Dictionary) -> void:
+	var slot_center := BattlefieldSlotGeometry.slot_center(slots, slot_id)
+	var closest_slot := BattlefieldSlotGeometry.closest_other_slot_center(slots, slot_id)
+	var pathway_label: String = String(unit_data.get("pathway_label", unit_data.get("pathway", "Unknown")))
+	combat_runtime.spawn_madness_enemy(
+		slot_center,
+		closest_slot,
+		ANCHOR_POSITION,
+		unit_data,
+		$World/RuntimeEnemies,
+		_on_enemy_damaged,
+		_on_enemy_defeated,
+		_on_enemy_reached_anchor
+	)
+	combat_state.mark_madness_spawned()
+	_sync_legacy_refs_from_combat_state()
+	_add_combat_popup(slot_center + Vector2(0, -54), MainUiText.madness_spawn_popup(pathway_label), Color("#ff9eb9"), 1.15)
+	_set_feedback(MainUiText.madness_spawn_feedback(String(unit_data.get("name", "Unknown unit"))), warning)
+
+func _on_enemy_damaged(enemy: TowerDefenseEnemy, amount: float) -> void:
+	var popup := combat_event_resolver.resolve_damage_popup(enemy, amount)
+	if popup.is_empty():
+		return
+	_add_combat_popup(Vector2(popup["position"]), String(popup["text"]), Color("#f2d78b"), float(popup["lifetime"]))
 
 func _on_enemy_defeated(enemy: TowerDefenseEnemy) -> void:
-	if is_instance_valid(enemy):
-		session.resolve_enemy_killed(enemy.reward)
-		enemy.queue_free()
+	var result := combat_event_resolver.resolve_enemy_defeated(enemy, focused_enemy, combat_state, session)
+	if result.is_empty():
+		return
+	if bool(result["clear_focus"]):
+		focused_enemy = null
+	_add_combat_popup(Vector2(result["popup_position"]), MainUiText.spirit_popup(int(result["reward"])), spirit, 0.95)
+	_sync_legacy_refs_from_combat_state()
+	var resolved_enemy: TowerDefenseEnemy = result["queue_free_enemy"]
+	if is_instance_valid(resolved_enemy):
+		resolved_enemy.queue_free()
 
 func _on_enemy_reached_anchor(enemy: TowerDefenseEnemy) -> void:
-	if is_instance_valid(enemy):
-		session.resolve_enemy_reached_anchor()
-		enemy.queue_free()
+	var result := combat_event_resolver.resolve_enemy_reached_anchor(enemy, focused_enemy, combat_state, session)
+	if result.is_empty():
+		return
+	if bool(result["clear_focus"]):
+		focused_enemy = null
+	_add_combat_popup(ANCHOR_POSITION + Vector2(0, -58), MainUiText.anchor_damage_popup(), warning, 1.1)
+	_set_feedback(MainUiText.anchor_hit_feedback(combat_state.current_wave_intent_title), warning)
+	if String(result["summary_kind"]) == "defeat":
+		combat_state.last_wave_summary = MainUiText.defeat_summary(session.wave, combat_state.wave_killed_enemies, combat_state.wave_leaked_enemies)
+	_sync_legacy_refs_from_combat_state()
+	var resolved_enemy: TowerDefenseEnemy = result["queue_free_enemy"]
+	if is_instance_valid(resolved_enemy):
+		resolved_enemy.queue_free()
 
-func _slot_center(slot_id: String) -> Vector2:
-	for slot in slots:
-		if slot.id == slot_id:
-			return slot.center
-	return Vector2.ZERO
+func _sync_combat_state_from_legacy_fields() -> void:
+	combat_state.spawn_queue = spawn_queue
+	combat_state.spawn_elapsed = spawn_elapsed
+	combat_state.spawn_active = spawn_active
+	combat_state.route_spawn_flash = route_spawn_flash
+	combat_state.combat_popups = combat_popups
+	combat_state.anchor_pulse = anchor_pulse
+	combat_state.anchor_danger_flash = anchor_danger_flash
+	combat_state.madness_alert_age = madness_alert_age
+	combat_state.madness_event_count = madness_event_count
+	combat_state.combat_intro_age = combat_intro_age
+	combat_state.wave_total_enemies = wave_total_enemies
+	combat_state.wave_spawned_enemies = wave_spawned_enemies
+	combat_state.wave_killed_enemies = wave_killed_enemies
+	combat_state.wave_leaked_enemies = wave_leaked_enemies
+	combat_state.wave_suppressed_enemies = wave_suppressed_enemies
+	combat_state.wave_spirit_gained = wave_spirit_gained
+	combat_state.last_wave_summary = last_wave_summary
 
-func _slot_at(point: Vector2) -> String:
-	for slot in slots:
-		var rect := Rect2(slot.center - SLOT_SIZE * 0.5, SLOT_SIZE)
-		if rect.has_point(point):
-			return slot.id
-	return ""
-
-func _card_at(point: Vector2) -> int:
-	for index in session.hand.size():
-		if _card_rect(index).has_point(point):
-			return index
-	return -1
-
-func _card_rect(index: int) -> Rect2:
-	return Rect2(Vector2(34 + index * 205, 602), CARD_SIZE)
+func _sync_legacy_refs_from_combat_state() -> void:
+	spawn_queue = combat_state.spawn_queue
+	spawn_elapsed = combat_state.spawn_elapsed
+	spawn_active = combat_state.spawn_active
+	route_spawn_flash = combat_state.route_spawn_flash
+	combat_popups = combat_state.combat_popups
+	anchor_pulse = combat_state.anchor_pulse
+	anchor_danger_flash = combat_state.anchor_danger_flash
+	madness_alert_age = combat_state.madness_alert_age
+	madness_event_count = combat_state.madness_event_count
+	combat_intro_age = combat_state.combat_intro_age
+	wave_total_enemies = combat_state.wave_total_enemies
+	wave_spawned_enemies = combat_state.wave_spawned_enemies
+	wave_killed_enemies = combat_state.wave_killed_enemies
+	wave_leaked_enemies = combat_state.wave_leaked_enemies
+	wave_suppressed_enemies = combat_state.wave_suppressed_enemies
+	wave_spirit_gained = combat_state.wave_spirit_gained
+	last_wave_summary = combat_state.last_wave_summary
 
 func _draw() -> void:
-	_draw_background()
-	_draw_routes()
-	_draw_anchor()
-	_draw_slots_and_units()
+	battlefield_renderer.draw_background(self, map_background, VIEW_SIZE, session, combat_state)
+	battlefield_renderer.draw_grid_board(self, ui_font, slots, session, hover_slot_id, brass, brass_dark, spirit)
+	battlefield_renderer.draw_ritual_field(self, RITUAL_NODES, APPROACH_NODES)
+	battlefield_renderer.draw_routes(self, INGRESS_POINTS, ENEMY_ROUTES, combat_state.route_spawn_flash, route_entry)
+	battlefield_renderer.draw_anchor(self, ANCHOR_POSITION, brass_dark, spirit, combat_state.anchor_pulse, ui_font, MainUiText.anchor_label())
+	formation_overlay_renderer.draw(self, slots, SLOT_SIZE, session, ui_font, brass, spirit)
+	battlefield_renderer.draw_slots_and_units(self, slots, SLOT_SIZE, session, hover_slot_id, ui_font, brass, brass_dark, spirit)
+	_draw_focus_indicator()
+	_draw_combat_popups()
+	if show_calibration:
+		_draw_calibration_layer()
 	_draw_hud()
 
-func _draw_background() -> void:
-	# Approved scene visual only. Gameplay geometry remains code-defined and is drawn afterward.
-	draw_texture_rect(MAP_BACKGROUND, Rect2(Vector2.ZERO, VIEW_SIZE), false)
-	# Light cool wash preserves route, slot, unit and anchor readability over the detailed backdrop.
-	draw_rect(Rect2(Vector2.ZERO, VIEW_SIZE), Color(0.03, 0.08, 0.11, 0.12))
+func _draw_focus_indicator() -> void:
+	if focused_enemy == null or not is_instance_valid(focused_enemy):
+		return
+	var p := focused_enemy.position
+	draw_arc(p, 23.0 * focused_enemy.danger_scale, 0.0, TAU, 32, Color("#f2d78b"), 2.0)
+	draw_string(ui_font, p + Vector2(-30, -35), MainUiText.focus_marker(), HORIZONTAL_ALIGNMENT_CENTER, 60, 13, Color("#f2d78b"))
 
-func _draw_lamp(pos: Vector2) -> void:
-	draw_rect(Rect2(pos + Vector2(-2,0),Vector2(4,26)),brass_dark)
-	draw_rect(Rect2(pos + Vector2(-7,-8),Vector2(14,10)),brass)
-	draw_rect(Rect2(pos + Vector2(-3,-5),Vector2(6,5)),Color("#dff3bd"))
+func _draw_combat_popups() -> void:
+	for popup in combat_state.combat_popups:
+		var age_ratio := clampf(float(popup["age"]) / float(popup["lifetime"]), 0.0, 1.0)
+		var popup_color: Color = Color(popup["color"])
+		popup_color.a = 0.25 + 0.75 * age_ratio
+		var popup_position: Vector2 = popup["position"]
+		draw_string(ui_font, popup_position, String(popup["text"]), HORIZONTAL_ALIGNMENT_CENTER, 96, 14, popup_color)
 
-func _draw_routes() -> void:
-	for route in ENEMY_ROUTES:
-		for index in route.size()-1:
-			draw_line(route[index],route[index+1],Color("#0e171f"),26.0,false)
-			draw_line(route[index],route[index+1],stone,20.0,false)
-			draw_line(route[index],route[index+1],Color("#637782"),2.0,false)
-		for point in route:
-			draw_circle(point,3.0,Color("#1a272e"),false,1.0,false)
-	# Route entries.
-	for route in ENEMY_ROUTES:
-		var entry: Vector2 = route[0]
-		draw_rect(Rect2(entry-Vector2(13,13),Vector2(26,26)),Color("#351f3d"))
-		draw_rect(Rect2(entry-Vector2(9,9),Vector2(18,18)),Color("#7a3e73"))
-
-func _draw_anchor() -> void:
-	var p := ANCHOR_POSITION
-	draw_circle(p,46,Color("#0f1d25"))
-	draw_circle(p,39,brass_dark)
-	draw_circle(p,31,Color("#20363b"))
-	draw_circle(p,17,spirit)
-	draw_circle(p,10,Color("#dff5d6"))
-	draw_string(ui_font,p+Vector2(-24,70),"\u73b0\u5b9e\u951a\u70b9",HORIZONTAL_ALIGNMENT_LEFT,80,16,Color("#d5c291"))
-
-func _draw_slots_and_units() -> void:
+func _draw_calibration_layer() -> void:
+	for route_index in range(ENEMY_ROUTES.size()):
+		var route: Array = ENEMY_ROUTES[route_index]
+		for point_index in range(route.size()):
+			var point: Vector2 = route[point_index]
+			draw_circle(point, 6.0, CALIBRATION_GUIDE_COLOR)
+			draw_string(ui_font, point + Vector2(8, -8), "R%d-P%d" % [route_index + 1, point_index + 1], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, CALIBRATION_GUIDE_COLOR)
 	for slot in slots:
-		var id: String = slot.id
-		var center: Vector2 = slot.center
-		var rect := Rect2(center-SLOT_SIZE*0.5,SLOT_SIZE)
-		var occupied := session.slot_occupants.has(id)
-		var selected: bool = not session.selected_card_id.is_empty()
-		var border := brass_dark
-		var fill := Color("#1d3037")
-		if id == hover_slot_id and not occupied:
-			border = spirit if selected else brass
-		if occupied:
-			border = Color("#a98b59")
-			fill = Color("#151f27")
-		draw_rect(rect.grow(3),Color("#0d151b"))
-		draw_rect(rect,border)
-		draw_rect(rect.grow(-4),fill)
-		draw_line(rect.position+Vector2(10,10),rect.end-Vector2(10,10),Color("#2c5960") if not occupied else Color("#3d4e56"),2.0,false)
-		draw_line(Vector2(rect.end.x-10,rect.position.y+10),Vector2(rect.position.x+10,rect.end.y-10),Color("#2c5960") if not occupied else Color("#3d4e56"),2.0,false)
-		draw_string(ui_font,rect.position+Vector2(7,57),id,HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#8fa8a8"))
-		if occupied:
-			_draw_unit(center,session.slot_occupants[id])
-
-func _draw_unit(center: Vector2, card: Dictionary) -> void:
-	var c: Color = card.color
-	# A small distinct silhouette per card; replaceable by registered sprite assets later.
-	draw_circle(center+Vector2(0,-12),10,c)
-	draw_rect(Rect2(center+Vector2(-10,-3),Vector2(20,25)),c.darkened(0.18))
-	match card.silhouette:
-		"sailor":
-			draw_rect(Rect2(center+Vector2(-15,-23),Vector2(30,5)),Color("#d9e3df"))
-			draw_line(center+Vector2(10,1),center+Vector2(22,10),Color("#d9e3df"),3,false)
-		"reader":
-			draw_rect(Rect2(center+Vector2(-15,-7),Vector2(10,14)),Color("#dbe8d8"))
-		"hunter":
-			draw_line(center+Vector2(8,-8),center+Vector2(26,-20),Color("#e4c48d"),3,false)
-		"judge":
-			draw_line(center+Vector2(0,-28),center+Vector2(0,6),Color("#f1e2a2"),3,false)
-		"diviner":
-			draw_circle(center+Vector2(15,-13),5,Color("#d7d4ef"))
-	draw_circle(center+Vector2(0,-12),3,Color("#ecf5d8"))
+		var center: Vector2 = slot["center"]
+		draw_line(center + Vector2(-10, 0), center + Vector2(10, 0), CALIBRATION_GUIDE_COLOR, 1.0, false)
+		draw_line(center + Vector2(0, -10), center + Vector2(0, 10), CALIBRATION_GUIDE_COLOR, 1.0, false)
+	for ingress_id in INGRESS_POINTS:
+		var ingress_point: Vector2 = INGRESS_POINTS[ingress_id]
+		draw_circle(ingress_point, 7.0, CALIBRATION_GUIDE_COLOR)
+		draw_string(ui_font, ingress_point + Vector2(10, -10), String(ingress_id), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, CALIBRATION_GUIDE_COLOR)
+	for ritual_variant in RITUAL_NODES:
+		var ritual_node: Dictionary = ritual_variant
+		var ritual_position: Vector2 = ritual_node["position"]
+		draw_arc(ritual_position, float(ritual_node["radius"]), 0.0, TAU, 24, CALIBRATION_GUIDE_COLOR, 1.0)
+		draw_string(ui_font, ritual_position + Vector2(10, 0), String(ritual_node["id"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, CALIBRATION_GUIDE_COLOR)
+	draw_circle(ANCHOR_POSITION, 8.0, CALIBRATION_GUIDE_COLOR)
+	draw_string(ui_font, ANCHOR_POSITION + Vector2(10, -10), "ANCHOR", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, CALIBRATION_GUIDE_COLOR)
 
 func _draw_hud() -> void:
-	# Top bar.
-	draw_rect(Rect2(18,16,1244,48),Color("#0b131a"))
-	draw_rect(Rect2(20,18,1240,44),parchment)
-	draw_line(Vector2(20,62),Vector2(1260,62),brass,2.0,false)
-	draw_string(ui_font,Vector2(40,47),"\u5931\u63a7\u5e8f\u5217\uff1a\u8be1\u79d8\u5854\u9632",HORIZONTAL_ALIGNMENT_LEFT,-1,22,Color("#e8d39b"))
-	draw_string(ui_font,Vector2(430,44),"\u51c6\u5907\u671f  \u00b7  \u70b9\u51fb\u624b\u724c\uff0c\u518d\u70b9\u51fb\u90e8\u7f72\u683c",HORIZONTAL_ALIGNMENT_LEFT,-1,17,Color("#9eb2b7"))
-	draw_string(ui_font,Vector2(1010,46),"\u7075\u6027  %03d" % session.current_spirit,HORIZONTAL_ALIGNMENT_LEFT,-1,22,spirit)
-	# Feedback / event ribbon.
-	var message := feedback if feedback_age > 0.0 else (session.event_log[0] if not session.event_log.is_empty() else "")
-	var message_color := feedback_color if feedback_age > 0.0 else Color("#a9c4c3")
-	draw_rect(Rect2(226,552,828,30),Color("#101b22"))
-	draw_rect(Rect2(228,554,824,26),Color("#22353b"))
-	draw_string(ui_font,Vector2(246,574),message,HORIZONTAL_ALIGNMENT_LEFT,790,15,message_color)
-	# Hand panel.
-	draw_rect(Rect2(18,594,1244,116),Color("#0b131a"))
-	draw_rect(Rect2(20,596,1240,112),parchment)
-	draw_line(Vector2(20,596),Vector2(1260,596),brass,2.0,false)
-	draw_string(ui_font,Vector2(1060,626),"\u624b\u724c %d / 5" % session.hand.size(),HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("#c8b886"))
-	for index in session.hand.size():
-		_draw_card(index,session.hand[index])
+	var focus_text := MainUiText.focus_text_none() if focused_enemy == null or not is_instance_valid(focused_enemy) else MainUiText.focus_text_enemy(focused_enemy.enemy_id)
+	var next_wave_preview := session.next_wave_preview()
+	var message_payload := _hud_message_payload()
+	hud_renderer.draw(self, {
+		"session": session,
+		"font": ui_font,
+		"brass": brass,
+		"brass_dark": brass_dark,
+		"parchment": parchment,
+		"spirit": spirit,
+		"warning": warning,
+		"feedback": feedback,
+		"feedback_color": feedback_color,
+		"feedback_age": feedback_age,
+		"combat_intro_age": combat_state.combat_intro_age,
+		"focus_text": focus_text,
+		"wave_total": combat_state.wave_total_enemies,
+		"wave_spawned": combat_state.wave_spawned_enemies,
+		"wave_killed": combat_state.wave_killed_enemies,
+		"wave_leaked": combat_state.wave_leaked_enemies,
+		"wave_suppressed": combat_state.wave_suppressed_enemies,
+		"alive": $World/RuntimeEnemies.get_child_count(),
+		"combat_pressure_text": _combat_pressure_text(),
+		"combat_tactical_hint": _combat_tactical_hint(),
+		"last_wave_summary": combat_state.last_wave_summary,
+		"next_wave_preview": next_wave_preview,
+		"prepare_advice": PrepareAdvisorService.build_advice(session, slots, next_wave_preview),
+		"can_suppress": _can_suppress_focused_madness(),
+		"suppress_cost": session.suppression_cost(),
+		"selection_detail": _selection_detail_text(),
+		"message_payload": message_payload
+	})
 
-func _draw_card(index: int, card: Dictionary) -> void:
-	var rect := _card_rect(index)
-	var selected: bool = String(card.id) == session.selected_card_id
-	var edge := spirit if selected else brass_dark
-	draw_rect(rect.grow(3),Color("#0a1016"))
-	draw_rect(rect,edge)
-	draw_rect(rect.grow(-4),Color("#1b2a31"))
-	draw_rect(Rect2(rect.position+Vector2(10,13),Vector2(50,64)),card.color.darkened(0.20))
-	draw_circle(rect.position+Vector2(35,36),14,card.color)
-	draw_rect(Rect2(rect.position+Vector2(23,48),Vector2(24,20)),card.color.darkened(0.25))
-	draw_string(ui_font,rect.position+Vector2(73,34),card.name,HORIZONTAL_ALIGNMENT_LEFT,100,20,Color("#e6dcc0"))
-	draw_string(ui_font,rect.position+Vector2(73,56),"\u4e5d\u5e8f \u00b7 %s" % card.pathway,HORIZONTAL_ALIGNMENT_LEFT,100,14,Color("#9db3b2"))
-	draw_string(ui_font,rect.position+Vector2(73,78),"\u90e8\u7f72 30 \u7075\u6027",HORIZONTAL_ALIGNMENT_LEFT,105,14,spirit)
-	if selected:
-		draw_string(ui_font,rect.position+Vector2(10,91),"\u5df2\u9009\u62e9",HORIZONTAL_ALIGNMENT_LEFT,120,12,Color("#e4f4d0"))
+func _selection_detail_text() -> String:
+	if not session.selected_card_id.is_empty():
+		var card := session.selected_card()
+		if not card.is_empty():
+			return MainUiText.hud_card_brief(card)
+	if not session.selected_slot_id.is_empty() and session.slot_occupants.has(session.selected_slot_id):
+		var unit: Dictionary = session.slot_occupants[session.selected_slot_id]
+		var preview := session.promotion_preview(session.selected_slot_id)
+		return MainUiText.hud_unit_brief(unit, preview)
+	if session.phase == GameSession.COMBAT:
+		if focused_enemy != null and is_instance_valid(focused_enemy):
+			return MainUiText.hud_focus_brief(focused_enemy.enemy_id, focused_enemy.route_pressure_label)
+		return "Suppress costs %d spirit." % session.suppression_cost() if _can_suppress_focused_madness() else MainUiText.hud_default_combat_prompt()
+	return MainUiText.hud_default_prepare_prompt()
+
+func _hud_message_payload() -> Dictionary:
+	if feedback_age > 0.0 and not feedback.strip_edges().is_empty():
+		return {
+			"text": feedback.strip_edges(),
+			"color": feedback_color,
+			"source": "feedback"
+		}
+	var selection_detail := _selection_detail_text().strip_edges()
+	if not selection_detail.is_empty() and not _selection_detail_is_default_prompt(selection_detail):
+		return {
+			"text": selection_detail,
+			"color": Color("#d5dfce"),
+			"source": "selection"
+		}
+	if session.phase in [GameSession.PREPARE, GameSession.WAVE_CLEAR]:
+		var prepare_advice: Dictionary = PrepareAdvisorService.build_advice(session, slots, session.next_wave_preview())
+		if not prepare_advice.is_empty():
+			return {
+				"text": MainUiText.hud_prepare_advice(prepare_advice),
+				"color": Color("#c7d9d2"),
+				"source": "prepare_advice"
+			}
+	if session.phase == GameSession.COMBAT:
+		var combat_hint := _combat_tactical_hint().strip_edges()
+		if not combat_hint.is_empty():
+			return {
+				"text": combat_hint,
+				"color": Color("#a9c4c3"),
+				"source": "combat_hint"
+			}
+	if not session.event_log.is_empty():
+		return {
+			"text": String(session.event_log[0]).strip_edges(),
+			"color": Color("#a9c4c3"),
+			"source": "event"
+		}
+	return {
+		"text": MainUiText.hud_default_combat_prompt() if session.phase == GameSession.COMBAT else MainUiText.hud_default_prepare_prompt(),
+		"color": Color("#a9c4c3"),
+		"source": "default"
+	}
+
+func _selection_detail_is_default_prompt(selection_detail: String) -> bool:
+	return selection_detail == MainUiText.hud_default_prepare_prompt() or selection_detail == MainUiText.hud_default_combat_prompt()
+
+func _can_suppress_focused_madness() -> bool:
+	return session.phase == GameSession.COMBAT and focused_enemy != null and is_instance_valid(focused_enemy) and focused_enemy.enemy_id.begins_with("madness_") and session.current_spirit >= session.suppression_cost()
+
+func _combat_pressure_text() -> String:
+	var pressure_counts: Dictionary = {}
+	for child in $World/RuntimeEnemies.get_children():
+		if not (child is TowerDefenseEnemy):
+			continue
+		var enemy: TowerDefenseEnemy = child
+		var label := String(enemy.route_pressure_label)
+		if label.is_empty():
+			continue
+		pressure_counts[label] = int(pressure_counts.get(label, 0)) + 1
+	if pressure_counts.is_empty():
+		return MainUiText.combat_pressure_text(String(session.next_wave_preview().get("route_label", "")), 0)
+	var best_label := ""
+	var best_count := -1
+	for label_variant in pressure_counts.keys():
+		var label := String(label_variant)
+		var count := int(pressure_counts[label_variant])
+		if count > best_count:
+			best_count = count
+			best_label = label
+	return MainUiText.combat_pressure_text(best_label, best_count)
+
+func _combat_tactical_hint() -> String:
+	if session.phase != GameSession.COMBAT:
+		return ""
+	var intent_title := String(combat_state.current_wave_intent_title)
+	var intent_hint := String(combat_state.current_wave_intent_hint)
+	var pressure_text := _combat_pressure_text()
+	if intent_title.is_empty() and intent_hint.is_empty():
+		return pressure_text
+	if intent_hint.is_empty():
+		return "%s | %s" % [intent_title, pressure_text]
+	return "%s | %s | %s" % [intent_title, intent_hint, pressure_text]

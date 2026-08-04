@@ -1,0 +1,19 @@
+2026-07-30
+
+Reason
+- User changed the preferred visual baseline from the prior fog-harbor pixel direction to a 2D illustrated occult card direction based on a newly supplied reference image.
+- User clarified an important implementation boundary: the card-facing look should use that illustrated card language, but battlefield characters must remain deployed units rather than literal cards.
+
+Applied decisions
+- Updated resources/style/style-rules.json to style revision occult-card-illustration-r1.
+- Defined two synchronized presentation modes:
+  - card_portrait
+  - battlefield_unit
+- Recorded that battlefield units must be simplified translations of the same character identity system, not card images dropped onto the map.
+- Downgraded prior fog-harbor sample assets and runtime-derived character art in ir/asset-ir.json to needs_review where they belong to the retired pixel baseline.
+- Rewrote the style sample generation pack and linked briefs so future art requests target the new direction consistently.
+
+Operational consequence
+- Existing gameplay can keep running on temporary assets.
+- Existing art samples should not be mistaken for final approved style under the new baseline.
+- Next visual production should validate one new battlefield backdrop sample plus character identity samples that can later split into card art and battlefield-unit derivatives.

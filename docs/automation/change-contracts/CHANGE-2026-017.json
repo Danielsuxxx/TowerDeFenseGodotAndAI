@@ -1,0 +1,40 @@
+{
+  "id": "CHANGE-2026-017",
+  "status": "draft",
+  "scope": "Densify the battlefield by converting dead tiles into a mix of additional deploy decisions and explicit blocked geometry so the board reads as intentional instead of empty.",
+  "risk_level": "medium",
+  "source_refs": [
+    "PLAN-003",
+    "PLAN-014",
+    "PLAN-016",
+    "PLAN-018"
+  ],
+  "authoritative_modules": [
+    "res://scripts/config/battlefield_layout.gd",
+    "res://scripts/ui/battlefield_renderer.gd",
+    "res://resources/calibration/scene-calibration.v1.json",
+    "res://tests/formation_overlay_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not reintroduce three simultaneous enemy ingress points.",
+    "Do not change core economy values, combat rules, or sequence progression rules.",
+    "Do not add formal art assets or external screenshot dependencies."
+  ],
+  "acceptance": [
+    "The board has fewer visually dead cells and more meaningful decision points.",
+    "Remaining non-deploy tiles are visually marked as intentional blocked geometry rather than blank filler.",
+    "Layout authority, calibration authority, input routing, and combat regressions still pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/formation_overlay_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/input_routing_probe.gd",
+      "res://tests/combat_focus_probe.gd",
+      "res://tests/smoke.gd"
+    ]
+  }
+}

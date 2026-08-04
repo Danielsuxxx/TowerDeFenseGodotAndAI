@@ -1,0 +1,34 @@
+{
+  "id": "CHANGE-2026-002",
+  "status": "draft",
+  "scope": "Extract main-scene input routing out of main.gd, keep approved gameplay values unchanged, and add a deterministic playable-loop input probe.",
+  "risk_level": "high",
+  "source_refs": ["PLAN-004", "PLAN-005", "PLAN-011", "PLAN-017", "PLAN-018"],
+  "authoritative_modules": [
+    "res://scripts/main.gd",
+    "res://scripts/services/main_input_router.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change approved combat values, wave composition, route coordinates, map geometry, or asset bindings.",
+    "Do not move economy, phase, or settlement ownership out of GameSession.",
+    "Do not bypass the main scene input path in the new playable-loop probe."
+  ],
+  "acceptance": [
+    "main.gd delegates action, card, slot, and key routing to a separate input router module.",
+    "A deterministic probe proves card selection, slot deployment, and start-wave input through the main scene input path.",
+    "Anchor, victory, defeat, and smoke runtime probes still pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260802,
+    "probe_scripts": [
+      "res://tests/input_routing_probe.gd",
+      "res://tests/anchor_reach_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/defeat_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd"
+    ]
+  }
+}

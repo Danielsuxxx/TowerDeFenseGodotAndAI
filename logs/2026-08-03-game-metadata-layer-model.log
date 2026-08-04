@@ -1,0 +1,19 @@
+2026-08-03
+
+Summary
+- Added a reusable dev-kit guide for metadata layering in AI-assisted game development.
+
+Intent
+- Turn the team conclusion into a reusable rule instead of leaving it as chat-only knowledge.
+- Clarify that metadata is the semantic bridge between graphical runtime state and AI reasoning.
+
+Key points captured
+- identity layer
+- spatial layer
+- gameplay-semantic layer
+- binding layer
+- production-status layer
+
+Why this matters
+- AI does not reliably preserve graphical meaning across screenshots, crops, art revisions, and long multi-turn projects.
+- The layer model explains where metadata should live and which parts should become executable gates.

@@ -1,0 +1,127 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Project State",
+  "type": "object",
+  "required": [
+    "project_name",
+    "status",
+    "current_slice",
+    "progress_snapshot"
+  ],
+  "properties": {
+    "project_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "planning_title": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current_slice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "progress_snapshot": {
+      "type": "object",
+      "required": [
+        "updated_at",
+        "dimensions"
+      ],
+      "properties": {
+        "updated_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "dimensions": {
+          "type": "object",
+          "required": [
+            "engineering_stability",
+            "gameplay_completion",
+            "scene_blockout_completion",
+            "vision_realization",
+            "art_implementation"
+          ],
+          "properties": {
+            "engineering_stability": {
+              "$ref": "#/definitions/scoredDimension"
+            },
+            "gameplay_completion": {
+              "$ref": "#/definitions/scoredDimension"
+            },
+            "scene_blockout_completion": {
+              "$ref": "#/definitions/scoredDimension"
+            },
+            "vision_realization": {
+              "$ref": "#/definitions/scoredDimension"
+            },
+            "art_implementation": {
+              "$ref": "#/definitions/artDimension"
+            }
+          },
+          "additionalProperties": false
+        },
+        "next_focus": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true,
+  "definitions": {
+    "scoredDimension": {
+      "type": "object",
+      "required": [
+        "score",
+        "summary"
+      ],
+      "properties": {
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "artDimension": {
+      "type": "object",
+      "required": [
+        "status",
+        "summary"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "in_progress",
+            "blocked",
+            "complete"
+          ]
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

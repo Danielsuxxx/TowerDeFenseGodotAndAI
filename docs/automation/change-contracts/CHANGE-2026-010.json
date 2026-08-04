@@ -1,0 +1,41 @@
+{
+  "id": "CHANGE-2026-010",
+  "status": "draft",
+  "scope": "Increase formation-value visibility by exposing frontline/backline zoning and adjacent cooperation links without changing approved combat values or slot geometry.",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-003", "PLAN-005", "PLAN-006", "PLAN-017", "PLAN-018"],
+  "authoritative_modules": [
+    "res://scripts/main.gd",
+    "res://scripts/ui/formation_overlay_renderer.gd",
+    "res://scripts/services/battlefield_slot_geometry.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change approved slot coordinates, route coordinates, combat values, or asset bindings.",
+    "Do not alter cooperation rules, promotion rules, suppression rules, or wave timing.",
+    "Do not start formal art replacement in this change."
+  ],
+  "acceptance": [
+    "Prepare-phase rendering exposes readable frontline/backline zoning and adjacency cooperation cues.",
+    "Selected or occupied slots show stronger formation-role context without changing gameplay authority.",
+    "Formation overlay, prepare-signal, wave preview, anchor, victory, defeat, smoke, combat focus, and madness probes still pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/formation_overlay_probe.gd",
+      "res://tests/prepare_advice_probe.gd",
+      "res://tests/wave_preview_probe.gd",
+      "res://tests/input_routing_probe.gd",
+      "res://tests/madness_probe.gd",
+      "res://tests/madness_suppression_probe.gd",
+      "res://tests/anchor_reach_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/defeat_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd",
+      "res://tests/combat_focus_probe.gd"
+    ]
+  }
+}

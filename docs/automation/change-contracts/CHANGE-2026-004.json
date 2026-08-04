@@ -1,0 +1,38 @@
+{
+  "id": "CHANGE-2026-004",
+  "status": "draft",
+  "scope": "Extract combat-loop wave progression and standard enemy spawn orchestration out of main.gd while preserving approved combat values, route geometry, and runtime outcomes.",
+  "risk_level": "high",
+  "source_refs": ["PLAN-004", "PLAN-005", "PLAN-009", "PLAN-011", "PLAN-017", "PLAN-018"],
+  "authoritative_modules": [
+    "res://scripts/main.gd",
+    "res://scripts/services/combat_loop_orchestrator.gd",
+    "res://scripts/services/combat_runtime_coordinator.gd",
+    "res://scripts/services/combat_state.gd",
+    "res://scripts/services/game_session.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change approved combat values, wave composition, route coordinates, map geometry, or asset bindings.",
+    "Do not move economy, phase, or settlement ownership out of GameSession.",
+    "Do not change standard enemy spawn order, spawn interval, wave-start delay, or wave-clear reward behavior."
+  ],
+  "acceptance": [
+    "main.gd delegates combat-loop wave progression and standard enemy spawn orchestration to a separate combat loop orchestrator module.",
+    "Wave completion summary, standard spawn popups, and runtime attack ticking behavior remain intact.",
+    "Input-routing, anchor, victory, defeat, smoke, and combat-focus probes still pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260802,
+    "probe_scripts": [
+      "res://tests/input_routing_probe.gd",
+      "res://tests/anchor_reach_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/defeat_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd",
+      "res://tests/combat_focus_probe.gd"
+    ]
+  }
+}

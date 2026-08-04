@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Game Change Contract",
+  "type": "object",
+  "required": ["id", "status", "scope", "risk_level", "authoritative_modules", "forbidden_changes", "acceptance", "verification"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^CHANGE-[0-9]{4}-[0-9]{3,}$"},
+    "status": {"enum": ["draft", "approved", "implemented", "verified", "blocked"]},
+    "scope": {"type": "string", "minLength": 1},
+    "risk_level": {"enum": ["low", "medium", "high", "critical"]},
+    "source_refs": {"type": "array", "items": {"type": "string", "pattern": "^PLAN-[0-9]{3,}$"}},
+    "authoritative_modules": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "forbidden_changes": {"type": "array", "items": {"type": "string"}},
+    "acceptance": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "verification": {
+      "type": "object",
+      "required": ["deterministic", "seed", "probe_scripts", "regression_probes"],
+      "properties": {
+        "deterministic": {"const": true},
+        "seed": {"type": "integer", "minimum": 0},
+        "probe_scripts": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^res://tests/.+\\.gd$"}},
+        "regression_probes": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^res://tests/.+\\.gd$"}}
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -29,3 +29,36 @@
 ## 完成定义
 
 没有运行证据时不可声称玩法完成。只有 IR 与实现一致、验证器通过、正常/边界/重开存在运行观察且 Traceability 链完整时，具体功能才可标 `playtest-passed`。
+## Runtime hardening addendum (2026-08-02)
+
+For coordinator-file, battlefield-layout, scene-authority, or runtime-container changes, expand runtime verification into:
+
+1. static validation
+2. calibration sync gate
+3. binding sync gate
+4. scene parse gate
+5. short deterministic runtime probes
+6. long-session probes
+
+Do not treat these four checks as interchangeable.
+
+## Graybox calibration addendum (2026-08-03)
+
+Before formal art production, gameplay-facing 2D scenes should stay on a **graybox + calibration + metadata** baseline:
+
+1. gameplay geometry stays authoritative in code / IR
+2. calibration labels stay authoritative for placement
+3. asset metadata references calibration ids but does not redefine them
+4. background art may decorate the scene, but must not silently become route, slot, or HUD authority
+
+If `resources/calibration/scene-calibration.v1.json` exists, quality gates should fail when:
+
+- calibration points drift from `scripts/config/battlefield_layout.gd`
+- route-render paths and runtime enemy paths drift apart
+- asset metadata references unknown calibration ids
+
+If a project also has scene-ir plus project-local asset metadata, quality gates should fail when:
+
+- scene-ir asset bindings drift away from metadata binding targets
+- asset-ir fillback state and metadata binding intent disagree
+- runtime path or style revision drift appears for the same semantic asset

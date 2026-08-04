@@ -1,0 +1,10 @@
+2026-07-30 combat feedback slice
+- Scope: combat readability and pacing feedback only; no new gameplay systems or content.
+- IR validation: PASS (`node validate-ir.mjs --kit-root .. --ir-dir ..\ir`)
+- Import: PASS (`logs/2026-07-30-combat-feedback-import.log`)
+- Smoke: PASS (`SMOKE_PASS: preparation deployment atomicity verified.`)
+- Spawn probe: PASS (`SPAWN_PROBE_PASS: combat wave enqueued and at least one enemy advanced through runtime spawn.`)
+- Combat resolve probe: PASS (`COMBAT_RESOLVE_PASS: unit killed enemy and wave settled.`)
+- Combat focus probe: PASS (`COMBAT_FOCUS_PASS: selected target is prioritized and fallback remains nearest enemy.`)
+- Wave feedback probe: PASS (`WAVE_FEEDBACK_PASS: presentation counters and summary match the resolved wave.`)
+- Main behavior changes: spawn entry pulse, floating hit/reward/leak text, anchor danger tint, wave status panel, post-wave summary, and short pre-spawn approach beat.

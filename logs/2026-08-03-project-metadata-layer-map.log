@@ -1,0 +1,14 @@
+2026-08-03
+
+Summary
+- Mapped the reusable metadata layer model onto the actual files of the current project.
+
+Outcome
+- The project now has a concrete answer to “where is this meaning stored?” across identity, spatial, gameplay-semantic, binding, and production-status layers.
+
+Why this matters
+- It reduces onboarding ambiguity for future turns, future agents, and future collaborators.
+- It also identifies the most valuable next automation targets:
+  - scene-ir ↔ asset metadata binding sync
+  - gameplay-semantic coverage checks
+  - style-revision rebind checks

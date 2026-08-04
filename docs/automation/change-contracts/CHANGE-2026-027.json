@@ -1,0 +1,36 @@
+{
+  "id": "CHANGE-2026-027",
+  "status": "draft",
+  "scope": "Tighten the current graybox HUD layout by reducing clipped copy, preventing hand-row crowding, and making card text readable within the existing slice.",
+  "risk_level": "low",
+  "source_refs": [
+    "PLAN-018"
+  ],
+  "authoritative_modules": [
+    "res://scripts/ui/hud_layout.gd",
+    "res://scripts/ui/main_hud_renderer.gd",
+    "res://scripts/ui/main_ui_text.gd",
+    "res://tests/ui_layout_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not add new permanent HUD panels.",
+    "Do not move the board interaction region downward to hide UI problems.",
+    "Do not reintroduce unbounded long messages in the thin top strip."
+  ],
+  "acceptance": [
+    "Top-strip copy is compact enough to avoid obvious clipping in the current layout.",
+    "Hand-row status labels no longer crowd each other.",
+    "Card captions remain readable without being cut off by the hand-row bounds."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260804,
+    "probe_scripts": [
+      "res://tests/ui_layout_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/hud_message_priority_probe.gd",
+      "res://tests/smoke.gd"
+    ]
+  }
+}

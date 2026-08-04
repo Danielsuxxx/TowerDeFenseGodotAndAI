@@ -1,0 +1,38 @@
+{
+  "id": "CHANGE-2026-005",
+  "status": "draft",
+  "scope": "Extract slot-space geometry and nearest-slot semantics out of main.gd while preserving approved battlefield coordinates and madness-spawn behavior.",
+  "risk_level": "high",
+  "source_refs": ["PLAN-003", "PLAN-005", "PLAN-008", "PLAN-017", "PLAN-018"],
+  "authoritative_modules": [
+    "res://scripts/main.gd",
+    "res://scripts/services/battlefield_slot_geometry.gd",
+    "res://scripts/config/battlefield_layout.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change approved slot coordinates, route coordinates, map geometry, or asset bindings.",
+    "Do not change deployable slot count or slot identifiers.",
+    "Do not change madness enemy spawn direction or anchor target semantics."
+  ],
+  "acceptance": [
+    "main.gd delegates slot center lookup and nearest-slot geometry to a separate battlefield slot geometry module.",
+    "Promotion popups, unit spawn placement, hover preview, selected-slot preview, and madness spawn routing remain intact.",
+    "Input-routing, madness, madness suppression, anchor, victory, defeat, smoke, and combat-focus probes still pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260802,
+    "probe_scripts": [
+      "res://tests/input_routing_probe.gd",
+      "res://tests/madness_probe.gd",
+      "res://tests/madness_suppression_probe.gd",
+      "res://tests/anchor_reach_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/defeat_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd",
+      "res://tests/combat_focus_probe.gd"
+    ]
+  }
+}

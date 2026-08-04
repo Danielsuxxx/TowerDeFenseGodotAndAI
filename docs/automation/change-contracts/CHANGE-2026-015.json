@@ -1,0 +1,46 @@
+{
+  "id": "CHANGE-2026-015",
+  "status": "draft",
+  "scope": "Rebuild the visible battlefield graybox into a tile-grid strategy board so F5 clearly shows deploy surfaces, route cells, facing, anchor approach, and blocking cues using one synchronized coordinate language.",
+  "risk_level": "high",
+  "source_refs": [
+    "PLAN-003",
+    "PLAN-013",
+    "PLAN-014",
+    "PLAN-016",
+    "PLAN-017",
+    "PLAN-018"
+  ],
+  "authoritative_modules": [
+    "res://scripts/config/battlefield_layout.gd",
+    "res://scripts/ui/battlefield_renderer.gd",
+    "res://scripts/ui/formation_overlay_renderer.gd",
+    "res://scripts/editor/scene_preview_overlay.gd",
+    "res://scripts/main.gd",
+    "res://resources/calibration/scene-calibration.v1.json"
+  ],
+  "forbidden_changes": [
+    "Do not introduce formal art assets or bind unapproved generated sprites.",
+    "Do not change approved economy values, hand rules, promotion cost tables, or suppression cost.",
+    "Do not hard-lock pathways to one surface type; placement remains player-driven with soft preference only.",
+    "Do not replace runtime combat routes with navigation-agent pathfinding."
+  ],
+  "acceptance": [
+    "The playable battlefield reads as an explicit tile-grid strategy board instead of scattered boxes and curved classic tower-defense lanes.",
+    "Deploy tiles, non-deploy tiles, route tiles, anchor approach, slot surfaces, and facing cues are visually distinguishable in both runtime and editor preview.",
+    "Layout authority, route authority, and calibration authority use synchronized coordinates so the calibration gate passes.",
+    "Input routing, formation overlay, combat focus, and smoke regression probes still pass after the visual battlefield rebuild."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/formation_overlay_probe.gd",
+      "res://tests/input_routing_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/combat_focus_probe.gd",
+      "res://tests/smoke.gd"
+    ]
+  }
+}

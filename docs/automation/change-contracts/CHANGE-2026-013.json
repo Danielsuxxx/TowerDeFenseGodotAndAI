@@ -1,0 +1,48 @@
+{
+  "id": "CHANGE-2026-013",
+  "status": "draft",
+  "scope": "Increase battlefield-position meaning by giving pathways readable preferred stances (frontline, backline, flank, anchor-side) and surfacing those stance bonuses in runtime unit details without touching map geometry or art bindings.",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-005", "PLAN-006", "PLAN-010", "PLAN-017", "PLAN-018"],
+  "authoritative_modules": [
+    "res://scripts/services/game_session.gd",
+    "res://scripts/services/battlefield_stance_service.gd",
+    "res://scripts/entities/transcendent_unit.gd",
+    "res://scripts/main.gd",
+    "res://tests/battlefield_stance_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change slot coordinates, route coordinates, anchor coordinates, or calibration data.",
+    "Do not change wave composition, promotion cost tables, or accepted asset bindings.",
+    "Do not remove existing pathway sequence progression identity shifts."
+  ],
+  "acceptance": [
+    "Each of the five pathways gains a readable positional preference that changes battlefield contribution in a way the player can actually feel.",
+    "Selected-unit detail text surfaces the active stance so placement meaning is inspectable in play.",
+    "Stance bonuses remain additive to, not a replacement for, existing sequence identity and formation identity.",
+    "Calibration sync, stance, promotion tension, sequence progression, madness suppression, formation, preview, prepare-signal, anchor, victory, defeat, smoke, and combat-focus probes still pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/battlefield_stance_probe.gd",
+      "res://tests/promotion_tension_probe.gd",
+      "res://tests/sequence_progression_probe.gd",
+      "res://tests/madness_suppression_probe.gd",
+      "res://tests/formation_synergy_probe.gd",
+      "res://tests/formation_overlay_probe.gd",
+      "res://tests/prepare_advice_probe.gd",
+      "res://tests/wave_preview_probe.gd",
+      "res://tests/input_routing_probe.gd",
+      "res://tests/madness_probe.gd",
+      "res://tests/anchor_reach_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/defeat_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd",
+      "res://tests/combat_focus_probe.gd"
+    ]
+  }
+}

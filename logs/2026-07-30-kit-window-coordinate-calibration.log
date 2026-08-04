@@ -1,0 +1,15 @@
+2026-07-30
+
+Reason
+- Prior route fixes still depended too much on screenshot-based local visual judgment.
+- The kit needed an explicit technical route for calibrating overlays in Godot's runtime coordinate system before aesthetic unification.
+
+Actions
+- Added `gamegen-kit/knowledge/godot-wiki/08-window-coordinate-calibration.md`.
+- Updated `gamegen-kit/godep-core/task-routing.json` so fixed-route tasks must read the calibration note.
+- Updated `gamegen-kit/system-prompt.codex.md` to prioritize lightweight calibration over premature visual polish when the playable loop is not yet stable.
+- Extended `gamegen-kit/guides/tower-defense-methodology.md` with a dedicated supplement on background-bound calibration workflow.
+- Extended `gamegen-kit/checklists/first-vertical-slice.md` with calibration-discipline checks.
+
+Outcome
+- Future route and overlay work is expected to use Godot window/world coordinates as the authoritative adjustment space for intermediate calibration, instead of relying on screenshot-only eyeballing.

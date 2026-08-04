@@ -1,13 +1,43 @@
 {
   "project_name": "MyTowerDefense",
-  "planning_title": "《失控序列：诡秘塔防》",
+  "planning_title": "失控序列：诡秘塔防",
   "engine": {
     "binary_path": "C:\\\\Godot_v4.7.1-stable_win64.exe\\\\Godot_v4.7.1-stable_win64_console.exe",
     "version": "4.7.1.stable.official.a13da4feb",
     "verified": true
   },
-  "status": "slice_02_map_background_runtime_verified",
-  "current_slice": "P0 preparation click-to-deploy with accepted fog-harbor runtime background",
+  "status": "slice_03_grid_graybox_runtime_verified",
+  "current_slice": "P0 grid-graybox battlefield with synchronized routes, deploy surfaces, anchor lane, and editor/runtime calibration",
   "formal_godot_files_created": true,
-  "confirmation_required_before_implementation": false
+  "confirmation_required_before_implementation": false,
+  "progress_snapshot": {
+    "updated_at": "2026-08-03",
+    "dimensions": {
+      "engineering_stability": {
+        "score": 72,
+        "summary": "Core runtime paths, calibration sync, binding sync, and the focused graybox refactor now pass the hardened quality gates; main.gd is thinner but still not fully slimmed down."
+      },
+      "gameplay_completion": {
+        "score": 60,
+        "summary": "Deployment, promotion, madness, suppression, waves, combat, victory, and defeat remain implemented, but the next gain must come from better tactical feel rather than more systems."
+      },
+      "scene_blockout_completion": {
+        "score": 70,
+        "summary": "The battlefield now reads as a synchronized tile-grid graybox with route cells, deploy surfaces, facing, anchor lane, and editor/runtime calibration aligned to one authority."
+      },
+      "vision_realization": {
+        "score": 44,
+        "summary": "The visible battlefield language is now materially closer to the intended grid-strategy direction, but the actual fun, pressure, and sequence fantasy still need play-driven refinement."
+      },
+      "art_implementation": {
+        "status": "not_started",
+        "summary": "Formal production art for battlefield units, enemies, overlays, and unified UI styling still has not started."
+      }
+    },
+    "next_focus": [
+      "Playtest whether the new grid board actually creates better blocking, facing, and lane-pressure decisions.",
+      "Push the minimum slice from merely readable to tactically interesting before beginning formal art production.",
+      "Continue slimming high-fanout runtime files without breaking the hardened gate sequence."
+    ]
+  }
 }

@@ -1,147 +1,286 @@
 {
-  "source_refs": [
-    "PLAN-003",
-    "PLAN-004",
-    "PLAN-005",
-    "PLAN-006",
-    "PLAN-007",
-    "PLAN-008",
-    "PLAN-009",
-    "PLAN-010",
-    "PLAN-011",
-    "PLAN-015"
-  ],
-  "normal_loop": [
-    {
-      "id": "TEST-NORMAL-BOOT-PREPARE",
-      "source_refs": [
-        "PLAN-004",
-        "PLAN-009",
-        "PLAN-010"
-      ],
-      "action": "start a new game",
-      "expected": "GameSession enters PREPARE with 100 spirit and a hand of five S9 cards."
-    },
-    {
-      "id": "TEST-NORMAL-DEPLOY",
-      "source_refs": [
-        "PLAN-005",
-        "PLAN-009",
-        "PLAN-010"
-      ],
-      "action": "deploy a 30-spirit card onto a legal empty slot in PREPARE",
-      "expected": "Spirit becomes 70; exactly one unit is spawned; slot is occupied; card leaves hand."
-    },
-    {
-      "id": "TEST-NORMAL-COOPERATION",
-      "source_refs": [
-        "PLAN-006"
-      ],
-      "action": "deploy eligible same-pathway units orthogonally adjacent",
-      "expected": "Both units show cooperation; no duplicate stack occurs."
-    },
-    {
-      "id": "TEST-NORMAL-WAVE",
-      "source_refs": [
-        "PLAN-003",
-        "PLAN-004",
-        "PLAN-011"
-      ],
-      "action": "start a confirmed future wave",
-      "expected": "Enemies use the confirmed route and COMBAT restrictions apply."
-    },
-    {
-      "id": "TEST-NORMAL-WAVE-RESOLVE",
-      "source_refs": [
-        "PLAN-004",
-        "PLAN-009"
-      ],
-      "action": "clear a confirmed future wave",
-      "expected": "Settlement occurs only after spawning ends and runtime enemies are empty; one reward and hand refill are applied."
-    }
-  ],
-  "edge_cases": [
-    {
-      "id": "TEST-EDGE-OCCUPIED-SLOT",
-      "source_refs": [
-        "PLAN-005",
-        "PLAN-009"
-      ],
-      "action": "attempt deployment onto an occupied slot",
-      "expected": "Atomic failure; spirit and hand are unchanged."
-    },
-    {
-      "id": "TEST-EDGE-INSUFFICIENT-SPIRIT",
-      "source_refs": [
-        "PLAN-005",
-        "PLAN-009"
-      ],
-      "action": "attempt deployment with insufficient spirit",
-      "expected": "Atomic failure; no unit or slot mutation occurs."
-    },
-    {
-      "id": "TEST-EDGE-COMBAT-DEPLOY",
-      "source_refs": [
-        "PLAN-004",
-        "PLAN-005"
-      ],
-      "action": "attempt deployment during COMBAT",
-      "expected": "Request is rejected with no economy, hand or slot mutation."
-    },
-    {
-      "id": "TEST-EDGE-MADNESS-RATE",
-      "source_refs": [
-        "PLAN-008"
-      ],
-      "action": "evaluate a 5→4 promotion with one orthogonal friendly neighbor",
-      "expected": "Final madness rate is 0.27 before the random roll."
-    }
-  ],
-  "restart_cleanup": [
-    {
-      "id": "TEST-RESTART-RUNTIME-CONTAINERS",
-      "source_refs": [
-        "PLAN-004",
-        "PLAN-005"
-      ],
-      "action": "restart from a partially deployed or combat state",
-      "expected": "Runtime unit, enemy and projectile containers are cleared."
-    },
-    {
-      "id": "TEST-RESTART-SESSION",
-      "source_refs": [
-        "PLAN-004",
-        "PLAN-009",
-        "PLAN-010"
-      ],
-      "action": "restart session",
-      "expected": "Phase, spirit, totals, hand and slot state reset to confirmed initial state."
-    },
-    {
-      "id": "TEST-RESTART-HUD",
-      "source_refs": [
-        "PLAN-004",
-        "PLAN-009"
-      ],
-      "action": "restart session with HUD visible",
-      "expected": "HUD shows the same state owned by GameSession and no stale selected card or slot remains."
-    }
-  ],
-  "observables": [
-    "HUD phase and spirit values",
-    "Hand count",
-    "BuildSlot occupancy count",
-    "GameSession event log",
-    "Runtime container child counts"
-  ],
-  "evidence_required": [
-    "IR validation log",
-    "Godot import/parse log",
-    "Headless smoke-run log for first approved scene",
-    "Manual observation notes or screenshots for normal, edge and restart paths"
-  ],
-  "blocked_conditions": [
-    "Generated art remains pending release-license review even though the Sailor runtime sheet is produced and registered.",
-    "Only the Sailor has a transparent runtime sprite sheet; the other character and enemy sprite sheets remain production work."
-  ]
+    "source_refs":  [
+                        "PLAN-003",
+                        "PLAN-004",
+                        "PLAN-005",
+                        "PLAN-006",
+                        "PLAN-007",
+                        "PLAN-008",
+                        "PLAN-009",
+                        "PLAN-010",
+                        "PLAN-011",
+                        "PLAN-015",
+                        "PLAN-017"
+                    ],
+    "normal_loop":  [
+                        {
+                            "id":  "TEST-NORMAL-BOOT-PREPARE",
+                            "source_refs":  [
+                                                "PLAN-004",
+                                                "PLAN-009",
+                                                "PLAN-010"
+                                            ],
+                            "action":  "start a new game",
+                            "expected":  "GameSession enters PREPARE with 100 spirit and a hand of five S9 cards."
+                        },
+                        {
+                            "id":  "TEST-NORMAL-DEPLOY",
+                            "source_refs":  [
+                                                "PLAN-005",
+                                                "PLAN-009",
+                                                "PLAN-010"
+                                            ],
+                            "action":  "deploy a 30-spirit card onto a legal empty slot in PREPARE",
+                            "expected":  "Spirit becomes 70; exactly one unit is spawned; slot is occupied; card leaves hand."
+                        },
+                        {
+                            "id":  "TEST-NORMAL-COOPERATION",
+                            "source_refs":  [
+                                                "PLAN-006"
+                                            ],
+                            "action":  "deploy eligible same-pathway units orthogonally adjacent",
+                            "expected":  "Both units show cooperation; no duplicate stack occurs."
+                        },
+                        {
+                            "id":  "TEST-NORMAL-WAVE",
+                            "source_refs":  [
+                                                "PLAN-003",
+                                                "PLAN-004",
+                                                "PLAN-011"
+                                            ],
+                            "action":  "start a confirmed future wave",
+                            "expected":  "Enemies use the confirmed route and COMBAT restrictions apply."
+                        },
+                        {
+                            "id":  "TEST-NORMAL-ROUTE-STATE-REPORT",
+                            "source_refs":  [
+                                                "PLAN-003",
+                                                "PLAN-014",
+                                                "PLAN-015"
+                                            ],
+                            "action":  "run the headless route-state report probe that instantiates one enemy per configured route and advances both to the anchor",
+                            "expected":  "The report records each route's configured and observed waypoint sequences, direction vectors, anchor arrival, live runtime-container membership, and an ASCII grid projection. Every observed waypoint must equal its configured waypoint in order."
+                        },
+                        {
+                            "id":  "TEST-NORMAL-TACTICAL-FEEL-PROBE",
+                            "source_refs":  [
+                                                "PLAN-015",
+                                                "PLAN-019"
+                                            ],
+                            "action":  "run the headless tactical feel probe that replays wave 1 with identical enemies under four deployments: no defense, front intercept, merge weave, and rear highground",
+                            "expected":  "Engaged deployments deal damage and at least one kills enemies before leaking; kill/leak profiles differ by position, proving positional leverage on the 18-slot grid."
+                        },
+                        {
+                            "id":  "TEST-NORMAL-BOARD-METADATA-EXPORT",
+                            "source_refs":  [
+                                                "PLAN-019",
+                                                "PLAN-020"
+                                            ],
+                            "action":  "run the headless board metadata exporter that projects the layout authority into a per-tile JSON document",
+                            "expected":  "Every grid tile carries row/column coordinates, terrain layer (route/blocked/slot/open), slot zone/surface/facing/links, and route direction/segment/shared-convergence metadata; the document parses back with all 40 tiles present."
+                        },
+                        {
+                            "id":  "TEST-NORMAL-SPAWN-PROBE",
+                            "source_refs":  [
+                                                "PLAN-003",
+                                                "PLAN-004",
+                                                "PLAN-011",
+                                                "PLAN-015"
+                                            ],
+                            "action":  "start a combat wave in headless runtime probe",
+                            "expected":  "Enemy spawn queue is populated, spawn system activates, and at least one runtime enemy node is instantiated."
+                        },
+                        {
+                            "id":  "TEST-NORMAL-WAVE-RESOLVE",
+                            "source_refs":  [
+                                                "PLAN-004",
+                                                "PLAN-009"
+                                            ],
+                            "action":  "clear a confirmed future wave",
+                            "expected":  "Settlement occurs only after spawning ends and runtime enemies are empty; one reward and hand refill are applied."
+                        },
+                        {
+                            "id":  "TEST-NORMAL-COMBAT-RESOLVE-PROBE",
+                            "source_refs":  [
+                                                "PLAN-004",
+                                                "PLAN-009",
+                                                "PLAN-011",
+                                                "PLAN-015"
+                                            ],
+                            "action":  "run a headless combat probe with one deployed defender and one low-health enemy",
+                            "expected":  "The enemy is killed before reaching the anchor, spirit increases from combat rewards, runtime enemies clear, and the wave enters WAVE_CLEAR."
+                        },
+                        {
+                            "id":  "TEST-NORMAL-VICTORY-PROBE",
+                            "source_refs":  [
+                                                "PLAN-003",
+                                                "PLAN-004",
+                                                "PLAN-009",
+                                                "PLAN-011",
+                                                "PLAN-015"
+                                            ],
+                            "action":  "run a full headless session across all four waves with tuned low-health enemies and two defenders",
+                            "expected":  "All waves resolve in order and the session reaches VICTORY with anchor integrity above zero."
+                        },
+                        {
+                            "id":  "TEST-NORMAL-COMBAT-FOCUS-PROBE",
+                            "source_refs":  [
+                                                "PLAN-002",
+                                                "PLAN-003",
+                                                "PLAN-004",
+                                                "PLAN-016"
+                                            ],
+                            "action":  "run a headless combat probe with two valid enemies and one defender whose preferred target is the farther enemy",
+                            "expected":  "The defender damages the selected valid focus target first; when it becomes invalid, the defender returns to the original nearest-enemy behavior."
+                        },
+                        {
+                            "id":  "TEST-NORMAL-WAVE-FEEDBACK-PROBE",
+                            "source_refs":  [
+                                                "PLAN-004",
+                                                "PLAN-009",
+                                                "PLAN-011",
+                                                "PLAN-017"
+                                            ],
+                            "action":  "run a headless combat wave and inspect the presentation counters after settlement",
+                            "expected":  "The combat presentation layer records total, spawned, defeated, leaked, and final summary values that match the resolved wave."
+                        },
+                        {
+                            "id":  "TEST-NORMAL-MADNESS-SUPPRESSION-PROBE",
+                            "source_refs":  [
+                                                "PLAN-008",
+                                                "PLAN-009",
+                                                "PLAN-016"
+                                            ],
+                            "action":  "focus a spawned madness enemy and suppress it during combat in headless runtime",
+                            "expected":  "Exactly 20 spirit is spent, the madness enemy is removed without reward payout, and combat can continue toward settlement."
+                        }
+                    ],
+    "edge_cases":  [
+                       {
+                           "id":  "TEST-EDGE-OCCUPIED-SLOT",
+                           "source_refs":  [
+                                               "PLAN-005",
+                                               "PLAN-009"
+                                           ],
+                           "action":  "attempt deployment onto an occupied slot",
+                           "expected":  "Atomic failure; spirit and hand are unchanged."
+                       },
+                       {
+                           "id":  "TEST-EDGE-INSUFFICIENT-SPIRIT",
+                           "source_refs":  [
+                                               "PLAN-005",
+                                               "PLAN-009"
+                                           ],
+                           "action":  "attempt deployment with insufficient spirit",
+                           "expected":  "Atomic failure; no unit or slot mutation occurs."
+                       },
+                       {
+                           "id":  "TEST-EDGE-COMBAT-DEPLOY",
+                           "source_refs":  [
+                                               "PLAN-004",
+                                               "PLAN-005"
+                                           ],
+                           "action":  "attempt deployment during COMBAT",
+                           "expected":  "Request is rejected with no economy, hand or slot mutation."
+                       },
+                       {
+                           "id":  "TEST-EDGE-MADNESS-RATE",
+                           "source_refs":  [
+                                               "PLAN-008"
+                                           ],
+                           "action":  "evaluate a 5-\u003e4 promotion with one orthogonal friendly neighbor",
+                           "expected":  "Final madness rate is 0.27 before the random roll."
+                       },
+                       {
+                           "id":  "TEST-EDGE-ANCHOR-REACH-PROBE",
+                           "source_refs":  [
+                                               "PLAN-004",
+                                               "PLAN-009",
+                                               "PLAN-011",
+                                               "PLAN-015"
+                                           ],
+                           "action":  "run a headless combat probe with no defenders and one fast enemy",
+                           "expected":  "The enemy reaches the anchor, anchor integrity decreases by one, runtime enemies clear, and the wave settles into WAVE_CLEAR."
+                       },
+                       {
+                           "id":  "TEST-EDGE-DEFEAT-PROBE",
+                           "source_refs":  [
+                                               "PLAN-004",
+                                               "PLAN-009",
+                                               "PLAN-011",
+                                               "PLAN-015"
+                                           ],
+                           "action":  "run a full headless session with repeated fast enemies and no defenders",
+                           "expected":  "The anchor is exhausted and the session reaches DEFEAT."
+                       },
+                       {
+                           "id":  "TEST-EDGE-MADNESS-ACTION-PROBE",
+                           "source_refs":  [
+                                               "PLAN-007",
+                                               "PLAN-008",
+                                               "PLAN-015"
+                                           ],
+                           "action":  "drive a promotion through the UI action handler (_activate_action) with a forced madness roll",
+                           "expected":  "The tower visual is removed from RuntimeUnits and units_by_slot, and exactly one madness enemy spawns at the origin slot position. Guards the regression where the handler re-read the cleared selected_slot_id and silently kept the tower on the field."
+                       },
+                       {
+                           "id":  "TEST-EDGE-MADNESS-SPAWN-PROBE",
+                           "source_refs":  [
+                                               "PLAN-007",
+                                               "PLAN-008",
+                                               "PLAN-015"
+                                           ],
+                           "action":  "force a promotion failure and run the resulting madness event in headless runtime",
+                           "expected":  "The unit is removed, a madness enemy is spawned, the madness alert is raised, and the resulting enemy advances toward the anchor."
+                       }
+                   ],
+    "restart_cleanup":  [
+                            {
+                                "id":  "TEST-RESTART-RUNTIME-CONTAINERS",
+                                "source_refs":  [
+                                                    "PLAN-004",
+                                                    "PLAN-005"
+                                                ],
+                                "action":  "restart from a partially deployed or combat state",
+                                "expected":  "Runtime unit, enemy and projectile containers are cleared."
+                            },
+                            {
+                                "id":  "TEST-RESTART-SESSION",
+                                "source_refs":  [
+                                                    "PLAN-004",
+                                                    "PLAN-009",
+                                                    "PLAN-010"
+                                                ],
+                                "action":  "restart session",
+                                "expected":  "Phase, spirit, totals, hand and slot state reset to confirmed initial state."
+                            },
+                            {
+                                "id":  "TEST-RESTART-HUD",
+                                "source_refs":  [
+                                                    "PLAN-004",
+                                                    "PLAN-009"
+                                                ],
+                                "action":  "restart session with HUD visible",
+                                "expected":  "HUD shows the same state owned by GameSession and no stale selected card or slot remains."
+                            }
+                        ],
+    "observables":  [
+                        "HUD phase and spirit values",
+                        "Hand count",
+                        "BuildSlot occupancy count",
+                        "GameSession event log",
+                        "Runtime container child counts",
+                        "Phase-specific on-screen action controls, selected card/unit information and combat focus state",
+                        "Wave total/spawned/defeated/leaked/suppressed/alive counters, floating combat text, and last-wave summary."
+                    ],
+    "evidence_required":  [
+                              "IR validation log",
+                              "Godot import/parse log",
+                              "Headless smoke-run log for first approved scene",
+                              "Manual observation notes or screenshots for normal, edge and restart paths"
+                          ],
+    "blocked_conditions":  [
+                               "Generated art remains pending release-license review even though the Sailor runtime sheet is produced and registered.",
+                               "Only the Sailor has a transparent runtime sprite sheet; the other character and enemy sprite sheets remain production work."
+                           ]
 }

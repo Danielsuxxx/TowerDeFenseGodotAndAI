@@ -14,7 +14,9 @@
     "PLAN-012",
     "PLAN-013",
     "PLAN-014",
-    "PLAN-015"
+    "PLAN-015",
+    "PLAN-017",
+    "PLAN-019"
   ],
   "scope": {
     "id": "SCOPE-P0-FOUNDATION",
@@ -37,107 +39,44 @@
     "source_refs": [
       "PLAN-003",
       "PLAN-013",
-      "PLAN-014"
+      "PLAN-014",
+      "PLAN-019"
     ],
     "rules": [
-      "地图逻辑画布固定为 1280×720；10 个合法部署格、2 条敌人路径和 1 个基地锚点由此 IR 明确指定。",
-      "路线 A: (70,190)→(175,190)→(250,260)→(390,260)→(470,185)→(590,185)→(675,280)→(840,280)→(930,360)。",
-      "路线 B: (70,530)→(175,530)→(250,460)→(390,460)→(470,535)→(590,535)→(675,440)→(840,440)→(930,360)。",
-      "部署格中心： (200,320),(350,320),(500,320),(650,320),(800,320),(200,400),(350,400),(500,400),(650,400),(800,400)。",
-      "基地锚点中心为 (930,360)。路线、格位与基地均为玩法几何；背景和氛围美术不得修改这些语义。"
+      "地图逻辑画布固定为 1280×720；15 个合法部署格、2 条敌人路径和 1 个基地锚点由此 IR 明确指定。",
+      "北路: (96,180)→(192,180)→(288,180)→(384,180)→(480,180)→(576,180)→(576,276)→(672,276)→(768,276)→(768,372)→(864,372)→(1032,372)。",
+      "南路: (96,564)→(192,564)→(288,564)→(384,564)→(480,564)→(576,564)→(576,468)→(672,468)→(768,468)→(768,372)→(864,372)→(1032,372)。",
+      "两条路径均为严格曼哈顿连续（相邻路径格行列差恰为 1），并在 (6,2) 与 (7,2) 两格汇合后共同逼近锚点；SLOT-09、SLOT-12、SLOT-16 已并入路径，不再是部署格。",
+      "部署格按前场、侧翼、后场、编织和锚点五类区域分布，使用 battlefield_layout.gd 中的 15 个格位中心、表面和朝向；精确点位同时受 calibration 文件校验。",
+      "基地锚点中心为 (1032,372)。路线、格位与基地均为玩法几何；背景和氛围美术不得修改这些语义，但其可视化呈现应服从当前场景的读图逻辑。"
     ],
     "values": {
       "logical_canvas": {
         "width": 1280,
         "height": 720
       },
-      "slot_count": 10,
+      "slot_count": 15,
       "slots": [
-        {
-          "id": "SLOT-01",
-          "center": {
-            "x": 200,
-            "y": 320
-          },
-          "legal": true
-        },
-        {
-          "id": "SLOT-02",
-          "center": {
-            "x": 350,
-            "y": 320
-          },
-          "legal": true
-        },
-        {
-          "id": "SLOT-03",
-          "center": {
-            "x": 500,
-            "y": 320
-          },
-          "legal": true
-        },
-        {
-          "id": "SLOT-04",
-          "center": {
-            "x": 650,
-            "y": 320
-          },
-          "legal": true
-        },
-        {
-          "id": "SLOT-05",
-          "center": {
-            "x": 800,
-            "y": 320
-          },
-          "legal": true
-        },
-        {
-          "id": "SLOT-06",
-          "center": {
-            "x": 200,
-            "y": 400
-          },
-          "legal": true
-        },
-        {
-          "id": "SLOT-07",
-          "center": {
-            "x": 350,
-            "y": 400
-          },
-          "legal": true
-        },
-        {
-          "id": "SLOT-08",
-          "center": {
-            "x": 500,
-            "y": 400
-          },
-          "legal": true
-        },
-        {
-          "id": "SLOT-09",
-          "center": {
-            "x": 650,
-            "y": 400
-          },
-          "legal": true
-        },
-        {
-          "id": "SLOT-10",
-          "center": {
-            "x": 800,
-            "y": 400
-          },
-          "legal": true
-        }
+        {"id": "SLOT-01", "center": {"x": 192, "y": 276}, "legal": true},
+        {"id": "SLOT-02", "center": {"x": 288, "y": 276}, "legal": true},
+        {"id": "SLOT-03", "center": {"x": 384, "y": 276}, "legal": true},
+        {"id": "SLOT-04", "center": {"x": 480, "y": 276}, "legal": true},
+        {"id": "SLOT-05", "center": {"x": 192, "y": 468}, "legal": true},
+        {"id": "SLOT-06", "center": {"x": 288, "y": 468}, "legal": true},
+        {"id": "SLOT-07", "center": {"x": 384, "y": 468}, "legal": true},
+        {"id": "SLOT-08", "center": {"x": 480, "y": 468}, "legal": true},
+        {"id": "SLOT-10", "center": {"x": 672, "y": 180}, "legal": true},
+        {"id": "SLOT-11", "center": {"x": 768, "y": 180}, "legal": true},
+        {"id": "SLOT-13", "center": {"x": 672, "y": 564}, "legal": true},
+        {"id": "SLOT-14", "center": {"x": 768, "y": 564}, "legal": true},
+        {"id": "SLOT-15", "center": {"x": 672, "y": 372}, "legal": true},
+        {"id": "SLOT-17", "center": {"x": 864, "y": 276}, "legal": true},
+        {"id": "SLOT-18", "center": {"x": 864, "y": 468}, "legal": true}
       ],
       "enemy_paths": 2,
       "anchor": {
-        "x": 930,
-        "y": 360
+        "x": 1032,
+        "y": 372
       },
       "geometry_status": "confirmed_for_first_slice"
     }
@@ -193,7 +132,7 @@
         "pathway": "hermit",
         "implementation_stat_status": "user_approved_provisional",
         "attack": 14,
-        "range_tiles": 3.0,
+        "range_tiles": 3,
         "attacks_per_second": 0.75
       },
       "notes": [
@@ -247,7 +186,7 @@
         "pathway": "diviner",
         "implementation_stat_status": "user_approved_provisional",
         "attack": 16,
-        "range_tiles": 3.0,
+        "range_tiles": 3,
         "attacks_per_second": 0.8
       },
       "notes": [
@@ -336,7 +275,7 @@
       "name": "疯狂体",
       "values": {
         "faction": "enemy",
-        "stat_retention_ratio": 1.0,
+        "stat_retention_ratio": 1,
         "suppression_cost": 20
       },
       "rules": [
@@ -352,12 +291,14 @@
         "PLAN-003",
         "PLAN-004",
         "PLAN-009",
-        "PLAN-011"
+        "PLAN-011",
+        "PLAN-017"
       ],
       "rules": [
         "波次结束仅在停止生成且场上敌人清空时成立。",
         "每波结算奖励只允许一次；结束后补牌至容量 5。",
-        "W1–W4 构成可作为后续灰盒候选，但在确认敌人战斗参数和地图前不实现。"
+        "W1–W4 构成可作为后续灰盒候选，但在确认敌人战斗参数和地图前不实现。",
+        "The feedback layer may summarize total, spawned, defeated, leaked, and alive enemies for the active wave, but it must not change rewards, wave ownership, or settlement timing."
       ]
     }
   ],
@@ -395,6 +336,44 @@
       ],
       "rules": [
         "敌人死亡与抵达锚点互斥且幂等；掉落只结算一次。"
+      ]
+    },
+    {
+      "id": "EVENT-COMBAT-FOCUS",
+      "source_refs": [
+        "PLAN-002",
+        "PLAN-003",
+        "PLAN-004",
+        "PLAN-016"
+      ],
+      "rules": [
+        "COMBAT 中点击存活敌人可将其设为集火目标；可攻击该目标的友军优先攻击它，目标不可用时回退到原有最近敌人逻辑。",
+        "集火不改变攻击数值、攻击冷却、经济、敌人路线或结算归属。"
+      ]
+    },
+    {
+      "id": "EVENT-COMBAT-FEEDBACK",
+      "source_refs": [
+        "PLAN-004",
+        "PLAN-009",
+        "PLAN-011",
+        "PLAN-017"
+      ],
+      "rules": [
+        "Combat readability feedback may react to spawn, hit, kill, leak, anchor impact, and wave settlement using non-authoritative presentation state.",
+        "Presentation feedback must read from the same runtime events as combat resolution and must not introduce hidden rewards, extra damage, or alternate settlement paths."
+      ]
+    },
+    {
+      "id": "EVENT-MADNESS-SUPPRESSION",
+      "source_refs": [
+        "PLAN-008",
+        "PLAN-009",
+        "PLAN-016"
+      ],
+      "rules": [
+        "A focused madness enemy may be suppressed during COMBAT for exactly 20 spirit if the shared spirit pool can afford it.",
+        "Suppression removes the madness threat without awarding enemy reward, and the spirit deduction remains owned by GameSession."
       ]
     }
   ],

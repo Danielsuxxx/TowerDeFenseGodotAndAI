@@ -1,0 +1,40 @@
+{
+  "id": "CHANGE-2026-009",
+  "status": "draft",
+  "scope": "Reduce prepare-phase instruction intensity by converting directive tactical advice into lighter battlefield signals without changing approved combat values or underlying assessment logic.",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-004", "PLAN-005", "PLAN-011", "PLAN-017", "PLAN-018"],
+  "authoritative_modules": [
+    "res://scripts/services/prepare_advisor_service.gd",
+    "res://scripts/ui/main_hud_renderer.gd",
+    "res://scripts/ui/main_ui_text.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change approved wave composition, slot coordinates, combat values, or asset bindings.",
+    "Do not alter deployment cost, promotion cost tables, suppression cost rules, or wave timing.",
+    "Do not remove next-wave preview or formal quality gates."
+  ],
+  "acceptance": [
+    "Prepare and wave-clear states present lighter battlefield signals rather than imperative best-move instructions.",
+    "Signals still reflect formation gaps, promotion windows, and reserve-spirit pressure.",
+    "Prepare-signal, wave preview, anchor, victory, defeat, smoke, combat focus, and madness probes still pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/prepare_advice_probe.gd",
+      "res://tests/wave_preview_probe.gd",
+      "res://tests/input_routing_probe.gd",
+      "res://tests/madness_probe.gd",
+      "res://tests/madness_suppression_probe.gd",
+      "res://tests/anchor_reach_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/defeat_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd",
+      "res://tests/combat_focus_probe.gd"
+    ]
+  }
+}

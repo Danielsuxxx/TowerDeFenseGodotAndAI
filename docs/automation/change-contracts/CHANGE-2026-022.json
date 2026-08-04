@@ -1,0 +1,39 @@
+{
+  "id": "CHANGE-2026-022",
+  "status": "draft",
+  "scope": "Centralize HUD layout coordinates and add an automatic occlusion guard so lightweight graybox UI does not cover the core interaction space.",
+  "risk_level": "low",
+  "source_refs": [
+    "PLAN-018",
+    "PLAN-016"
+  ],
+  "authoritative_modules": [
+    "res://scripts/ui/hud_layout.gd",
+    "res://scripts/ui/main_hud_renderer.gd",
+    "res://tests/ui_layout_probe.gd",
+    "docs/design/UI_AND_SCENE_ALIGNMENT_SPEC.md",
+    "gamegen-kit/guides/hud-layout-and-occlusion-guard.md"
+  ],
+  "forbidden_changes": [
+    "Do not introduce a new full Control-based UI framework in this change.",
+    "Do not move gameplay geometry to satisfy HUD overlap.",
+    "Do not add persistent panels inside the board interaction area."
+  ],
+  "acceptance": [
+    "HUD drawing reads its primary layout rectangles from a centralized HUD layout helper.",
+    "A deterministic probe fails if message, action, or wave panels drift back into the protected interaction space.",
+    "The project and dev kit both record the rule that graybox HUD may not occlude board-safe or hand interaction regions."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/ui_layout_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/wave_feedback_readability_probe.gd",
+      "res://tests/runtime_capture_probe.gd",
+      "res://tests/smoke.gd"
+    ]
+  }
+}

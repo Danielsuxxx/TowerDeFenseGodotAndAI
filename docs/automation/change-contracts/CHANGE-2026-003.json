@@ -1,0 +1,37 @@
+{
+  "id": "CHANGE-2026-003",
+  "status": "draft",
+  "scope": "Extract enemy damage, defeat, and anchor-reach settlement out of main.gd while preserving approved gameplay values and existing combat outcomes.",
+  "risk_level": "high",
+  "source_refs": ["PLAN-004", "PLAN-005", "PLAN-009", "PLAN-011", "PLAN-016", "PLAN-017"],
+  "authoritative_modules": [
+    "res://scripts/main.gd",
+    "res://scripts/services/combat_event_resolver.gd",
+    "res://scripts/services/game_session.gd",
+    "res://scripts/services/combat_state.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change approved combat values, wave composition, route coordinates, map geometry, or asset bindings.",
+    "Do not move economy, phase, or settlement ownership out of GameSession.",
+    "Do not change suppression cost, wave-clear reward, or anchor integrity values."
+  ],
+  "acceptance": [
+    "main.gd delegates enemy damage, defeat, and anchor-arrival settlement to a separate combat event resolver module.",
+    "Damage popups, spirit rewards, leak penalties, defeat summary behavior, and focus clearing remain intact.",
+    "Input-routing, anchor, victory, defeat, and smoke runtime probes still pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260802,
+    "probe_scripts": [
+      "res://tests/input_routing_probe.gd",
+      "res://tests/anchor_reach_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/defeat_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd",
+      "res://tests/combat_focus_probe.gd"
+    ]
+  }
+}

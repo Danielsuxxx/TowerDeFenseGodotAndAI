@@ -1,0 +1,7 @@
+EXECUTABLE_HARNESS_PASS
+command: node gamegen-kit/tools/run-quality-gates.mjs --kit-root gamegen-kit --project-root . --contract docs/automation/change-contracts/CHANGE-2026-001.json --godot C:\Godot_v4.7.1-stable_win64.exe\Godot_v4.7.1-stable_win64_console.exe
+ir_validation: passed (0 warnings)
+change_contract: passed (CHANGE-2026-001, high)
+module_boundaries: passed
+runtime_probes: anchor reach, victory, defeat, smoke passed
+result: QUALITY_GATES_PASS

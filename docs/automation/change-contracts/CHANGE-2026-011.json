@@ -1,0 +1,42 @@
+{
+  "id": "CHANGE-2026-011",
+  "status": "draft",
+  "scope": "Increase formation-synergy accessibility by giving orthogonally adjacent allies a small universal combat bonus while preserving stronger pathway-specific synergies and approved wave values.",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-005", "PLAN-006", "PLAN-010", "PLAN-017", "PLAN-018"],
+  "authoritative_modules": [
+    "res://scripts/services/game_session.gd",
+    "res://scripts/entities/transcendent_unit.gd",
+    "res://scripts/main.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change approved wave composition, slot coordinates, route coordinates, or asset bindings.",
+    "Do not alter promotion cost tables, suppression cost rules, wave timing, or anchor integrity values.",
+    "Do not remove pathway-specific sequence identity shifts."
+  ],
+  "acceptance": [
+    "Orthogonally adjacent allies grant a readable universal formation bonus that is easier to reach than same-pathway synergy alone.",
+    "Same-pathway specialty cooperation remains stronger and still readable as a separate state.",
+    "Formation synergy, prepare signals, wave preview, anchor, victory, defeat, smoke, combat focus, and madness probes still pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260803,
+    "probe_scripts": [
+      "res://tests/formation_synergy_probe.gd",
+      "res://tests/formation_overlay_probe.gd",
+      "res://tests/prepare_advice_probe.gd",
+      "res://tests/wave_preview_probe.gd",
+      "res://tests/input_routing_probe.gd",
+      "res://tests/madness_probe.gd",
+      "res://tests/madness_suppression_probe.gd",
+      "res://tests/anchor_reach_probe.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/defeat_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd",
+      "res://tests/combat_focus_probe.gd"
+    ]
+  }
+}

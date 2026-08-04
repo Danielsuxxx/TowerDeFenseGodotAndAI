@@ -1,0 +1,43 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:110)
+   GDScript backtrace (most recent call first):
+       [0] _capture_async (res://scripts/services/runtime_capture_service.gd:36)
+WARNING: Runtime capture skipped: viewport image was empty.
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _capture_async (res://scripts/services/runtime_capture_service.gd:38)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:110)
+   GDScript backtrace (most recent call first):
+       [0] _capture_async (res://scripts/services/runtime_capture_service.gd:36)
+WARNING: Runtime capture skipped: viewport image was empty.
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _capture_async (res://scripts/services/runtime_capture_service.gd:38)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:110)
+   GDScript backtrace (most recent call first):
+       [0] _capture_async (res://scripts/services/runtime_capture_service.gd:36)
+WARNING: Runtime capture skipped: viewport image was empty.
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _capture_async (res://scripts/services/runtime_capture_service.gd:38)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:110)
+   GDScript backtrace (most recent call first):
+       [0] _capture_async (res://scripts/services/runtime_capture_service.gd:36)
+WARNING: Runtime capture skipped: viewport image was empty.
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _capture_async (res://scripts/services/runtime_capture_service.gd:38)
+TACTICAL_FEEL_JSON_BEGIN
+[
+  {"scenario": "no_defense", "phase": 0, "sim_seconds": 29.25, "total": 10, "killed": 0, "leaked": 10, "damage_dealt": 0.0, "spirit_gained": 0, "anchor_integrity": 0},
+  {"scenario": "front_intercept", "phase": 0, "sim_seconds": 26.50, "total": 10, "killed": 3, "leaked": 7, "damage_dealt": 547.7, "spirit_gained": 15, "anchor_integrity": 3},
+  {"scenario": "merge_weave", "phase": 0, "sim_seconds": 30.00, "total": 10, "killed": 2, "leaked": 8, "damage_dealt": 362.0, "spirit_gained": 10, "anchor_integrity": 2},
+  {"scenario": "rear_highground", "phase": 0, "sim_seconds": 29.25, "total": 10, "killed": 0, "leaked": 10, "damage_dealt": 175.3, "spirit_gained": 0, "anchor_integrity": 0}
+]
+TACTICAL_FEEL_JSON_END
+TACTICAL_FEEL_PASS: deployment position changes combat outcomes; distinct kill/leak profiles = 3.

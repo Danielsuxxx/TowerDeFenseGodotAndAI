@@ -1,0 +1,37 @@
+{
+  "id": "CHANGE-2026-029",
+  "status": "verified",
+  "scope": "Make both enemy routes strictly Manhattan-continuous on the confirmed grid by absorbing three deploy slots into the path: SLOT-09 (4,0) for the north turn, SLOT-12 (4,4) for the south turn, and SLOT-16 (6,2) as the shared convergence tile both routes pass before the anchor approach. The board goes from 18 to 15 deploy slots; diagonal corner-cutting through build cells is eliminated.",
+  "risk_level": "high",
+  "source_refs": ["PLAN-019", "PLAN-020"],
+  "authoritative_modules": [
+    "res://scripts/config/battlefield_layout.gd",
+    "res://resources/calibration/scene-calibration.v1.json",
+    "res://ir/gameplay-ir.json"
+  ],
+  "forbidden_changes": [
+    "Do not change unit stats, enemy stats, wave composition, economy, or combat formulas.",
+    "Do not renumber surviving slot ids; SLOT-09, SLOT-12, SLOT-16 simply cease to exist.",
+    "Do not change the grid dimensions, tile size, ingress points, or anchor position."
+  ],
+  "acceptance": [
+    "Every consecutive pair of route tiles differs by exactly one grid step (Manhattan distance 1).",
+    "Both routes share the convergence tiles (6,2) and (7,2) before the anchor.",
+    "validate-calibration-sync passes; grid_route, route_state, tactical_feel, smoke, victory, and anchor probes pass.",
+    "Probes that deployed to absorbed slots are retargeted to surviving equivalent slots."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260804,
+    "probe_scripts": [
+      "res://tests/grid_route_probe.gd",
+      "res://tests/route_state_report_probe.gd",
+      "res://tests/tactical_feel_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/smoke.gd",
+      "res://tests/victory_probe.gd",
+      "res://tests/anchor_reach_probe.gd"
+    ]
+  }
+}
