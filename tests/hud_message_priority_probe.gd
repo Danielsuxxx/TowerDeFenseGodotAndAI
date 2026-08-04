@@ -16,7 +16,7 @@ func _init() -> void:
 	if String(default_payload.get("source", "")) != "prepare_advice":
 		_fail("HUD_MESSAGE_FAIL: prepare state should surface lightweight formation advice before generic prompts.")
 		return
-	if not String(default_payload.get("text", "")).contains("Intercept") and not String(default_payload.get("text", "")).contains("line"):
+	if not String(default_payload.get("text", "")).contains("拦截") and not String(default_payload.get("text", "")).contains("线"):
 		_fail("HUD_MESSAGE_FAIL: prepare advice should carry formation context.")
 		return
 
@@ -36,10 +36,10 @@ func _init() -> void:
 	if String(card_payload.get("source", "")) != "selection":
 		_fail("HUD_MESSAGE_FAIL: selected card should drive the HUD message.")
 		return
-	if not String(card_payload.get("text", "")).begins_with("Card:"):
+	if not String(card_payload.get("text", "")).begins_with("手牌："):
 		_fail("HUD_MESSAGE_FAIL: selected card HUD text should be brief and card-first.")
 		return
-	if String(card_payload.get("text", "")).contains("Selected ") and String(card_payload.get("text", "")).contains("Click"):
+	if String(card_payload.get("text", "")).contains("已选") and String(card_payload.get("text", "")).contains("点击"):
 		_fail("HUD_MESSAGE_FAIL: selected card HUD text should be compact, not a repeated tutorial sentence.")
 		return
 

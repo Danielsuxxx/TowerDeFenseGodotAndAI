@@ -1,0 +1,121 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started 项目初始化 (5 steps)
+[   0% ] first_scan_filesystem | 正在扫描文件结构……
+WARNING: Detected another project.godot at res://gamegen-kit/starter-godot. The folder will be ignored.
+   at: _should_skip_directory (editor/file_system/editor_file_system.cpp:3497)
+[  16% ] first_scan_filesystem | 正在加载全局类名……
+[  33% ] first_scan_filesystem | 正在校验 GDExtension……
+[  50% ] first_scan_filesystem | 正在创建自动加载脚本……
+[  66% ] first_scan_filesystem | 正在初始化插件……
+[  83% ] first_scan_filesystem | 正在启动文件扫描……
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started 正在注册全局类…… (21 steps)
+[   0% ] update_scripts_classes | BattlefieldLayout
+[   4% ] update_scripts_classes | PathwayRoster
+[   9% ] update_scripts_classes | WavePlanCatalog
+[  13% ] update_scripts_classes | TowerDefenseEnemy
+[  18% ] update_scripts_classes | PrepareAdvisorService
+[  22% ] update_scripts_classes | WavePreviewService
+[  27% ] update_scripts_classes | BattlefieldOverlayNode
+[  31% ] update_scripts_classes | BattlefieldRenderer
+[  36% ] update_scripts_classes | BoardDecorations
+[  40% ] update_scripts_classes | MainHudRenderer
+[  45% ] update_scripts_classes | MainUiText
+[  50% ] update_scripts_classes | UnitSpriteLibrary
+[  54% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started 正在扫描动作…… (21 steps)
+[   0% ] _update_scan_actions | corruption_preacher_sheet.png
+[   4% ] _update_scan_actions | fog_zombie_sheet.png
+[   9% ] _update_scan_actions | iron_abomination_sheet.png
+[  13% ] _update_scan_actions | madness_unit_sheet.png
+[  18% ] _update_scan_actions | mirror_wraith_sheet.png
+[  22% ] _update_scan_actions | ritual_berserker_sheet.png
+[  27% ] _update_scan_actions | arbiter_battlefield_sheet.png
+[  31% ] _update_scan_actions | hunter_battlefield_sheet.png
+[  36% ] _update_scan_actions | seer_battlefield_sheet.png
+[  40% ] _update_scan_actions | spectator_battlefield_sheet.png
+[  45% ] _update_scan_actions | latest.png
+[  50% ] _update_scan_actions | enemy_corruption_preacher.png
+[  54% ] _update_scan_actions | enemy_fog_zombie.png
+[  59% ] _update_scan_actions | enemy_iron_abomination.png
+[  63% ] _update_scan_actions | enemy_madness_unit.png
+[  68% ] _update_scan_actions | enemy_mirror_wraith.png
+[  72% ] _update_scan_actions | enemy_ritual_berserker.png
+[  77% ] _update_scan_actions | unit_arbiter.png
+[  81% ] _update_scan_actions | unit_hunter.png
+[  86% ] _update_scan_actions | unit_seer.png
+[  90% ] _update_scan_actions | unit_spectator.png
+[ DONE ] _update_scan_actions
+
+[   0% ] reimport | Started 正在导入或重新导入资产 (21 steps)
+[   0% ] reimport | 正在准备重新导入文件……
+[   4% ] reimport | 正在准备重新导入文件……
+[   9% ] reimport | 正在准备重新导入文件……
+[  13% ] reimport | 正在准备重新导入文件……
+[  18% ] reimport | 正在准备重新导入文件……
+[  22% ] reimport | 正在准备重新导入文件……
+[  27% ] reimport | 正在准备重新导入文件……
+[  31% ] reimport | 正在准备重新导入文件……
+[  36% ] reimport | 正在准备重新导入文件……
+[  40% ] reimport | 正在准备重新导入文件……
+[  45% ] reimport | 正在准备重新导入文件……
+[  50% ] reimport | 正在准备重新导入文件……
+[  54% ] reimport | 正在准备重新导入文件……
+[  59% ] reimport | 正在准备重新导入文件……
+[  63% ] reimport | 正在准备重新导入文件……
+[  68% ] reimport | 正在准备重新导入文件……
+[  72% ] reimport | 正在准备重新导入文件……
+[  77% ] reimport | 正在准备重新导入文件……
+[  81% ] reimport | 正在准备重新导入文件……
+[  86% ] reimport | 正在准备重新导入文件……
+[  90% ] reimport | 正在准备重新导入文件……
+[   0% ] reimport | 正在执行重新导入的前置操作……
+[   0% ] reimport | unit_spectator.png
+[   4% ] reimport | unit_seer.png
+[   9% ] reimport | unit_hunter.png
+[  13% ] reimport | unit_arbiter.png
+[  18% ] reimport | enemy_ritual_berserker.png
+[  22% ] reimport | enemy_mirror_wraith.png
+[  27% ] reimport | enemy_madness_unit.png
+[  31% ] reimport | enemy_iron_abomination.png
+[  36% ] reimport | enemy_fog_zombie.png
+[  40% ] reimport | enemy_corruption_preacher.png
+[  45% ] reimport | latest.png
+[  50% ] reimport | spectator_battlefield_sheet.png
+[  54% ] reimport | seer_battlefield_sheet.png
+[  59% ] reimport | hunter_battlefield_sheet.png
+[  63% ] reimport | arbiter_battlefield_sheet.png
+[  68% ] reimport | ritual_berserker_sheet.png
+[  72% ] reimport | mirror_wraith_sheet.png
+[  77% ] reimport | madness_unit_sheet.png
+[  81% ] reimport | iron_abomination_sheet.png
+[  86% ] reimport | fog_zombie_sheet.png
+[  90% ] reimport | corruption_preacher_sheet.png
+[  95% ] reimport | 正在结束资产导入……
+[ DONE ] reimport
+
+[   0% ] reimport | Started 正在导入或重新导入资产 (21 steps)
+[   0% ] reimport | 正在执行重新导入的后置操作……
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started 正在加载编辑器 (5 steps)
+[   0% ] loading_editor_layout | 正在加载编辑器布局……
+[  16% ] loading_editor_layout | 正在加载停靠面板……
+[  33% ] loading_editor_layout | 正在重新打开场景……
+[  50% ] loading_editor_layout | 正在加载中央编辑器布局……
+[  66% ] loading_editor_layout | 正在加载插件窗口布局……
+[  83% ] loading_editor_layout | 编辑器布局就绪。
+[ DONE ] loading_editor_layout
+

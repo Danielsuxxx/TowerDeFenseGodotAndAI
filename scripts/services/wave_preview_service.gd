@@ -4,11 +4,11 @@ extends RefCounted
 const BattlefieldLayout = preload("res://scripts/config/battlefield_layout.gd")
 
 const WAVE_LABELS := {
-	"fog_zombie": "Fog Zombies",
-	"mirror_wraith": "Mirror Wraiths",
-	"iron_abomination": "Iron Abominations",
-	"corruption_preacher": "Corruption Preachers",
-	"ritual_berserker": "Ritual Berserker"
+	"fog_zombie": "雾行尸",
+	"mirror_wraith": "镜魅",
+	"iron_abomination": "铁孽",
+	"corruption_preacher": "腐蚀传教士",
+	"ritual_berserker": "仪式狂徒"
 }
 
 static func build_preview(current_wave: int, wave_definitions: Array[Dictionary]) -> Dictionary:
@@ -61,18 +61,18 @@ static func _wave_pressure_hint(enemy_id: String, total: int, dominant_route: in
 	var route_hint := BattlefieldLayout.route_pressure_hint(dominant_route)
 	match enemy_id:
 		"fog_zombie":
-			return "%s Deploy early coverage. This wave is about handling numbers." % route_hint
+			return "%s 尽早铺开覆盖。这一波重在处理数量。" % route_hint
 		"mirror_wraith":
-			return "%s Keep focus pressure ready. Faster threats are entering the field." % route_hint
+			return "%s 保持集火手段就绪。更快的威胁正在入场。" % route_hint
 		"iron_abomination":
-			return "%s Promote before starting if possible. Durable targets are coming." % route_hint
+			return "%s 条件允许就先升序列。高耐久目标正在逼近。" % route_hint
 		"corruption_preacher":
-			return "%s Save spirit for pressure control. A corruption threat is mixed in." % route_hint
+			return "%s 预留灵性应对控制。这一波混着腐蚀威胁。" % route_hint
 		"ritual_berserker":
-			return "%s Hold suppression spirit and finish power. A ritual berserker anchors this wave." % route_hint
+			return "%s 留好镇压灵性和收割火力。仪式狂徒镇在这波队尾。" % route_hint
 	if total >= 10:
-		return "%s Deploy for coverage before starting the wave." % route_hint
-	return "%s Prepare your board before starting the wave." % route_hint
+		return "%s 开波前先铺开覆盖。" % route_hint
+	return "%s 开波前先整理好棋盘。" % route_hint
 
 static func _dominant_route(route_counts: Dictionary) -> int:
 	var best_route := 0

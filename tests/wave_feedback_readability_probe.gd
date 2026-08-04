@@ -13,14 +13,14 @@ func _init() -> void:
 	await process_frame
 
 	main._start_wave()
-	if not String(main.feedback).contains("Wave 1 begins"):
+	if not String(main.feedback).contains("第 1 波"):
 		_fail("WAVE_FEEDBACK_READABILITY_FAIL: wave start feedback did not surface wave intent.")
 		return
-	if not String(main.feedback).contains("Front test"):
+	if not String(main.feedback).contains("锋线试探"):
 		_fail("WAVE_FEEDBACK_READABILITY_FAIL: wave start feedback is missing the tactical title.")
 		return
 	var combat_hint := String(main._combat_tactical_hint())
-	if not combat_hint.contains("Front test"):
+	if not combat_hint.contains("锋线试探"):
 		_fail("WAVE_FEEDBACK_READABILITY_FAIL: combat hint is missing the current tactical intent.")
 		return
 
@@ -28,7 +28,7 @@ func _init() -> void:
 	main.combat_state.current_wave_intent_title = "Front test"
 	main._set_feedback("", main.warning)
 	main._on_enemy_reached_anchor(main.combat_runtime.spawn_madness_enemy(Vector2(0, 0), Vector2(0, 0), main.ANCHOR_POSITION, {"id":"probe","invested_spirit":0,"sequence":9,"pathway":"tyrant","name":"Probe"}, main.get_node("World/RuntimeEnemies"), main._on_enemy_damaged, main._on_enemy_defeated, main._on_enemy_reached_anchor))
-	if not String(main.feedback).contains("leaking"):
+	if not String(main.feedback).contains("渗漏"):
 		_fail("WAVE_FEEDBACK_READABILITY_FAIL: anchor-hit feedback did not explain the leak state.")
 		return
 

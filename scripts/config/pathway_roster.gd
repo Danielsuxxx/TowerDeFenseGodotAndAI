@@ -12,16 +12,16 @@ const MADNESS_RATES := {
 const CARD_DEFINITIONS: Array[Dictionary] = [
 	{
 		"id": "CARD_SAILOR_S9",
-		"name": "Sailor",
+		"name": "水手",
 		"pathway": "tyrant",
-		"pathway_label": "Tyrant",
+		"pathway_label": "暴君",
 		"silhouette": "sailor",
 		"color": Color("#3d8fad"),
-		"sequence_names": {9: "Sailor", 8: "Folk of Rage", 7: "Seafarer", 6: "Wind-blessed", 5: "Ocean Songster", 4: "Cataclysmic Interrer", 3: "Sea King", 2: "Calamity", 1: "Thunder God", 0: "Tyrant"},
+		"sequence_names": {9: "水手", 8: "暴怒之民", 7: "航海家", 6: "风眷者", 5: "海洋歌者", 4: "灾难主祭", 3: "海王", 2: "天灾", 1: "雷神", 0: "暴君"},
 		"role_texts": {
-			9: "Storm-hardened defender that drags intruders off tempo near the anchor.",
-			8: "Rage-charged breaker that turns close pressure into heavier control.",
-			7: "Seafaring stormguard that lashes clustered intruders with storm pressure."
+			9: "风暴淬炼的守卫，在锚点附近拖慢来犯者的节奏。",
+			8: "暴怒加身的破阵者，将近身压力化为更重的钳制。",
+			7: "远航风暴卫，以风暴之势鞭打聚集的来犯者。"
 		},
 		"base_attack": 18.0,
 		"base_range_tiles": 1.2,
@@ -37,20 +37,20 @@ const CARD_DEFINITIONS: Array[Dictionary] = [
 		"block_count": 2,
 		"storm_bounce_ratio": 0.0,
 		"storm_bounce_radius": 0.0,
-		"role_text": "Storm-hardened defender that drags intruders off tempo near the anchor."
+		"role_text": "风暴淬炼的守卫，在锚点附近拖慢来犯者的节奏。"
 	},
 	{
 		"id": "CARD_MINDREADER_S9",
-		"name": "Spectator",
+		"name": "观众",
 		"pathway": "visionary",
-		"pathway_label": "Visionary",
+		"pathway_label": "空想家",
 		"silhouette": "reader",
 		"color": Color("#80c6c6"),
-		"sequence_names": {9: "Spectator", 8: "Telepathist", 7: "Psychiatrist", 6: "Hypnotist", 5: "Dreamwalker", 4: "Manipulator", 3: "Dream Weaver", 2: "Discerner", 1: "Author", 0: "Visionary"},
+		"sequence_names": {9: "观众", 8: "读心者", 7: "心理医生", 6: "催眠师", 5: "梦境行者", 4: "操纵师", 3: "织梦人", 2: "洞察者", 1: "作家", 0: "空想家"},
 		"role_texts": {
-			9: "Reads threat intent and helps allies punish the most dangerous target.",
-			8: "Links minds so allies retarget faster and focus pressure deepens.",
-			7: "Steadies allied minds and lowers the cost of suppressing madness."
+			9: "读取威胁意图，引导同伴痛击最危险的目标。",
+			8: "联结心智，让同伴更快转向、集火更深。",
+			7: "稳住同伴心神，降低镇压失控的代价。"
 		},
 		"base_attack": 14.0,
 		"base_range_tiles": 3.0,
@@ -67,20 +67,20 @@ const CARD_DEFINITIONS: Array[Dictionary] = [
 		"focus_exposure_duration": 0.9,
 		"calm_aura": 0.04,
 		"suppression_discount": 0,
-		"role_text": "Reads threat intent and helps allies punish the most dangerous target."
+		"role_text": "读取威胁意图，引导同伴痛击最危险的目标。"
 	},
 	{
 		"id": "CARD_HUNTER_S9",
-		"name": "Hunter",
+		"name": "猎人",
 		"pathway": "red_priest",
-		"pathway_label": "Red Priest",
+		"pathway_label": "红祭司",
 		"silhouette": "hunter",
 		"color": Color("#c86f58"),
-		"sequence_names": {9: "Hunter", 8: "Provoker", 7: "Pyromaniac", 6: "Conspirer", 5: "Reaper", 4: "Iron-blooded Knight", 3: "War Bishop", 2: "Weather Warlock", 1: "Conqueror", 0: "Red Priest"},
+		"sequence_names": {9: "猎人", 8: "挑衅者", 7: "纵火家", 6: "阴谋家", 5: "收割者", 4: "铁血骑士", 3: "战争主教", 2: "天气术士", 1: "征服者", 0: "红祭司"},
 		"role_texts": {
-			9: "Ambush finisher that executes weakened intruders before they break through.",
-			8: "Provokes the field into worse spacing and capitalizes on staggered prey.",
-			7: "Turns kills and pressure into splashing fireburst clear."
+			9: "伏击收割者，在来犯者突破前处决残血。",
+			8: "挑衅全场自乱阵脚，专吃走散的猎物。",
+			7: "将击杀与压迫化作飞溅的爆焰清场。"
 		},
 		"base_attack": 28.0,
 		"base_range_tiles": 3.5,
@@ -96,20 +96,20 @@ const CARD_DEFINITIONS: Array[Dictionary] = [
 		"execute_bonus": 1.75,
 		"flame_burst_ratio": 0.0,
 		"flame_burst_radius": 0.0,
-		"role_text": "Ambush finisher that executes weakened intruders before they break through."
+		"role_text": "伏击收割者，在来犯者突破前处决残血。"
 	},
 	{
 		"id": "CARD_JUDGE_S9",
-		"name": "Arbiter",
+		"name": "仲裁人",
 		"pathway": "justiciar",
-		"pathway_label": "Justiciar",
+		"pathway_label": "审判者",
 		"silhouette": "judge",
 		"color": Color("#dec67a"),
-		"sequence_names": {9: "Arbiter", 8: "Sheriff", 7: "Interrogator", 6: "Judge", 5: "Disciplinary Paladin", 4: "Imperative Mage", 3: "Chaos Hunter", 2: "Balancer", 1: "Hand of Order", 0: "Justiciar"},
+		"sequence_names": {9: "仲裁人", 8: "治安官", 7: "审讯者", 6: "法官", 5: "惩戒骑士", 4: "律令法师", 3: "混乱猎手", 2: "平衡者", 1: "秩序之手", 0: "审判者"},
 		"role_texts": {
-			9: "Maintains order around the anchor and punishes madness intruders harder.",
-			8: "Tags lawbreakers so allied pursuit and exposure become more reliable.",
-			7: "Forces confessions that expose clusters and ripple verdict damage."
+			9: "维系锚点秩序，对失控者痛加惩处。",
+			8: "标记违法者，让同伴的追猎与揭露更可靠。",
+			7: "逼迫招供，揭露集群并荡开裁决余波。"
 		},
 		"base_attack": 20.0,
 		"base_range_tiles": 2.5,
@@ -126,20 +126,20 @@ const CARD_DEFINITIONS: Array[Dictionary] = [
 		"verdict_exposure_duration": 0.9,
 		"splash_ratio": 0.0,
 		"splash_radius": 0.0,
-		"role_text": "Maintains order around the anchor and punishes madness intruders harder."
+		"role_text": "维系锚点秩序，对失控者痛加惩处。"
 	},
 	{
 		"id": "CARD_DIVINER_S9",
-		"name": "Seer",
+		"name": "占卜家",
 		"pathway": "fool",
-		"pathway_label": "Fool",
+		"pathway_label": "愚者",
 		"silhouette": "diviner",
 		"color": Color("#aa91d1"),
-		"sequence_names": {9: "Seer", 8: "Clown", 7: "Magician", 6: "Faceless", 5: "Marionettist", 4: "Bizarro Sorcerer", 3: "Scholar of Yore", 2: "Miracle Invoker", 1: "Attendant of Mysteries", 0: "Fool"},
+		"sequence_names": {9: "占卜家", 8: "小丑", 7: "魔术师", 6: "无面人", 5: "秘偶大师", 4: "诡法师", 3: "古代学者", 2: "奇迹师", 1: "诡秘侍者", 0: "愚者"},
 		"role_texts": {
-			9: "Divines the next dangerous approach and marks it for cleaner answers.",
-			8: "Uses misdirection and poise to keep the line from collapsing under panic.",
-			7: "Turns omen-reading into real battlefield tricks and fate-twisting setup."
+			9: "占卜下一条危险的来路，标记它以利了断。",
+			8: "以误导与从容防止防线在恐慌中崩溃。",
+			7: "把读兆化为真实的战场戏法与扭转命运的布置。"
 		},
 		"base_attack": 16.0,
 		"base_range_tiles": 3.0,
@@ -155,7 +155,7 @@ const CARD_DEFINITIONS: Array[Dictionary] = [
 		"omen_duration": 0.9,
 		"fate_bonus": 1.0,
 		"fate_guard": 0.0,
-		"role_text": "Divines the next dangerous approach and marks it for cleaner answers."
+		"role_text": "占卜下一条危险的来路，标记它以利了断。"
 	}
 ]
 

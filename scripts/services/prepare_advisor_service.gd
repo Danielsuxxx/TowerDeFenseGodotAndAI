@@ -39,8 +39,8 @@ static func build_advice(session: GameSession, slots: Array[Dictionary], wave_pr
 
 	if dominant_enemy_id in ["ritual_berserker", "corruption_preacher"] and session.current_spirit < session.suppression_cost() + 20:
 		return {
-			"title": "Spirit reserve under pressure",
-			"body": "Boss or control pressure is coming. A reserve for suppression may matter more than one more rushed deploy."
+			"title": "灵性储备告急",
+			"body": "Boss 或控制压力将至。留一笔镇压储备，可能比仓促多放一塔更救命。"
 		}
 
 	var deploy_target := _best_deploy_target(session, intercept_slots, flank_slots, weave_slots, rear_slots, anchor_slots, dominant_enemy_id, dominant_route)
@@ -48,8 +48,8 @@ static func build_advice(session: GameSession, slots: Array[Dictionary], wave_pr
 		return deploy_target
 
 	return {
-		"title": "Formation stable",
-		"body": "The board is online. Use this window to read the next wave and adjust at your pace."
+		"title": "阵型稳定",
+		"body": "棋盘已铺开。利用这个窗口读懂下一波，从容调整。"
 	}
 
 static func _best_promotion_target(session: GameSession, dominant_enemy_id: String) -> Dictionary:
@@ -73,8 +73,8 @@ static func _best_promotion_target(session: GameSession, dominant_enemy_id: Stri
 			continue
 		if preferred.has(String(unit.get("pathway", ""))):
 			return {
-				"title": "Promotion window: %s" % String(unit.get("name", "unit")),
-				"body": "%s in %s has a timely upgrade window before %s pressure arrives." % [String(unit.get("name", "unit")), slot_id, _enemy_label(dominant_enemy_id)]
+				"title": "晋升窗口：%s" % String(unit.get("name", "单位")),
+				"body": "%s 在 %s 有一个恰逢其时的晋升窗口，赶在%s压力到达之前。" % [String(unit.get("name", "单位")), slot_id, _enemy_label(dominant_enemy_id)]
 			}
 	return {}
 
@@ -89,88 +89,88 @@ static func _best_deploy_target(session: GameSession, intercept_slots: int, flan
 			var card: Dictionary = card_variant
 			if preferred_frontline.has(String(card.get("pathway", ""))):
 				return {
-					"title": "Intercept line looks thin",
-					"body": "%s would reinforce the intercept ring before %s hits the board." % [String(card.get("name", "unit")), route_label]
+					"title": "拦截线单薄",
+					"body": "%s 可以补强拦截环，赶在%s压上棋盘之前。" % [String(card.get("name", "单位")), route_label]
 				}
 	if flank_slots < 1:
 		for card_variant in session.hand:
 			var card: Dictionary = card_variant
 			if String(card.get("pathway", "")) == "red_priest":
 				return {
-					"title": "A flank angle is still open",
-					"body": "%s can take a side-hit lane and cash in on weakened enemies instead of standing in the plain front." % String(card.get("name", "unit"))
+					"title": "侧翼空门未补",
+					"body": "%s 可以走侧击位收割残血，而不是站在正面硬顶。" % String(card.get("name", "单位"))
 				}
 	if weave_slots < 1:
 		for card_variant in session.hand:
 			var card: Dictionary = card_variant
 			if String(card.get("pathway", "")) in ["visionary", "fool", "justiciar"]:
 				return {
-					"title": "The center weave is unused",
-					"body": "%s would turn the middle crossing into a real control layer instead of leaving both routes to merge for free." % String(card.get("name", "unit"))
+					"title": "中路编织位闲置",
+					"body": "%s 能让中路汇合口变成真正的控制层，而不是放任两路免费合流。" % String(card.get("name", "单位"))
 				}
 	if dominant_enemy_id == "mirror_wraith":
 		for card_variant in session.hand:
 			var card: Dictionary = card_variant
 			if String(card.get("pathway", "")) in ["visionary", "red_priest"]:
 				return {
-					"title": "Fast pressure incoming",
-					"body": "%s would improve focus fire and cleanup against the next fast wave from %s." % [String(card.get("name", "unit")), route_label]
+					"title": "快速压力逼近",
+					"body": "%s 能提升集火与收尾效率，应对来自%s的下一波快攻。" % [String(card.get("name", "单位")), route_label]
 				}
 	if dominant_route == 0 and flank_slots < 1:
 		for card_variant in session.hand:
 			var card: Dictionary = card_variant
 			if String(card.get("pathway", "")) in ["red_priest", "fool"]:
 				return {
-					"title": "North pressure wants a side answer",
-					"body": "%s can punish the faster upper-lane merge better from a flank or weave lane than from a plain back slot." % String(card.get("name", "unit"))
+					"title": "北路压力需要侧翼解法",
+					"body": "%s 从侧翼或编织位惩罚上路快速合流，比窝在后排更有效。" % String(card.get("name", "单位"))
 				}
 	if dominant_route == 1 and weave_slots < 1:
 		for card_variant in session.hand:
 			var card: Dictionary = card_variant
 			if String(card.get("pathway", "")) in ["visionary", "justiciar", "fool"]:
 				return {
-					"title": "South pressure wants the center weave",
-					"body": "%s would matter more in the center crossing, where the heavier lower-lane push finally compresses toward the anchor." % String(card.get("name", "unit"))
+					"title": "南路压力呼唤中路编织",
+					"body": "%s 放在中路汇合口价值更大——下路重装推进最终都会压向锚点。" % String(card.get("name", "单位"))
 				}
 	if dominant_enemy_id == "ritual_berserker":
 		for card_variant in session.hand:
 			var card: Dictionary = card_variant
 			if String(card.get("pathway", "")) in ["red_priest", "justiciar", "fool"]:
 				return {
-					"title": "Boss pressure incoming",
-					"body": "%s would add finish power or control before the boss wave starts." % String(card.get("name", "unit"))
+					"title": "Boss 压力逼近",
+					"body": "%s 能在 Boss 波开之前补上收割或控制。" % String(card.get("name", "单位"))
 				}
 	if anchor_slots < 1:
 		for card_variant in session.hand:
 			var card: Dictionary = card_variant
 			if String(card.get("pathway", "")) in ["justiciar", "fool", "visionary"]:
 				return {
-					"title": "Anchor ward is exposed",
-					"body": "%s would stabilize the anchor side before %s pressure lands." % [String(card.get("name", "unit")), route_label]
+					"title": "锚点卫戍空虚",
+					"body": "%s 能稳住锚点一侧，赶在%s压力落下之前。" % [String(card.get("name", "单位")), route_label]
 				}
 	if rear_slots < 2:
 		for card_variant in session.hand:
 			var card: Dictionary = card_variant
 			if preferred_backline.has(String(card.get("pathway", ""))):
 				return {
-					"title": "Rear support is light",
-					"body": "%s would strengthen focus, omen, or cleanup behind the intercept line." % String(card.get("name", "unit"))
+					"title": "后排支援不足",
+					"body": "%s 能加强拦截线身后的集火、预兆或收尾。" % String(card.get("name", "单位"))
 				}
 	return {
-		"title": "Board still has unexplored shape",
-		"body": "You still have room to widen the board across front, flank, weave, and anchor duties before the next wave begins."
+		"title": "棋盘仍有未尽之形",
+		"body": "下一波开始前，你在前场、侧翼、编织和锚点卫戍上都还有铺开空间。"
 	}
 
 static func _enemy_label(enemy_id: String) -> String:
 	match enemy_id:
 		"fog_zombie":
-			return "swarm"
+			return "群怪"
 		"mirror_wraith":
-			return "fast"
+			return "快速"
 		"iron_abomination":
-			return "durable"
+			return "高耐久"
 		"corruption_preacher":
-			return "control"
+			return "控制"
 		"ritual_berserker":
-			return "boss"
-	return "enemy"
+			return "Boss"
+	return "敌方"

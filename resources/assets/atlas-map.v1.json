@@ -37,9 +37,27 @@
     "6:2": {"semantic": "deco_plank", "usage": "broken dock plank decoration"},
     "7:2": {"semantic": "deco_candle", "usage": "single pale candle decoration"}
   },
+  "anchor_points": {
+    "ingress_north": "BattlefieldLayout.INGRESS_POINTS.NORTH_BREACH",
+    "ingress_south": "BattlefieldLayout.INGRESS_POINTS.SOUTH_BREACH",
+    "anchor": "BattlefieldLayout.ANCHOR_POSITION"
+  },
+  "placements": [
+    {"cell": "3:1", "semantic": "ingress_portal", "at": "ingress_north"},
+    {"cell": "3:1", "semantic": "ingress_portal", "at": "ingress_south"},
+    {"cell": "2:1", "semantic": "anchor_ring", "at": "anchor"},
+    {"cell": "7:2", "semantic": "deco_candle", "at": "anchor", "dx": -46, "dy": -72},
+    {"cell": "7:2", "semantic": "deco_candle", "at": "anchor", "dx": -46, "dy": 78},
+    {"cell": "4:2", "semantic": "deco_rune_circle", "tile": "9:3"},
+    {"cell": "6:1", "semantic": "deco_crate", "tile": "9:4"},
+    {"cell": "7:1", "semantic": "deco_lamp", "tile": "-1:2"},
+    {"cell": "4:1", "semantic": "deco_grass", "tile": "-1:3"},
+    {"cell": "1:2", "semantic": "mist_wisp", "tile": "-1:1"}
+  ],
   "rules": [
     "Terrain and slot-base tiles are full-bleed 96px after slicing; no trimming.",
-    "Decorations keep transparent backgrounds and are centered in their cell.",
+    "Decorations keep transparent backgrounds and are centered on their anchor point or tile center.",
+    "Placements reference anchor_points or tile coordinates only; raw pixel coordinates are forbidden so layout changes cannot silently misalign decorations.",
     "Route direction arrows, slot state badges, units, enemies and effects remain code-drawn overlays on top of the TileMapLayer.",
     "If the generated atlas misaligns, fall back to per-tile generation using the same semantic ids."
   ]

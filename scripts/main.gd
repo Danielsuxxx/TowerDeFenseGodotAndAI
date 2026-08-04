@@ -100,13 +100,23 @@ func _apply_demo_board_if_requested() -> void:
 	var demo_deployments := [
 		["CARD_SAILOR_S9", "SLOT-02"],
 		["CARD_HUNTER_S9", "SLOT-06"],
-		["CARD_MINDREADER_S9", "SLOT-15"]
+		["CARD_MINDREADER_S9", "SLOT-15"],
+		["CARD_JUDGE_S9", "SLOT-17"],
+		["CARD_DIVINER_S9", "SLOT-10"]
 	]
+	session.current_spirit = 999
 	for deployment: Array in demo_deployments:
 		session.select_card(String(deployment[0]))
 		var result: Dictionary = session.try_deploy(String(deployment[1]))
 		if bool(result.get("success", false)):
 			_spawn_unit(String(deployment[1]), result["unit"])
+	_start_wave()
+	_demo_delayed_capture()
+
+func _demo_delayed_capture() -> void:
+	await get_tree().create_timer(9.0).timeout
+	var capture_path := ProjectSettings.globalize_path("res://work/runtime-captures/latest.png")
+	await runtime_capture_service.capture_to_path(self, get_viewport(), capture_path, 1)
 
 func capture_runtime_snapshot_to(absolute_path: String, delay_frames: int = 1) -> String:
 	return await runtime_capture_service.capture_to_path(self, get_viewport(), absolute_path, delay_frames)

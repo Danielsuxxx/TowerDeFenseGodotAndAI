@@ -26,10 +26,10 @@ func _draw_header(host: Node2D, session: GameSession, font: Font, brass: Color, 
 	host.draw_rect(header.grow(2), Color("#0b131a"))
 	host.draw_rect(header, parchment)
 	host.draw_line(Vector2(header.position.x, header.end.y), Vector2(header.end.x, header.end.y), brass, 2.0, false)
-	host.draw_string(font, header.position + Vector2(20, 29), "Sequence Defense", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color("#e8d39b"))
+	host.draw_string(font, header.position + Vector2(20, 29), "失控序列", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color("#e8d39b"))
 	host.draw_string(font, header.position + Vector2(298, 26), "%s | %s" % [MainUiText.phase_label(session.phase), MainUiText.phase_hint(session.phase)], HORIZONTAL_ALIGNMENT_LEFT, 590, 16, Color("#9eb2b7"))
-	host.draw_string(font, header.position + Vector2(900, 28), "Wave %d/%d" % [session.wave, GameSession.WAVE_DEFINITIONS.size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("#d7c99f"))
-	host.draw_string(font, header.position + Vector2(1020, 28), "Spirit %03d" % session.current_spirit, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, spirit)
+	host.draw_string(font, header.position + Vector2(900, 28), "波次 %d/%d" % [session.wave, GameSession.WAVE_DEFINITIONS.size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("#d7c99f"))
+	host.draw_string(font, header.position + Vector2(1020, 28), "灵性 %03d" % session.current_spirit, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, spirit)
 
 func _draw_actions(host: Node2D, session: GameSession, font: Font, brass: Color, spirit: Color, can_suppress: bool, suppress_cost: int) -> void:
 	var can_primary := session.phase in [GameSession.PREPARE, GameSession.WAVE_CLEAR, GameSession.VICTORY, GameSession.DEFEAT]
@@ -58,11 +58,11 @@ func _draw_wave_status(host: Node2D, session: GameSession, font: Font, warning: 
 	host.draw_rect(panel.grow(-3), Color("#24363c"))
 	if session.phase == GameSession.COMBAT:
 		var intro_age := float(state["combat_intro_age"])
-		var intro_text: String = "Incoming in %.1fs" % intro_age if intro_age > 0.0 else String(state["focus_text"])
+		var intro_text: String = "来袭倒计时 %.1f 秒" % intro_age if intro_age > 0.0 else String(state["focus_text"])
 		host.draw_string(font, panel.position + Vector2(16, 20), intro_text, HORIZONTAL_ALIGNMENT_LEFT, 220, 14, Color("#e8d39b"))
-		host.draw_string(font, panel.position + Vector2(240, 20), "Spawn %d/%d  Alive %d" % [int(state["wave_spawned"]), int(state["wave_total"]), int(state["alive"])], HORIZONTAL_ALIGNMENT_LEFT, 300, 14, Color("#d5dfce"))
+		host.draw_string(font, panel.position + Vector2(240, 20), "现身 %d/%d  在场 %d" % [int(state["wave_spawned"]), int(state["wave_total"]), int(state["alive"])], HORIZONTAL_ALIGNMENT_LEFT, 300, 14, Color("#d5dfce"))
 		host.draw_string(font, panel.position + Vector2(16, 40), String(state.get("combat_pressure_text", "")), HORIZONTAL_ALIGNMENT_LEFT, 240, 14, Color("#9ebfc2"))
-		host.draw_string(font, panel.position + Vector2(250, 40), "Kills %d  Leaks %d  Suppressed %d  Anchor %d/%d" % [int(state["wave_killed"]), int(state["wave_leaked"]), int(state["wave_suppressed"]), session.anchor_integrity, GameSession.INITIAL_ANCHOR_INTEGRITY], HORIZONTAL_ALIGNMENT_LEFT, 300, 14, Color("#c8d5d0"))
+		host.draw_string(font, panel.position + Vector2(250, 40), "击杀 %d  漏怪 %d  镇压 %d  锚点 %d/%d" % [int(state["wave_killed"]), int(state["wave_leaked"]), int(state["wave_suppressed"]), session.anchor_integrity, GameSession.INITIAL_ANCHOR_INTEGRITY], HORIZONTAL_ALIGNMENT_LEFT, 300, 14, Color("#c8d5d0"))
 		_draw_wave_bar(host, panel, warning, state)
 	elif state.has("next_wave_preview") and not Dictionary(state["next_wave_preview"]).is_empty():
 		var preview: Dictionary = state["next_wave_preview"]
@@ -70,7 +70,7 @@ func _draw_wave_status(host: Node2D, session: GameSession, font: Font, warning: 
 		host.draw_string(font, panel.position + Vector2(16, 34), MainUiText.wave_preview_body(preview), HORIZONTAL_ALIGNMENT_LEFT, 528, 14, Color("#d5dfce"))
 		host.draw_string(font, panel.position + Vector2(16, 50), MainUiText.wave_preview_hint(preview), HORIZONTAL_ALIGNMENT_LEFT, 528, 12, Color("#9ebfc2"))
 	elif not String(state["last_wave_summary"]).is_empty():
-		host.draw_string(font, panel.position + Vector2(16, 22), "Wave summary", HORIZONTAL_ALIGNMENT_LEFT, 120, 14, Color("#e8d39b"))
+		host.draw_string(font, panel.position + Vector2(16, 22), "波次结算", HORIZONTAL_ALIGNMENT_LEFT, 120, 14, Color("#e8d39b"))
 		host.draw_string(font, panel.position + Vector2(16, 42), String(state["last_wave_summary"]), HORIZONTAL_ALIGNMENT_LEFT, 528, 14, Color("#d5dfce"))
 
 func _draw_wave_bar(host: Node2D, panel: Rect2, warning: Color, state: Dictionary) -> void:
@@ -100,8 +100,8 @@ func _draw_hand(host: Node2D, session: GameSession, font: Font, brass: Color, br
 	host.draw_rect(hand.grow(2), Color("#0b131a"))
 	host.draw_rect(hand, parchment)
 	host.draw_line(Vector2(hand.position.x, hand.position.y), Vector2(hand.end.x, hand.position.y), brass, 2.0, false)
-	host.draw_string(font, hand.position + Vector2(1000, 22), "Anchor %d/%d" % [session.anchor_integrity, GameSession.INITIAL_ANCHOR_INTEGRITY], HORIZONTAL_ALIGNMENT_RIGHT, 140, 15, Color("#c8b886"))
-	host.draw_string(font, hand.position + Vector2(1135, 22), "Hand %d/5" % session.hand.size(), HORIZONTAL_ALIGNMENT_RIGHT, 110, 15, Color("#c8b886"))
+	host.draw_string(font, hand.position + Vector2(1000, 22), "锚点 %d/%d" % [session.anchor_integrity, GameSession.INITIAL_ANCHOR_INTEGRITY], HORIZONTAL_ALIGNMENT_RIGHT, 140, 15, Color("#c8b886"))
+	host.draw_string(font, hand.position + Vector2(1135, 22), "手牌 %d/5" % session.hand.size(), HORIZONTAL_ALIGNMENT_RIGHT, 110, 15, Color("#c8b886"))
 	for index in range(session.hand.size()):
 		_draw_card(host, session, font, brass_dark, spirit, index, session.hand[index])
 
@@ -118,11 +118,11 @@ func _draw_card(host: Node2D, session: GameSession, font: Font, brass_dark: Colo
 	host.draw_rect(Rect2(rect.position + Vector2(23, 48), Vector2(24, 20)), card_color.darkened(0.25))
 	host.draw_string(font, rect.position + Vector2(73, 32), String(card["name"]), HORIZONTAL_ALIGNMENT_LEFT, 102, 20, Color("#e6dcc0"))
 	host.draw_string(font, rect.position + Vector2(73, 52), "%s | %s" % [MainUiText.pathway_label(card), MainUiText.sequence_label(card)], HORIZONTAL_ALIGNMENT_LEFT, 110, 13, Color("#9db3b2"))
-	host.draw_string(font, rect.position + Vector2(73, 71), "Deploy: 30 spirit", HORIZONTAL_ALIGNMENT_LEFT, 108, 13, spirit)
+	host.draw_string(font, rect.position + Vector2(73, 71), "部署：30 灵性", HORIZONTAL_ALIGNMENT_LEFT, 108, 13, spirit)
 	host.draw_string(font, rect.position + Vector2(10, 88), MainUiText.pathway_glyph(card), HORIZONTAL_ALIGNMENT_LEFT, 50, 11, Color("#b8cfcb"))
 	host.draw_string(font, rect.position + Vector2(73, 87), MainUiText.compact_hud_message(MainUiText.role_summary(card), 30), HORIZONTAL_ALIGNMENT_LEFT, 108, 10, Color("#90a8a8"))
 	if selected:
-		host.draw_string(font, rect.position + Vector2(10, 74), "Selected", HORIZONTAL_ALIGNMENT_LEFT, 56, 12, Color("#e4f4d0"))
+		host.draw_string(font, rect.position + Vector2(10, 74), "已选中", HORIZONTAL_ALIGNMENT_LEFT, 56, 12, Color("#e4f4d0"))
 
 func _draw_result(host: Node2D, session: GameSession, font: Font, spirit: Color) -> void:
 	var victory := session.phase == GameSession.VICTORY
@@ -132,4 +132,4 @@ func _draw_result(host: Node2D, session: GameSession, font: Font, spirit: Color)
 	host.draw_rect(panel, Color("#203239"))
 	host.draw_string(font, panel.position + Vector2(40, 56), MainUiText.result_title(victory), HORIZONTAL_ALIGNMENT_CENTER, 460, 28, Color("#e8d39b") if victory else Color("#f0b7bd"))
 	host.draw_string(font, panel.position + Vector2(40, 94), MainUiText.result_subtitle(victory), HORIZONTAL_ALIGNMENT_CENTER, 460, 17, Color("#c8d5d0"))
-	host.draw_string(font, panel.position + Vector2(40, 135), "Anchor integrity: %d / %d" % [session.anchor_integrity, GameSession.INITIAL_ANCHOR_INTEGRITY], HORIZONTAL_ALIGNMENT_CENTER, 460, 17, spirit)
+	host.draw_string(font, panel.position + Vector2(40, 135), "锚点完整度：%d / %d" % [session.anchor_integrity, GameSession.INITIAL_ANCHOR_INTEGRITY], HORIZONTAL_ALIGNMENT_CENTER, 460, 17, spirit)

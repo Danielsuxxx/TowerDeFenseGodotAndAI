@@ -21,8 +21,8 @@ func _init() -> void:
 	assert(links.size() >= 1)
 	assert(not bool(links[0].get("active_synergy", true)))
 	assert(String(slots[0]["zone"]) == "INTERCEPT")
-	assert(String(slots[8]["zone"]) == "REAR")
-	assert(String(slots[14]["zone"]) == "WEAVE")
-	assert(String(slots[16]["zone"]) == "ANCHOR")
+	assert(String(slots[8]["zone"]) == "REAR")  # SLOT-10
+	assert(String(slots[12]["zone"]) == "WEAVE")  # SLOT-15
+	assert(String(slots[14]["zone"]) == "ANCHOR")  # SLOT-18
 	print("FORMATION_OVERLAY_PASS: formation zones and adjacency links are available for prepare rendering.")
 	quit(0)

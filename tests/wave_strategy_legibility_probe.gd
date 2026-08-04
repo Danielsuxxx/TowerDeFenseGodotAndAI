@@ -14,7 +14,7 @@ func _init() -> void:
 	if String(first_preview.get("dominant_enemy_id", "")) != "fog_zombie":
 		_fail("WAVE_STRATEGY_FAIL: wave 1 should still open on swarm pressure.")
 		return
-	if not String(first_preview.get("intent_hint", "")).contains("fast intruders"):
+	if not String(first_preview.get("intent_hint", "")).contains("快客"):
 		_fail("WAVE_STRATEGY_FAIL: wave 1 intent should explain the swarm-plus-fast mix.")
 		return
 
@@ -23,7 +23,7 @@ func _init() -> void:
 	if String(second_preview.get("dominant_enemy_id", "")) != "fog_zombie":
 		_fail("WAVE_STRATEGY_FAIL: wave 2 should remain swarm-led while introducing a control piece.")
 		return
-	if not String(second_preview.get("headline", "")).contains("Corruption Preachers x1"):
+	if not String(second_preview.get("headline", "")).contains("腐蚀传教士 x1"):
 		_fail("WAVE_STRATEGY_FAIL: wave 2 headline should surface the control threat.")
 		return
 

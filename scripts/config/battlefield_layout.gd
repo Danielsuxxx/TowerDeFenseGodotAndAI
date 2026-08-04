@@ -77,21 +77,21 @@ const SLOT_LINKS := {
 }
 
 const SLOT_ZONE_LABELS := {
-	"INTERCEPT": "FRONT",
-	"FLANK": "FLANK",
-	"WEAVE": "WEAVE",
-	"REAR": "REAR",
-	"ANCHOR": "ANCHOR"
+	"INTERCEPT": "前场",
+	"FLANK": "侧翼",
+	"WEAVE": "编织",
+	"REAR": "后场",
+	"ANCHOR": "锚点"
 }
 
 const SLOT_SURFACE_LABELS := {
-	"ground": "GROUND",
-	"highground": "HIGH"
+	"ground": "地面",
+	"highground": "高地"
 }
 
 const ROUTE_PRESSURE := {
-	0: {"label": "North pressure", "kind": "north_pressure", "hint": "Upper breach turns inward before the anchor lane.", "tint": Color(0.53, 0.78, 0.84, 0.34)},
-	1: {"label": "South pressure", "kind": "south_pressure", "hint": "Lower breach mirrors the upper lane and merges late.", "tint": Color(0.72, 0.52, 0.84, 0.34)}
+	0: {"label": "北路压力", "kind": "north_pressure", "hint": "上路破口在锚点巷道前向内折入。", "tint": Color(0.53, 0.78, 0.84, 0.34)},
+	1: {"label": "南路压力", "kind": "south_pressure", "hint": "下路破口与上路镜像，较晚才合流。", "tint": Color(0.72, 0.52, 0.84, 0.34)}
 }
 
 const ENEMY_ROUTE_BIAS := {

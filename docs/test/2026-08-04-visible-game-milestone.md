@@ -32,6 +32,14 @@
 - **棋盘节点化**：用户期望编辑器里可见可点的棋盘（TileMap/节点化），当前是代码绘制；是否做这次中重构待拍板。
 - **质量门分层**：binding-sync 等重校验建议降级为警告（待用户确认后改 kit）。
 
+## 当晚追加：棋盘瓦片化 + 首张地形图集（提交 79cd2b9）
+
+- `World/TileBoard`（TileMapLayer）由 `@tool TileBoardPainter` 按 BattlefieldLayout 权威刷写，编辑器与运行时同一代码路径——**编辑器里现在能看到整张棋盘**。
+- 地形图集走"大图→切割"管线：WeGame gemini 按 `resources/assets/atlas-map.v1.json` 的 8×4 语义契约生成，切片脚本 `work/wegame-imagegen/slice_atlas.py`（含网格线内缩修正与装饰格抠白）。
+- 覆盖层分层修复：路径箭头/格位徽章/锚点/选中态移到 `BattlefieldRenderer` 覆盖节点（瓦片层之上、单位层之下）；修掉覆盖层遮挡瓦片的 grow 填充、第三处 78px 遗物、旧单位占位符与精灵双重绘制。
+- 已知瑕疵：slot 底座格内部被 AI 画成了"棋盘格"图案（模型对透明底的误解），下一版图集提示词需写明"底座为全幅填充，禁止棋盘格背景"。
+- 复用入口：语义契约 atlas-map.v1.json + 图集请求 _atlas_req.json + slice_atlas.py，下一张图集（敌人/装饰/特效）照此办理。
+
 ## 证据与复用入口
 
 - 实机截图：work/runtime-captures/latest.png（CODEX_DEMO_BOARD=1 可复现）

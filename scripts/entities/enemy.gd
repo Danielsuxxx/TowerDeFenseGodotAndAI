@@ -1,6 +1,8 @@
 class_name TowerDefenseEnemy
 extends Node2D
 
+const UnitSpriteLibrary = preload("res://scripts/ui/unit_sprite_library.gd")
+
 signal defeated(enemy: TowerDefenseEnemy)
 signal reached_anchor(enemy: TowerDefenseEnemy)
 signal damaged(enemy: TowerDefenseEnemy, amount: float)
@@ -32,6 +34,8 @@ var block_timer: float = 0.0
 var waypoint_pause_timer: float = 0.0
 var step_pause_duration: float = 0.075
 var move_heading: Vector2 = Vector2.RIGHT
+var sprite_sheet: Texture2D = null
+var anim_time: float = 0.0
 
 func configure(definition: Dictionary, route_points: Array, pressure_context: Dictionary = {}) -> void:
 	enemy_id = String(definition["id"])
@@ -54,6 +58,8 @@ func configure(definition: Dictionary, route_points: Array, pressure_context: Di
 		route.append(point)
 	position = route[0] if not route.is_empty() else Vector2.ZERO
 	waypoint_index = 1
+	sprite_sheet = UnitSpriteLibrary.sheet_for_enemy(enemy_id)
+	anim_time = 0.0
 	damage_flash = 0.0
 	slow_multiplier = 1.0
 	slow_timer = 0.0
@@ -83,6 +89,9 @@ func _apply_route_pressure_profile() -> void:
 				traits.append("durable")
 
 func _process(delta: float) -> void:
+	if sprite_sheet != null and not settled:
+		anim_time += delta
+		queue_redraw()
 	if damage_flash > 0.0:
 		damage_flash = maxf(0.0, damage_flash - delta * 4.0)
 		queue_redraw()
@@ -176,6 +185,9 @@ func _step_pause_duration() -> float:
 	return step_pause_duration
 
 func _draw() -> void:
+	if sprite_sheet != null:
+		_draw_sprite_body()
+		return
 	var flash_mix: float = damage_flash * 0.75
 	var body_color: Color = tint.lerp(Color("#f4d3cb"), flash_mix)
 	var shadow_color: Color = Color("#111920").lerp(Color("#5a1d25"), flash_mix * 0.45)
@@ -199,6 +211,25 @@ func _draw() -> void:
 	draw_rect(Rect2(-16, -25, 32, 4), Color("#1a1116"))
 	draw_rect(Rect2(-15, -24, 30 * ratio, 2), Color("#d45b66"))
 	_draw_heading_mark()
+
+
+func _draw_sprite_body() -> void:
+	var row := UnitSpriteLibrary.row_for_heading(move_heading)
+	var column := int(anim_time * 8.0) % UnitSpriteLibrary.COLUMNS
+	var region := UnitSpriteLibrary.frame_region(row, column)
+	var cell := UnitSpriteLibrary.CELL_SIZE * danger_scale
+	var target := Rect2(Vector2(-cell.x * 0.5, -cell.y * 0.82), cell)
+	var flash_tint: Color = Color.WHITE.lerp(Color("#ffd2c8"), damage_flash * 0.5)
+	draw_texture_rect_region(sprite_sheet, target, region, flash_tint)
+	if slow_multiplier < 1.0:
+		draw_arc(Vector2.ZERO, 26.0 * danger_scale, 0.0, TAU, 24, Color("#75d6ce"), 2.0)
+	if exposed_multiplier > 1.0:
+		draw_arc(Vector2.ZERO, 30.0 * danger_scale, 0.0, TAU, 24, Color("#caa8ff"), 2.0)
+	if route_pressure_tint.a > 0.0:
+		draw_arc(Vector2.ZERO, 24.0 * danger_scale, 0.0, TAU, 24, route_pressure_tint, 1.6)
+	var ratio: float = clampf(health / max_health, 0.0, 1.0)
+	draw_rect(Rect2(-16, -30, 32, 4), Color("#1a1116"))
+	draw_rect(Rect2(-15, -29, 30 * ratio, 2), Color("#d45b66"))
 
 func _draw_heading_mark() -> void:
 	var heading := move_heading
