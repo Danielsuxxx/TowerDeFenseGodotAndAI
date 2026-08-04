@@ -2,6 +2,7 @@ class_name TowerDefenseEnemy
 extends Node2D
 
 const UnitSpriteLibrary = preload("res://scripts/ui/unit_sprite_library.gd")
+const CombatFxLayer = preload("res://scripts/ui/combat_fx_layer.gd")
 
 signal defeated(enemy: TowerDefenseEnemy)
 signal reached_anchor(enemy: TowerDefenseEnemy)
@@ -167,6 +168,9 @@ func apply_block(slot_id: String, world_position: Vector2, duration: float = 0.2
 	block_position = world_position
 	block_timer = maxf(block_timer, duration)
 	waypoint_pause_timer = 0.0
+	var fx := CombatFxLayer.instance_for(self)
+	if fx != null:
+		fx.spawn_block_clash(world_position)
 
 func _route_heading() -> Vector2:
 	if waypoint_index >= route.size():

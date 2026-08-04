@@ -13,6 +13,7 @@ const BattlefieldRendererScript = preload("res://scripts/ui/battlefield_renderer
 const FormationOverlayRendererScript = preload("res://scripts/ui/formation_overlay_renderer.gd")
 const BattlefieldLayout = preload("res://scripts/config/battlefield_layout.gd")
 const MainUiText = preload("res://scripts/ui/main_ui_text.gd")
+const CombatFxLayer = preload("res://scripts/ui/combat_fx_layer.gd")
 const UNIT_SCENE = preload("res://scenes/towers/transcendent_unit.tscn")
 
 const VIEW_SIZE := BattlefieldLayout.VIEW_SIZE
@@ -140,7 +141,18 @@ func _process(delta: float) -> void:
 		queue_redraw()
 	if session.phase == GameSession.COMBAT:
 		_process_combat(delta)
+	_apply_screen_shake()
 	_sync_legacy_refs_from_combat_state()
+
+func _apply_screen_shake() -> void:
+	var fx_node := get_node_or_null("World/RuntimeProjectiles")
+	if fx_node == null or not ("shake_strength" in fx_node):
+		return
+	var strength: float = fx_node.shake_strength
+	if strength > 0.05:
+		$World.position = Vector2(randf_range(-strength, strength), randf_range(-strength, strength))
+	elif $World.position != Vector2.ZERO:
+		$World.position = Vector2.ZERO
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -350,9 +362,14 @@ func _on_enemy_damaged(enemy: TowerDefenseEnemy, amount: float) -> void:
 	_add_combat_popup(Vector2(popup["position"]), String(popup["text"]), Color("#f2d78b"), float(popup["lifetime"]))
 
 func _on_enemy_defeated(enemy: TowerDefenseEnemy) -> void:
+	var enemy_pos := enemy.global_position
+	var enemy_tint: Color = enemy.tint
 	var result := combat_event_resolver.resolve_enemy_defeated(enemy, focused_enemy, combat_state, session)
 	if result.is_empty():
 		return
+	var fx := CombatFxLayer.instance_for(self)
+	if fx != null:
+		fx.spawn_death_dissolve(enemy_pos + Vector2(0, -14), enemy_tint.lightened(0.35))
 	if bool(result["clear_focus"]):
 		focused_enemy = null
 	_add_combat_popup(Vector2(result["popup_position"]), MainUiText.spirit_popup(int(result["reward"])), spirit, 0.95)
@@ -365,6 +382,9 @@ func _on_enemy_reached_anchor(enemy: TowerDefenseEnemy) -> void:
 	var result := combat_event_resolver.resolve_enemy_reached_anchor(enemy, focused_enemy, combat_state, session)
 	if result.is_empty():
 		return
+	var fx := CombatFxLayer.instance_for(self)
+	if fx != null:
+		fx.spawn_anchor_hit(ANCHOR_POSITION)
 	if bool(result["clear_focus"]):
 		focused_enemy = null
 	_add_combat_popup(ANCHOR_POSITION + Vector2(0, -58), MainUiText.anchor_damage_popup(), warning, 1.1)

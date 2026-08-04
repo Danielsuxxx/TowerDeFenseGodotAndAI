@@ -2,6 +2,7 @@ class_name TranscendentUnit
 extends Node2D
 
 const BattlefieldLayout = preload("res://scripts/config/battlefield_layout.gd")
+const CombatFxLayer = preload("res://scripts/ui/combat_fx_layer.gd")
 const UnitSpriteLibrary = preload("res://scripts/ui/unit_sprite_library.gd")
 
 var slot_id: String = ""
@@ -50,6 +51,9 @@ func tick_attack(delta: float, enemies: Array[Node], focused_target: TowerDefens
 		attack_cooldown = 1.0 / maxf(0.05, float(unit.get("effective_attack_speed", unit["attacks_per_second"])))
 		attack_flash = 1.0
 		last_attack_target_local = to_local(target.global_position)
+		var fx := CombatFxLayer.instance_for(self)
+		if fx != null:
+			fx.spawn_bolt(global_position + Vector2(0, -18), target.global_position + Vector2(0, -12), Color(unit.get("color", "#69d9dc")))
 		queue_redraw()
 
 func _apply_blocking(enemies: Array[Node]) -> void:
