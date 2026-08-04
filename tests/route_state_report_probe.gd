@@ -126,12 +126,27 @@ func _print_json_report(route_reports: Array[String]) -> void:
 
 func _print_ascii_grid() -> void:
 	print("ROUTE_STATE_REPORT_ASCII_BEGIN")
-	print("Legend: N=north route, S=south route, M=shared convergence, #=blocked, .=open")
-	print("      c0 c1 c2 c3 c4 c5 c6 c7")
-	print("r0 |  N  N  N  N  N  .  .  #")
-	print("r1 |  .  .  .  .  N  N  N  .")
-	print("r2 |  #  #  #  #  #  .  M  M")
-	print("r3 |  .  .  .  .  S  S  S  .")
-	print("r4 |  S  S  S  S  S  .  .  #")
-	print("anchor -> (1032, 372)")
+	print("map=%s  Legend: 0/1=route index, M=shared, #=blocked, .=open" % BattlefieldLayout.active_map_id())
+	var owner := {}
+	for route_index in range(BattlefieldLayout.ROUTE_TILES.size()):
+		for tile_variant in BattlefieldLayout.ROUTE_TILES[route_index]:
+			var key := BattlefieldLayout.tile_key(tile_variant)
+			owner[key] = "M" if owner.has(key) else str(route_index)
+	var blocked := BattlefieldLayout.blocked_tile_key_set()
+	var header := "      "
+	for column in range(BattlefieldLayout.GRID_COLUMNS):
+		header += "c%d " % column
+	print(header)
+	for row in range(BattlefieldLayout.GRID_ROWS):
+		var line := "r%d | " % row
+		for column in range(BattlefieldLayout.GRID_COLUMNS):
+			var key := BattlefieldLayout.tile_key(Vector2i(column, row))
+			if owner.has(key):
+				line += " %s " % owner[key]
+			elif blocked.has(key):
+				line += " # "
+			else:
+				line += " . "
+		print(line)
+	print("anchor -> (%.0f, %.0f)" % [BattlefieldLayout.ANCHOR_POSITION.x, BattlefieldLayout.ANCHOR_POSITION.y])
 	print("ROUTE_STATE_REPORT_ASCII_END")

@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "project_id": "MY-TOWER-DEFENSE",
+  "scene_id": "SCENE-MAIN-P0-FOUNDATION",
+  "map_id": "inner_harbor",
+  "coordinate_space": {
+    "kind": "logical_canvas",
+    "width": 1280,
+    "height": 720,
+    "origin": "top_left",
+    "units": "pixels"
+  },
+  "world_calibration": {
+    "slots": [
+      { "id": "CAL-SLOT-01", "x": 192, "y": 276, "semantic_ref": "SLOT-01" },
+      { "id": "CAL-SLOT-02", "x": 288, "y": 276, "semantic_ref": "SLOT-02" },
+      { "id": "CAL-SLOT-03", "x": 384, "y": 276, "semantic_ref": "SLOT-03" },
+      { "id": "CAL-SLOT-04", "x": 192, "y": 468, "semantic_ref": "SLOT-04" },
+      { "id": "CAL-SLOT-05", "x": 288, "y": 468, "semantic_ref": "SLOT-05" },
+      { "id": "CAL-SLOT-06", "x": 576, "y": 180, "semantic_ref": "SLOT-06" },
+      { "id": "CAL-SLOT-07", "x": 672, "y": 180, "semantic_ref": "SLOT-07" },
+      { "id": "CAL-SLOT-08", "x": 768, "y": 180, "semantic_ref": "SLOT-08" },
+      { "id": "CAL-SLOT-09", "x": 384, "y": 372, "semantic_ref": "SLOT-09" },
+      { "id": "CAL-SLOT-10", "x": 480, "y": 372, "semantic_ref": "SLOT-10" },
+      { "id": "CAL-SLOT-11", "x": 672, "y": 372, "semantic_ref": "SLOT-11" },
+      { "id": "CAL-SLOT-12", "x": 672, "y": 564, "semantic_ref": "SLOT-12" },
+      { "id": "CAL-SLOT-13", "x": 768, "y": 564, "semantic_ref": "SLOT-13" },
+      { "id": "CAL-SLOT-14", "x": 192, "y": 372, "semantic_ref": "SLOT-14" }
+    ],
+    "routes": [
+      {
+        "id": "CAL-ROUTE-A",
+        "entry_ref": "CAL-ROUTE-A-ENTRY",
+        "anchor_ref": "CAL-ANCHOR-MAIN",
+        "points": [
+          { "id": "CAL-ROUTE-A-ENTRY", "x": 96, "y": 180, "role": "entry" },
+          { "id": "CAL-ROUTE-A-TURN-01", "x": 192, "y": 180, "role": "turn" },
+          { "id": "CAL-ROUTE-A-TURN-02", "x": 288, "y": 180, "role": "turn" },
+          { "id": "CAL-ROUTE-A-TURN-03", "x": 384, "y": 180, "role": "turn" },
+          { "id": "CAL-ROUTE-A-TURN-04", "x": 480, "y": 180, "role": "turn" },
+          { "id": "CAL-ROUTE-A-TURN-05", "x": 480, "y": 276, "role": "turn" },
+          { "id": "CAL-ROUTE-A-TURN-06", "x": 576, "y": 276, "role": "turn" },
+          { "id": "CAL-ROUTE-A-TURN-07", "x": 672, "y": 276, "role": "turn" },
+          { "id": "CAL-ROUTE-A-TURN-08", "x": 768, "y": 276, "role": "turn" },
+          { "id": "CAL-ROUTE-A-TURN-09", "x": 768, "y": 372, "role": "turn" },
+          { "id": "CAL-ROUTE-A-TURN-10", "x": 864, "y": 372, "role": "turn" },
+          { "id": "CAL-ROUTE-A-TURN-11", "x": 864, "y": 468, "role": "turn" },
+          { "id": "CAL-ROUTE-A-TURN-12", "x": 864, "y": 564, "role": "turn" },
+          { "id": "CAL-ROUTE-A-TURN-13", "x": 1032, "y": 564, "role": "anchor_approach" }
+        ]
+      },
+      {
+        "id": "CAL-ROUTE-B",
+        "entry_ref": "CAL-ROUTE-B-ENTRY",
+        "anchor_ref": "CAL-ANCHOR-MAIN",
+        "points": [
+          { "id": "CAL-ROUTE-B-ENTRY", "x": 96, "y": 564, "role": "entry" },
+          { "id": "CAL-ROUTE-B-TURN-01", "x": 192, "y": 564, "role": "turn" },
+          { "id": "CAL-ROUTE-B-TURN-02", "x": 288, "y": 564, "role": "turn" },
+          { "id": "CAL-ROUTE-B-TURN-03", "x": 384, "y": 564, "role": "turn" },
+          { "id": "CAL-ROUTE-B-TURN-04", "x": 480, "y": 564, "role": "turn" },
+          { "id": "CAL-ROUTE-B-TURN-05", "x": 576, "y": 564, "role": "turn" },
+          { "id": "CAL-ROUTE-B-TURN-06", "x": 576, "y": 468, "role": "turn" },
+          { "id": "CAL-ROUTE-B-TURN-07", "x": 672, "y": 468, "role": "turn" },
+          { "id": "CAL-ROUTE-B-TURN-08", "x": 768, "y": 468, "role": "turn" },
+          { "id": "CAL-ROUTE-B-TURN-09", "x": 864, "y": 468, "role": "turn" },
+          { "id": "CAL-ROUTE-B-TURN-10", "x": 1032, "y": 564, "role": "anchor_approach" }
+        ]
+      }
+    ],
+    "anchors": [
+      { "id": "CAL-ANCHOR-MAIN", "x": 1032, "y": 564, "semantic_ref": "ANCHOR-MAIN" }
+    ]
+  },
+  "hud_calibration": {
+    "labels": []
+  },
+  "rules": [
+    "Per-map calibration for inner_harbor; fog_harbor keeps scene-calibration.v1.json.",
+    "Background art may support readability but must not overwrite slot, route, anchor, or HUD alignment authority."
+  ]
+}

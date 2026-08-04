@@ -7,9 +7,6 @@ const GameSessionScript = preload("res://scripts/services/game_session.gd")
 
 const VIEW_SIZE := BattlefieldLayout.VIEW_SIZE
 const SLOT_SIZE := BattlefieldLayout.SLOT_SIZE
-const ANCHOR_POSITION := BattlefieldLayout.ANCHOR_POSITION
-const ENEMY_ROUTES := BattlefieldLayout.ENEMY_ROUTES
-const SLOT_LAYOUT := BattlefieldLayout.SLOT_LAYOUT
 
 @export var show_background := true:
 	set(value):
@@ -66,8 +63,8 @@ func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, VIEW_SIZE), Color(0.03, 0.08, 0.11, 0.14))
 	renderer.draw_grid_board(self, preview_font, BattlefieldLayout.build_slots(), preview_session, "", brass, brass_dark, spirit)
 	if show_routes:
-		renderer.draw_routes(self, BattlefieldLayout.INGRESS_POINTS, ENEMY_ROUTES, [0.0, 0.0, 0.0], route_entry)
+		renderer.draw_routes(self, BattlefieldLayout.INGRESS_POINTS, BattlefieldLayout.ENEMY_ROUTES, [0.0, 0.0, 0.0], route_entry)
 	if show_slots:
 		renderer.draw_slots_and_units(self, BattlefieldLayout.build_slots(), SLOT_SIZE, preview_session, "", preview_font, brass, brass_dark, spirit)
 	if show_anchor:
-		renderer.draw_anchor(self, ANCHOR_POSITION, brass_dark, spirit, 0.0, preview_font, "ANCHOR")
+		renderer.draw_anchor(self, BattlefieldLayout.ANCHOR_POSITION, brass_dark, spirit, 0.0, preview_font, "ANCHOR")

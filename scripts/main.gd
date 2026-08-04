@@ -19,14 +19,14 @@ const UNIT_SCENE = preload("res://scenes/towers/transcendent_unit.tscn")
 const VIEW_SIZE := BattlefieldLayout.VIEW_SIZE
 const SLOT_SIZE := BattlefieldLayout.SLOT_SIZE
 const CARD_SIZE := BattlefieldLayout.CARD_SIZE
-const ANCHOR_POSITION := BattlefieldLayout.ANCHOR_POSITION
+var ANCHOR_POSITION: Vector2
 const CALIBRATION_GUIDE_COLOR := Color(0.95, 0.82, 0.42, 0.70)
 const SPAWN_INTERVAL := BattlefieldLayout.SPAWN_INTERVAL
 const WAVE_START_DELAY := BattlefieldLayout.WAVE_START_DELAY
-const ENEMY_ROUTES := BattlefieldLayout.ENEMY_ROUTES
-const INGRESS_POINTS = BattlefieldLayout.INGRESS_POINTS
-const APPROACH_NODES = BattlefieldLayout.APPROACH_NODES
-const RITUAL_NODES = BattlefieldLayout.RITUAL_NODES
+var ENEMY_ROUTES: Array
+var INGRESS_POINTS: Dictionary
+var APPROACH_NODES: Dictionary
+var RITUAL_NODES: Array
 
 var session: GameSession
 var combat_state
@@ -80,6 +80,11 @@ var warning := Color("#d45b66")
 var route_entry := Color(0.49, 0.26, 0.46, 0.26)
 
 func _ready() -> void:
+	ANCHOR_POSITION = BattlefieldLayout.ANCHOR_POSITION
+	ENEMY_ROUTES = BattlefieldLayout.ENEMY_ROUTES
+	INGRESS_POINTS = BattlefieldLayout.INGRESS_POINTS
+	APPROACH_NODES = BattlefieldLayout.APPROACH_NODES
+	RITUAL_NODES = BattlefieldLayout.RITUAL_NODES
 	var font_error := ui_font.load_dynamic_font("res://assets/ui/fonts/NotoSansSC-wght.ttf")
 	assert(font_error == OK)
 	session = GameSessionScript.new()

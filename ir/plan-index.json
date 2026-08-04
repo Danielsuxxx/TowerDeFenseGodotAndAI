@@ -186,6 +186,16 @@
         "网格已满，不存在不占用部署格的曼哈顿转弯方案；吸收 REAR 边格 SLOT-09/12 保留 FLANK 与 REAR 主体，吸收 SLOT-16 让两路在同一格汇合，汇合语义最清晰。",
         "实施契约见 docs/automation/change-contracts/CHANGE-2026-029.json。"
       ]
+    },
+    {
+      "id": "PLAN-021",
+      "source_ref": "用户会话 / 2026-08-05：以完整游戏为目标完善，对标高质量游戏，多点地图",
+      "statement": "项目目标从首切片升级为完整游戏：多地图（每张图是独立谜面）、数值收口到紧而能赢、全中文 UI 与全量美术、升序列表现。PLAN-012 中“首轮不做多地图”的范围限制由本条解除。",
+      "mapping_status": "mapped",
+      "notes": [
+        "对标调研与非代码卡点记录见 docs/design/2026-08-05-roadmap-complete-game.md。",
+        "第一张图（雾港外环）保持现状为基准；第二张图在共享 8×5 网格上出新谜面。"
+      ]
     }
   ],
   "non_goals": [
