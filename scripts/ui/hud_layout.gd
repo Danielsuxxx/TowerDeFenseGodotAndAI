@@ -67,6 +67,16 @@ static func hand_capacity(view_width: float = -1.0) -> int:
 static func result_panel_rect() -> Rect2:
 	return Rect2(view_size() * 0.5 - Vector2(270.0, 100.0), Vector2(540.0, 200.0))
 
+static func result_button_rect(kind: String) -> Rect2:
+	var panel := result_panel_rect()
+	var y := panel.end.y + 18.0
+	match kind:
+		"retry":
+			return Rect2(panel.position.x + 70.0, y, 170.0, 42.0)
+		"select":
+			return Rect2(panel.end.x - 240.0, y, 170.0, 42.0)
+	return Rect2()
+
 static func board_safe_rect() -> Rect2:
 	return BattlefieldLayout.board_rect()
 

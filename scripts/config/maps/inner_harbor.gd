@@ -7,6 +7,7 @@ extends RefCounted
 
 const MAP_ID := "inner_harbor"
 const MAP_NAME := "雾港内环"
+const MAP_DESC := "长北路与短南路的不对称谜面。短线告急，长线驰援。"
 
 const VIEW_SIZE := Vector2(1280, 720)
 const ANCHOR_POSITION := Vector2(1032, 564)
@@ -139,6 +140,7 @@ static func data() -> Dictionary:
 	return {
 		"map_id": MAP_ID,
 		"map_name": MAP_NAME,
+		"map_desc": MAP_DESC,
 		"anchor_position": ANCHOR_POSITION,
 		"slot_layout": SLOT_LAYOUT,
 		"blocked_tiles": BLOCKED_TILES,

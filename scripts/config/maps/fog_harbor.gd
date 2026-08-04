@@ -6,6 +6,7 @@ extends RefCounted
 
 const MAP_ID := "fog_harbor"
 const MAP_NAME := "雾港外环"
+const MAP_DESC := "双路汇流的守夜第一课。拦截前场，投资汇流咽喉。"
 
 const VIEW_SIZE := Vector2(1280, 720)
 const ANCHOR_POSITION := Vector2(1032, 372)
@@ -139,6 +140,7 @@ static func data() -> Dictionary:
 	return {
 		"map_id": MAP_ID,
 		"map_name": MAP_NAME,
+		"map_desc": MAP_DESC,
 		"anchor_position": ANCHOR_POSITION,
 		"slot_layout": SLOT_LAYOUT,
 		"blocked_tiles": BLOCKED_TILES,

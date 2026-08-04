@@ -171,4 +171,25 @@ func _draw_result(host: Node2D, session: GameSession, font: Font, spirit: Color)
 	host.draw_rect(panel, Color("#203239"))
 	host.draw_string(font, panel.position + Vector2(40, 56), MainUiText.result_title(victory), HORIZONTAL_ALIGNMENT_CENTER, 460, 28, Color("#e8d39b") if victory else Color("#f0b7bd"))
 	host.draw_string(font, panel.position + Vector2(40, 94), MainUiText.result_subtitle(victory), HORIZONTAL_ALIGNMENT_CENTER, 460, 17, Color("#c8d5d0"))
-	host.draw_string(font, panel.position + Vector2(40, 135), "锚点完整度：%d / %d" % [session.anchor_integrity, GameSession.INITIAL_ANCHOR_INTEGRITY], HORIZONTAL_ALIGNMENT_CENTER, 460, 17, spirit)
+	if victory:
+		var stars := 1
+		if session.anchor_integrity >= 10:
+			stars = 3
+		elif session.anchor_integrity >= 6:
+			stars = 2
+		var star_text := ""
+		for s in range(3):
+			star_text += "★" if s < stars else "☆"
+		host.draw_string(font, panel.position + Vector2(40, 130), star_text, HORIZONTAL_ALIGNMENT_CENTER, 460, 30, Color("#e8d39b"))
+		host.draw_string(font, panel.position + Vector2(40, 168), "锚点完整度：%d / %d" % [session.anchor_integrity, GameSession.INITIAL_ANCHOR_INTEGRITY], HORIZONTAL_ALIGNMENT_CENTER, 460, 16, spirit)
+	else:
+		host.draw_string(font, panel.position + Vector2(40, 135), "锚点完整度：%d / %d" % [session.anchor_integrity, GameSession.INITIAL_ANCHOR_INTEGRITY], HORIZONTAL_ALIGNMENT_CENTER, 460, 17, spirit)
+	_draw_result_button(host, font, "retry", "再打一次", spirit)
+	_draw_result_button(host, font, "select", "守夜档案", spirit)
+
+func _draw_result_button(host: Node2D, font: Font, kind: String, label: String, spirit: Color) -> void:
+	var rect := HudLayout.result_button_rect(kind)
+	host.draw_rect(rect.grow(2), Color("#0a1016"))
+	host.draw_rect(rect, spirit if kind == "retry" else Color("#c59a51"))
+	host.draw_rect(rect.grow(-3), Color("#29444a"))
+	host.draw_string(font, rect.position + Vector2(12, 27), label, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x - 24, 17, Color("#edf3dd"))

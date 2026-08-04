@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/editor/scene_preview_overlay.gd" id="2_preview"]
@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://scripts/ui/board_decorations.gd" id="5_deco"]
 [ext_resource type="Script" path="res://scripts/ui/hud_canvas.gd" id="6_hudcanvas"]
 [ext_resource type="Script" path="res://scripts/ui/combat_fx_layer.gd" id="7_fx"]
+[ext_resource type="Script" path="res://scripts/ui/map_select_layer.gd" id="8_mapselect"]
+[ext_resource type="Script" path="res://scripts/ui/guide_layer.gd" id="9_guide"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -39,3 +41,15 @@ layer = 10
 
 [node name="HudRenderer" type="Node2D" parent="HUD"]
 script = ExtResource("6_hudcanvas")
+
+[node name="MapSelect" type="CanvasLayer" parent="."]
+layer = 15
+
+[node name="MapSelectRenderer" type="Node2D" parent="MapSelect"]
+script = ExtResource("8_mapselect")
+
+[node name="Guide" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="GuideRenderer" type="Node2D" parent="Guide"]
+script = ExtResource("9_guide")

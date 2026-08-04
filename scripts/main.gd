@@ -14,6 +14,8 @@ const FormationOverlayRendererScript = preload("res://scripts/ui/formation_overl
 const BattlefieldLayout = preload("res://scripts/config/battlefield_layout.gd")
 const MainUiText = preload("res://scripts/ui/main_ui_text.gd")
 const CombatFxLayer = preload("res://scripts/ui/combat_fx_layer.gd")
+const SaveService = preload("res://scripts/services/save_service.gd")
+const HudLayout = preload("res://scripts/ui/hud_layout.gd")
 const UNIT_SCENE = preload("res://scenes/towers/transcendent_unit.tscn")
 
 const VIEW_SIZE := BattlefieldLayout.VIEW_SIZE
@@ -95,9 +97,43 @@ func _ready() -> void:
 	_create_slots()
 	$World/BattlefieldRenderer.host_main = self
 	$HUD/HudRenderer.main_ref = self
+	$MapSelect/MapSelectRenderer.configure(ui_font)
+	$MapSelect/MapSelectRenderer.map_chosen.connect(_on_map_chosen)
+	$Guide/GuideRenderer.configure(session, ui_font, slots)
+	$Guide/GuideRenderer.guide_finished.connect(_on_guide_finished)
 	queue_redraw()
 	_apply_demo_board_if_requested()
+	_boot_flow()
 	runtime_capture_service.request_startup_capture(self, get_viewport())
+
+static var _skip_boot_select := false
+
+func _boot_flow() -> void:
+	if OS.get_environment("CODEX_DEMO_BOARD") == "1":
+		return
+	if _skip_boot_select:
+		_skip_boot_select = false
+		return
+	if not SaveService.seen_guide():
+		$Guide/GuideRenderer.begin()
+	else:
+		$MapSelect/MapSelectRenderer.open()
+
+func _on_guide_finished() -> void:
+	$MapSelect/MapSelectRenderer.open()
+
+func _on_map_chosen(map_id: String) -> void:
+	_skip_boot_select = true
+	if map_id != BattlefieldLayout.active_map_id():
+		BattlefieldLayout.set_active_map(map_id)
+	get_tree().reload_current_scene()
+
+func _victory_stars() -> int:
+	if session.anchor_integrity >= 10:
+		return 3
+	if session.anchor_integrity >= 6:
+		return 2
+	return 1
 
 func _apply_demo_board_if_requested() -> void:
 	if OS.get_environment("CODEX_DEMO_BOARD") != "1":
@@ -123,6 +159,12 @@ func _demo_delayed_capture() -> void:
 	var capture_path := ProjectSettings.globalize_path("res://work/runtime-captures/latest.png")
 	await runtime_capture_service.capture_to_path(self, get_viewport(), capture_path, 1)
 
+var _prev_phase := ""
+
+func _on_phase_transition(new_phase: String) -> void:
+	if new_phase == GameSession.VICTORY:
+		SaveService.record_map_clear(BattlefieldLayout.active_map_id(), _victory_stars())
+
 func capture_runtime_snapshot_to(absolute_path: String, delay_frames: int = 1) -> String:
 	return await runtime_capture_service.capture_to_path(self, get_viewport(), absolute_path, delay_frames)
 
@@ -141,6 +183,9 @@ func _process(delta: float) -> void:
 		queue_redraw()
 	if session.phase == GameSession.COMBAT:
 		_process_combat(delta)
+	if session.phase != _prev_phase:
+		_on_phase_transition(session.phase)
+		_prev_phase = session.phase
 	_apply_screen_shake()
 	_sync_legacy_refs_from_combat_state()
 
@@ -159,6 +204,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		hover_slot_id = MainInputRouter.slot_at(event.position, slots, SLOT_SIZE)
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if session.phase == GameSession.VICTORY or session.phase == GameSession.DEFEAT:
+			if HudLayout.result_button_rect("retry").has_point(event.position):
+				_skip_boot_select = true
+				get_tree().reload_current_scene()
+				return
+			if HudLayout.result_button_rect("select").has_point(event.position):
+				$MapSelect/MapSelectRenderer.open()
+				return
+			return
 		var action_id := MainInputRouter.action_at(event.position)
 		if not action_id.is_empty():
 			_activate_action(action_id)
