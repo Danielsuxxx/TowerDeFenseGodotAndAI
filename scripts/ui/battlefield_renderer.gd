@@ -143,8 +143,6 @@ func draw_slots_and_units(host: Node2D, slots: Array[Dictionary], slot_size: Vec
 		host.draw_rect(rect, accent, false, 2.0)
 		host.draw_rect(rect.grow(-6), Color(0.07, 0.11, 0.14, 0.24))
 		token_renderer.draw_facing_arrow(host, rect, String(slot["facing"]), accent)
-		host.draw_string(ui_font, rect.position + Vector2(6, 14), String(slot["id"]).trim_prefix("SLOT-"), HORIZONTAL_ALIGNMENT_LEFT, 28, 10, Color("#9ab2b8"))
-		host.draw_string(ui_font, rect.position + Vector2(6, rect.size.y - 6), BattlefieldLayout.slot_surface_label(slot_id), HORIZONTAL_ALIGNMENT_LEFT, 48, 10, Color("#78959a"))
 
 func _slot_center(slots: Array[Dictionary], slot_id: String) -> Vector2:
 	for slot_variant in slots:

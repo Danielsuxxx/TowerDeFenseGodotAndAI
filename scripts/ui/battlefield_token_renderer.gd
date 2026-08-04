@@ -19,9 +19,16 @@ func draw_route_flow(host: Node2D, rect: Rect2, direction: Vector2i) -> void:
 	]), route_color)
 
 func draw_deploy_badge(host: Node2D, rect: Rect2, surface: String, ui_font: Font) -> void:
-	var label := "HIGH" if surface == "highground" else "GROUND"
-	var color := Color("#7ec4d7") if surface == "highground" else Color("#cfb179")
-	host.draw_string(ui_font, rect.position + Vector2(8, 22), label, HORIZONTAL_ALIGNMENT_LEFT, 72, 10, color)
+	# 高地=叠三角图标，平地=单点菱形；不再用小字（10px 中文糊且每格重复）。
+	if surface == "highground":
+		var c := Color("#7ec4d7")
+		var base := rect.position + Vector2(10, 12)
+		host.draw_colored_polygon(PackedVector2Array([base + Vector2(0, 6), base + Vector2(5, 12), base + Vector2(-5, 12)]), c)
+		host.draw_colored_polygon(PackedVector2Array([base + Vector2(0, 0), base + Vector2(5, 6), base + Vector2(-5, 6)]), c)
+	else:
+		var c := Color("#cfb179")
+		var center := rect.position + Vector2(10, 16)
+		host.draw_colored_polygon(PackedVector2Array([center + Vector2(0, -5), center + Vector2(5, 0), center + Vector2(0, 5), center + Vector2(-5, 0)]), c)
 
 func draw_facing_arrow(host: Node2D, rect: Rect2, facing: String, color: Color) -> void:
 	var center := rect.get_center()

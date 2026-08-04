@@ -3,8 +3,9 @@ class_name BoardDecorations
 extends Node2D
 
 ## Draws decorative atlas sprites at metadata-defined placements
-## (resources/assets/atlas-map.v1.json "placements"). Presentation only.
+## (resources/assets/atlas-map.v1.json "placements" + "scatter"). Presentation only.
 ## Placements reference layout anchor points or tile coordinates, never raw pixels.
+## Scatter 装饰按格位哈希确定性撒布，只落在 open 格，绝不动路径/部署/禁行。
 
 const BattlefieldLayout = preload("res://scripts/config/battlefield_layout.gd")
 
@@ -14,6 +15,7 @@ const CELL := Vector2(96, 96)
 
 var _texture: Texture2D = null
 var _placements: Array = []
+var _scatter: Array[Dictionary] = []
 
 func _ready() -> void:
 	_reload()
@@ -23,20 +25,49 @@ func _ready() -> void:
 func _reload() -> void:
 	if ResourceLoader.exists(TILESET_TEXTURE):
 		_texture = load(TILESET_TEXTURE)
-	_placements = _load_placements()
+	var doc := _load_doc()
+	_placements = Array(doc.get("placements", []))
+	_scatter = _build_scatter(Dictionary(doc.get("scatter", {})))
 	queue_redraw()
 
-func _load_placements() -> Array:
+func _load_doc() -> Dictionary:
 	if not FileAccess.file_exists(ATLAS_MAP):
-		return []
+		return {}
 	var file := FileAccess.open(ATLAS_MAP, FileAccess.READ)
 	if file == null:
-		return []
+		return {}
 	var parsed: Variant = JSON.parse_string(file.get_as_text())
 	file.close()
-	if not (parsed is Dictionary):
-		return []
-	return Array(Dictionary(parsed).get("placements", []))
+	if parsed is Dictionary:
+		return parsed
+	return {}
+
+func _build_scatter(config: Dictionary) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if config.is_empty():
+		return result
+	var density := float(config.get("density_percent", 0)) / 100.0
+	var pool: Array = config.get("pool", [])
+	var scale := float(config.get("scale", 1.0))
+	if pool.is_empty() or density <= 0.0:
+		return result
+	var direction_map: Dictionary = BattlefieldLayout.route_direction_map()
+	var blocked: Dictionary = BattlefieldLayout.blocked_tile_key_set()
+	var slot_tiles := {}
+	for slot: Dictionary in BattlefieldLayout.build_slots():
+		slot_tiles[BattlefieldLayout.tile_key(slot["tile"])] = true
+	for row in range(BattlefieldLayout.GRID_ROWS):
+		for column in range(BattlefieldLayout.GRID_COLUMNS):
+			var tile := Vector2i(column, row)
+			var key := BattlefieldLayout.tile_key(tile)
+			if direction_map.has(key) or blocked.has(key) or slot_tiles.has(key):
+				continue
+			var roll := float(abs(hash("scatter:%s" % key)) % 1000) / 1000.0
+			if roll >= density:
+				continue
+			var cell := String(pool[abs(hash("scatter-cell:%s" % key)) % pool.size()])
+			result.append({"cell": cell, "center": BattlefieldLayout.tile_center(tile), "scale": scale})
+	return result
 
 func _resolve_position(placement: Dictionary) -> Vector2:
 	var offset := Vector2(float(placement.get("dx", 0.0)), float(placement.get("dy", 0.0)))
@@ -56,6 +87,14 @@ func _resolve_position(placement: Dictionary) -> Vector2:
 func _draw() -> void:
 	if _texture == null:
 		return
+	for item in _scatter:
+		var parts := String(item["cell"]).split(":")
+		if parts.size() != 2:
+			continue
+		var region := Rect2(Vector2(int(parts[0]), int(parts[1])) * CELL, CELL)
+		var size: Vector2 = CELL * float(item["scale"])
+		var center: Vector2 = item["center"]
+		draw_texture_rect_region(_texture, Rect2(center - size * 0.5, size), region, Color(1, 1, 1, 0.85))
 	for placement_variant in _placements:
 		var placement: Dictionary = placement_variant
 		var cell: String = String(placement.get("cell", ""))

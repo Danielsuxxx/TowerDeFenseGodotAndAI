@@ -57,11 +57,19 @@ func _draw_action(host: Node2D, font: Font, brass: Color, spirit: Color, action_
 	host.draw_string(font, rect.position + Vector2(12, 23), label, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x - 24, 16, Color("#edf3dd") if enabled else Color("#77898d"))
 
 func _draw_wave_status(host: Node2D, session: GameSession, font: Font, warning: Color, state: Dictionary) -> void:
-	if session.wave <= 0:
-		return
 	var panel := HudLayout.wave_panel_rect()
-	_panel(host, panel)
 	var width := panel.size.x - 32.0
+	if session.wave <= 0:
+		# 备战第 1 夜：面板不空着，展示地图名与首波预告
+		_panel(host, panel)
+		host.draw_string(font, panel.position + Vector2(16, 24), BattlefieldLayout.active_map_name(), HORIZONTAL_ALIGNMENT_LEFT, width, 16, Color("#e8d39b"))
+		if state.has("next_wave_preview") and not Dictionary(state["next_wave_preview"]).is_empty():
+			var preview: Dictionary = state["next_wave_preview"]
+			host.draw_string(font, panel.position + Vector2(16, 50), MainUiText.wave_preview_title(preview), HORIZONTAL_ALIGNMENT_LEFT, width, 13, Color("#d5dfce"))
+			host.draw_string(font, panel.position + Vector2(16, 74), MainUiText.wave_preview_body(preview), HORIZONTAL_ALIGNMENT_LEFT, width, 12, Color("#9ebfc2"))
+			host.draw_string(font, panel.position + Vector2(16, 98), MainUiText.wave_preview_hint(preview), HORIZONTAL_ALIGNMENT_LEFT, width, 12, Color("#8fae9f"))
+		return
+	_panel(host, panel)
 	if session.phase == GameSession.COMBAT:
 		var intro_age := float(state["combat_intro_age"])
 		var intro_text: String = "来袭倒计时 %.1f 秒" % intro_age if intro_age > 0.0 else String(state["focus_text"])
@@ -153,14 +161,14 @@ func _draw_card(host: Node2D, session: GameSession, font: Font, brass_dark: Colo
 	host.draw_rect(rect.grow(3), Color("#0a1016"))
 	host.draw_rect(rect, edge)
 	host.draw_rect(rect.grow(-4), Color("#1b2a31"))
-	var portrait_rect := Rect2(rect.position + Vector2(10, 13), Vector2(50, 64))
+	var portrait_rect := Rect2(rect.position + Vector2(8, 10), Vector2(56, 72))
 	var portrait := UnitSpriteLibrary.portrait_for_card(String(card["id"]))
 	if portrait != null:
 		host.draw_texture_rect(portrait, portrait_rect, false)
 	else:
 		host.draw_rect(portrait_rect, card_color.darkened(0.20))
-		host.draw_circle(rect.position + Vector2(35, 36), 14, card_color)
-		host.draw_rect(Rect2(rect.position + Vector2(23, 48), Vector2(24, 20)), card_color.darkened(0.25))
+		host.draw_circle(portrait_rect.get_center() + Vector2(0, -9), 15, card_color)
+		host.draw_rect(Rect2(portrait_rect.get_center() + Vector2(-13, 3), Vector2(26, 22)), card_color.darkened(0.25))
 	host.draw_string(font, rect.position + Vector2(73, 32), String(card["name"]), HORIZONTAL_ALIGNMENT_LEFT, 102, 20, Color("#e6dcc0"))
 	host.draw_string(font, rect.position + Vector2(73, 52), "%s | %s" % [MainUiText.pathway_label(card), MainUiText.sequence_label(card)], HORIZONTAL_ALIGNMENT_LEFT, 110, 13, Color("#9db3b2"))
 	host.draw_string(font, rect.position + Vector2(73, 71), "部署：%d 灵性" % int(card.get("deploy_cost", 30)), HORIZONTAL_ALIGNMENT_LEFT, 108, 13, spirit)

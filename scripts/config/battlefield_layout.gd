@@ -47,6 +47,10 @@ static func active_map_id() -> String:
 	_ensure_pack()
 	return String(_pack.get("map_id", ""))
 
+static func active_map_name() -> String:
+	_ensure_pack()
+	return String(_pack.get("map_name", ""))
+
 static var ANCHOR_POSITION: Vector2:
 	get:
 		_ensure_pack()

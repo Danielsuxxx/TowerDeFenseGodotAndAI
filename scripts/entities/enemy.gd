@@ -19,6 +19,7 @@ var settled: bool = false
 var tint: Color = Color("#9baeb2")
 var traits: Array[String] = []
 var damage_flash: float = 0.0
+var health_bar_timer: float = 0.0
 var danger_scale: float = 1.0
 var slow_multiplier: float = 1.0
 var slow_timer: float = 0.0
@@ -96,6 +97,9 @@ func _process(delta: float) -> void:
 	if damage_flash > 0.0:
 		damage_flash = maxf(0.0, damage_flash - delta * 4.0)
 		queue_redraw()
+	if health_bar_timer > 0.0:
+		health_bar_timer = maxf(0.0, health_bar_timer - delta)
+		queue_redraw()
 	if slow_timer > 0.0:
 		slow_timer = maxf(0.0, slow_timer - delta)
 		if slow_timer <= 0.0:
@@ -136,6 +140,7 @@ func take_damage(amount: float) -> void:
 		return
 	health -= amount
 	damage_flash = 1.0
+	health_bar_timer = 3.0
 	damaged.emit(self, amount)
 	if health <= 0.0:
 		settled = true
@@ -211,9 +216,10 @@ func _draw() -> void:
 		draw_arc(Vector2.ZERO, 28.0 * danger_scale, 0.0, TAU, 24, Color("#caa8ff"), 2.0)
 	if route_pressure_tint.a > 0.0:
 		draw_arc(Vector2.ZERO, 22.0 * danger_scale, 0.0, TAU, 24, route_pressure_tint, 1.6)
-	var ratio: float = clampf(health / max_health, 0.0, 1.0)
-	draw_rect(Rect2(-16, -25, 32, 4), Color("#1a1116"))
-	draw_rect(Rect2(-15, -24, 30 * ratio, 2), Color("#d45b66"))
+	if health_bar_timer > 0.0:
+		var ratio: float = clampf(health / max_health, 0.0, 1.0)
+		draw_rect(Rect2(-16, -25, 32, 4), Color("#1a1116"))
+		draw_rect(Rect2(-15, -24, 30 * ratio, 2), Color("#d45b66"))
 	_draw_heading_mark()
 
 
@@ -231,9 +237,10 @@ func _draw_sprite_body() -> void:
 		draw_arc(Vector2.ZERO, 30.0 * danger_scale, 0.0, TAU, 24, Color("#caa8ff"), 2.0)
 	if route_pressure_tint.a > 0.0:
 		draw_arc(Vector2.ZERO, 24.0 * danger_scale, 0.0, TAU, 24, route_pressure_tint, 1.6)
-	var ratio: float = clampf(health / max_health, 0.0, 1.0)
-	draw_rect(Rect2(-16, -30, 32, 4), Color("#1a1116"))
-	draw_rect(Rect2(-15, -29, 30 * ratio, 2), Color("#d45b66"))
+	if health_bar_timer > 0.0:
+		var ratio: float = clampf(health / max_health, 0.0, 1.0)
+		draw_rect(Rect2(-16, -30, 32, 4), Color("#1a1116"))
+		draw_rect(Rect2(-15, -29, 30 * ratio, 2), Color("#d45b66"))
 
 func _draw_heading_mark() -> void:
 	var heading := move_heading
