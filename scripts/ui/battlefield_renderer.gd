@@ -18,12 +18,15 @@ func draw_background(host: Node2D, map_background: Texture2D, view_size: Vector2
 		var overlay_alpha: float = 0.10 * danger_ratio + 0.16 * combat_state.anchor_danger_flash
 		host.draw_rect(Rect2(Vector2.ZERO, view_size), Color(0.30, 0.05, 0.08, overlay_alpha))
 
-func draw_grid_board(host: Node2D, ui_font: Font, slots: Array[Dictionary], session: GameSession, hover_slot_id: String, brass: Color, brass_dark: Color, spirit: Color) -> void:
+func draw_grid_board(host: Node2D, ui_font: Font, slots: Array[Dictionary], session: GameSession, hover_slot_id: String, brass: Color, brass_dark: Color, spirit: Color, tile_terrain_active: bool = false) -> void:
 	var board_rect := BattlefieldLayout.board_rect()
-	host.draw_rect(board_rect.grow(12), Color("#081117"))
-	host.draw_rect(board_rect.grow(4), Color("#17232b"))
-	host.draw_rect(board_rect, Color("#0d171d"))
-	host.draw_rect(board_rect, Color("#35505b"), false, 3.0)
+	if tile_terrain_active:
+		host.draw_rect(board_rect.grow(4), Color("#35505b"), false, 3.0)
+	else:
+		host.draw_rect(board_rect.grow(12), Color("#081117"))
+		host.draw_rect(board_rect.grow(4), Color("#17232b"))
+		host.draw_rect(board_rect, Color("#0d171d"))
+		host.draw_rect(board_rect, Color("#35505b"), false, 3.0)
 	var slot_by_tile := {}
 	for slot_variant in slots:
 		var slot: Dictionary = slot_variant
@@ -62,16 +65,18 @@ func draw_grid_board(host: Node2D, ui_font: Font, slots: Array[Dictionary], sess
 					fill = Color("#32413b")
 					inset = Color("#3d5249")
 					border = Color("#cfb179")
-			host.draw_rect(rect, border, false, 2.0)
-			host.draw_rect(inner, fill)
-			host.draw_rect(inner.grow(-8), inset)
+			if not tile_terrain_active:
+				host.draw_rect(rect, border, false, 2.0)
+				host.draw_rect(inner, fill)
+				host.draw_rect(inner.grow(-8), inset)
 			if route_tiles.has(tile_key):
 				token_renderer.draw_route_flow(host, rect, Vector2i(direction_map.get(tile_key, Vector2i.RIGHT)))
 			elif blocked_tiles.has(tile_key):
-				_draw_blocked_tile(host, rect)
+				if not tile_terrain_active:
+					_draw_blocked_tile(host, rect)
 			elif slot_by_tile.has(tile_key):
 				token_renderer.draw_deploy_badge(host, rect, String(slot_by_tile[tile_key]["surface"]), ui_font)
-			else:
+			elif not tile_terrain_active:
 				host.draw_circle(rect.get_center(), 2.0, Color("#22313a"))
 				host.draw_rect(Rect2(rect.get_center() - Vector2(12, 1), Vector2(24, 2)), Color("#21313a"))
 	if session.phase == GameSession.PREPARE and not session.selected_card_id.is_empty() and not hover_slot_id.is_empty():
@@ -119,7 +124,7 @@ func draw_slots_and_units(host: Node2D, slots: Array[Dictionary], slot_size: Vec
 	if session.phase == GameSession.PREPARE and not session.selected_slot_id.is_empty() and session.slot_occupants.has(session.selected_slot_id):
 		var selected_unit: Dictionary = session.slot_occupants[session.selected_slot_id]
 		var selected_center := _slot_center(slots, session.selected_slot_id)
-		host.draw_arc(selected_center, float(selected_unit.get("effective_range_tiles", selected_unit["range_tiles"])) * 78.0, 0.0, TAU, 48, Color("#e8d39b"), 1.5)
+		host.draw_arc(selected_center, float(selected_unit.get("effective_range_tiles", selected_unit["range_tiles"])) * BattlefieldLayout.TILE_SIZE.x, 0.0, TAU, 48, Color("#e8d39b"), 1.5)
 	for slot_variant in slots:
 		var slot: Dictionary = slot_variant
 		var slot_id := String(slot["id"])
@@ -140,8 +145,6 @@ func draw_slots_and_units(host: Node2D, slots: Array[Dictionary], slot_size: Vec
 		token_renderer.draw_facing_arrow(host, rect, String(slot["facing"]), accent)
 		host.draw_string(ui_font, rect.position + Vector2(6, 14), String(slot["id"]).trim_prefix("SLOT-"), HORIZONTAL_ALIGNMENT_LEFT, 28, 10, Color("#9ab2b8"))
 		host.draw_string(ui_font, rect.position + Vector2(6, rect.size.y - 6), BattlefieldLayout.slot_surface_label(slot_id), HORIZONTAL_ALIGNMENT_LEFT, 48, 10, Color("#78959a"))
-		if occupied:
-			token_renderer.draw_unit(host, center, session.slot_occupants[slot_id], String(slot["facing"]), ui_font)
 
 func _slot_center(slots: Array[Dictionary], slot_id: String) -> Vector2:
 	for slot_variant in slots:

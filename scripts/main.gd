@@ -89,6 +89,7 @@ func _ready() -> void:
 	_sync_legacy_refs_from_combat_state()
 	session.changed.connect(_on_session_changed)
 	_create_slots()
+	$World/BattlefieldRenderer.host_main = self
 	queue_redraw()
 	_apply_demo_board_if_requested()
 	runtime_capture_service.request_startup_capture(self, get_viewport())
@@ -401,24 +402,27 @@ func _sync_legacy_refs_from_combat_state() -> void:
 
 func _draw() -> void:
 	battlefield_renderer.draw_background(self, map_background, VIEW_SIZE, session, combat_state)
-	battlefield_renderer.draw_grid_board(self, ui_font, slots, session, hover_slot_id, brass, brass_dark, spirit)
-	battlefield_renderer.draw_ritual_field(self, RITUAL_NODES, APPROACH_NODES)
-	battlefield_renderer.draw_routes(self, INGRESS_POINTS, ENEMY_ROUTES, combat_state.route_spawn_flash, route_entry)
-	battlefield_renderer.draw_anchor(self, ANCHOR_POSITION, brass_dark, spirit, combat_state.anchor_pulse, ui_font, MainUiText.anchor_label())
-	formation_overlay_renderer.draw(self, slots, SLOT_SIZE, session, ui_font, brass, spirit)
-	battlefield_renderer.draw_slots_and_units(self, slots, SLOT_SIZE, session, hover_slot_id, ui_font, brass, brass_dark, spirit)
-	_draw_focus_indicator()
 	_draw_combat_popups()
 	if show_calibration:
 		_draw_calibration_layer()
 	_draw_hud()
 
-func _draw_focus_indicator() -> void:
+func _draw_board_overlay(overlay: Node2D) -> void:
+	battlefield_renderer.draw_grid_board(overlay, ui_font, slots, session, hover_slot_id, brass, brass_dark, spirit, true)
+	battlefield_renderer.draw_ritual_field(overlay, RITUAL_NODES, APPROACH_NODES)
+	battlefield_renderer.draw_routes(overlay, INGRESS_POINTS, ENEMY_ROUTES, combat_state.route_spawn_flash, route_entry)
+	battlefield_renderer.draw_anchor(overlay, ANCHOR_POSITION, brass_dark, spirit, combat_state.anchor_pulse, ui_font, MainUiText.anchor_label())
+	formation_overlay_renderer.draw(overlay, slots, SLOT_SIZE, session, ui_font, brass, spirit)
+	battlefield_renderer.draw_slots_and_units(overlay, slots, SLOT_SIZE, session, hover_slot_id, ui_font, brass, brass_dark, spirit)
+	_draw_focus_indicator(overlay)
+
+func _draw_focus_indicator(host: Node2D = null) -> void:
 	if focused_enemy == null or not is_instance_valid(focused_enemy):
 		return
+	var target_host: Node2D = host if host != null else self
 	var p := focused_enemy.position
-	draw_arc(p, 23.0 * focused_enemy.danger_scale, 0.0, TAU, 32, Color("#f2d78b"), 2.0)
-	draw_string(ui_font, p + Vector2(-30, -35), MainUiText.focus_marker(), HORIZONTAL_ALIGNMENT_CENTER, 60, 13, Color("#f2d78b"))
+	target_host.draw_arc(p, 23.0 * focused_enemy.danger_scale, 0.0, TAU, 32, Color("#f2d78b"), 2.0)
+	target_host.draw_string(ui_font, p + Vector2(-30, -35), MainUiText.focus_marker(), HORIZONTAL_ALIGNMENT_CENTER, 60, 13, Color("#f2d78b"))
 
 func _draw_combat_popups() -> void:
 	for popup in combat_state.combat_popups:

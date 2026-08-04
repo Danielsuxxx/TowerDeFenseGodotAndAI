@@ -1,16 +1,22 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/editor/scene_preview_overlay.gd" id="2_preview"]
+[ext_resource type="Script" path="res://scripts/editor/tile_board_painter.gd" id="3_tileboard"]
+[ext_resource type="Script" path="res://scripts/ui/battlefield_overlay_node.gd" id="4_overlay"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
 
 [node name="World" type="Node2D" parent="."]
 
+[node name="TileBoard" type="TileMapLayer" parent="World"]
+script = ExtResource("3_tileboard")
+
 [node name="BuildSlots" type="Node2D" parent="World"]
 
 [node name="BattlefieldRenderer" type="Node2D" parent="World"]
+script = ExtResource("4_overlay")
 
 [node name="EditorPreviewOverlay" type="Node2D" parent="World"]
 script = ExtResource("2_preview")

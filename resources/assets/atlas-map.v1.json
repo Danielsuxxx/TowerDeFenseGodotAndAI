@@ -1,0 +1,46 @@
+{
+  "schema": "atlas-map/v1",
+  "authority": "res://scripts/config/battlefield_layout.gd",
+  "purpose": "Semantic contract between board tiles and atlas cells. The terrain atlas is generated in this exact 8x4 grid layout; slicing is mechanical. Code reads tile semantics from BattlefieldLayout and looks up the atlas cell here.",
+  "atlas": {
+    "source_image": "res://assets/generated/runtime/atlas/terrain_atlas_raw.png",
+    "tileset_output": "res://assets/generated/runtime/atlas/terrain_tiles.png",
+    "columns": 8,
+    "rows": 4,
+    "cell_px_source": 256,
+    "cell_px_game": 96,
+    "background": "white chroma-key for decorations; terrain cells are full-bleed"
+  },
+  "cells": {
+    "0:0": {"semantic": "ground_a", "usage": "open ground tile, fog-harbor stone, variant A"},
+    "1:0": {"semantic": "ground_b", "usage": "open ground tile, variant B with subtle moss"},
+    "2:0": {"semantic": "ground_c", "usage": "open ground tile, variant C with faint cracks"},
+    "3:0": {"semantic": "ground_d", "usage": "open ground tile, variant D darker damp stone"},
+    "4:0": {"semantic": "route_h", "usage": "enemy path tile, horizontal cobble walk"},
+    "5:0": {"semantic": "route_v", "usage": "enemy path tile, vertical cobble walk"},
+    "6:0": {"semantic": "blocked_rock", "usage": "impassable dark rock with occult cracks"},
+    "7:0": {"semantic": "blocked_mist", "usage": "impassable dense fog bank"},
+    "0:1": {"semantic": "slot_ground", "usage": "deploy slot base, ground surface, brass frame"},
+    "1:1": {"semantic": "slot_highground", "usage": "deploy slot base, raised stone platform"},
+    "2:1": {"semantic": "anchor_ring", "usage": "reality anchor base ring decoration"},
+    "3:1": {"semantic": "ingress_portal", "usage": "enemy entry breach, mist gate"},
+    "4:1": {"semantic": "deco_grass", "usage": "sparse pale grass tuft decoration"},
+    "5:1": {"semantic": "deco_stone", "usage": "small rune stone decoration"},
+    "6:1": {"semantic": "deco_crate", "usage": "weathered harbor crate decoration"},
+    "7:1": {"semantic": "deco_lamp", "usage": "dim blue harbor lamp decoration"},
+    "0:2": {"semantic": "water_edge", "usage": "dark harbor water with pale foam edge"},
+    "1:2": {"semantic": "mist_wisp", "usage": "thin mist wisp overlay decoration"},
+    "2:2": {"semantic": "deco_seaweed", "usage": "dark seaweed cluster decoration"},
+    "3:2": {"semantic": "deco_bones", "usage": "small bleached bones decoration"},
+    "4:2": {"semantic": "deco_rune_circle", "usage": "faint occult rune circle decoration"},
+    "5:2": {"semantic": "deco_chain", "usage": "rusted chain segment decoration"},
+    "6:2": {"semantic": "deco_plank", "usage": "broken dock plank decoration"},
+    "7:2": {"semantic": "deco_candle", "usage": "single pale candle decoration"}
+  },
+  "rules": [
+    "Terrain and slot-base tiles are full-bleed 96px after slicing; no trimming.",
+    "Decorations keep transparent backgrounds and are centered in their cell.",
+    "Route direction arrows, slot state badges, units, enemies and effects remain code-drawn overlays on top of the TileMapLayer.",
+    "If the generated atlas misaligns, fall back to per-tile generation using the same semantic ids."
+  ]
+}

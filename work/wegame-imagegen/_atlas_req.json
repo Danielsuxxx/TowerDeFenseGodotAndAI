@@ -1,0 +1,10 @@
+{
+  "model": "gemini-3-pro-image-preview",
+  "stream": false,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Generate ONE pixel-art terrain tileset atlas for a top-down 2D occult-fantasy harbor tower defense game, in the spirit of classic GBA/DS pixel tilesets. STRICT GRID LAYOUT: exactly 8 columns x 4 rows of equal square cells, each cell exactly the same size, cells touching edge-to-edge in a perfect uniform grid filling the whole image, NO gaps, NO margins, NO outer border, NO text. Palette: coal black, blue-grey, muted teal, cold brass, pale mist green; low saturation; consistent top-down light. Cell contents in exact grid order, row by row: ROW 1: (1) flat grey-blue stone ground, (2) same stone with subtle moss, (3) same stone with faint cracks, (4) darker damp stone; (5) cobble path horizontal walk, (6) cobble path vertical walk, (7) dark impassable rock with glowing occult cracks, (8) dense fog bank. ROW 2: (1) deploy pad: ground plate with thin brass frame, (2) raised stone platform pad, (3) circular occult anchor ring decoration, (4) swirling mist gate portal, (5) pale grass tuft, (6) small rune stone, (7) weathered wooden crate, (8) dim blue harbor lamp. ROW 3: (1) dark water with pale foam edge, (2) thin mist wisp, (3) dark seaweed cluster, (4) small bleached bones, (5) faint occult rune circle, (6) rusted chain segment, (7) broken dock plank, (8) single pale candle. ROW 4: repeat the same ground/path/rock/fog/pad/platform families with small natural variations, 8 cells. Terrain tiles (ground, path, rock, fog, pads, water) must fill their entire cell (full-bleed). Decorations may have empty space around them on a plain white background. Pixel-art style: crisp clusters, no anti-aliased painterly blur, no outlines beyond 1px."
+    }
+  ]
+}
