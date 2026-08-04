@@ -156,7 +156,7 @@ func _draw_card(host: Node2D, session: GameSession, font: Font, brass_dark: Colo
 	var portrait_rect := Rect2(rect.position + Vector2(10, 13), Vector2(50, 64))
 	var portrait := UnitSpriteLibrary.portrait_for_card(String(card["id"]))
 	if portrait != null:
-		host.draw_texture_rect(portrait, portrait_rect, false, Color.WHITE, true)
+		host.draw_texture_rect(portrait, portrait_rect, false)
 	else:
 		host.draw_rect(portrait_rect, card_color.darkened(0.20))
 		host.draw_circle(rect.position + Vector2(35, 36), 14, card_color)

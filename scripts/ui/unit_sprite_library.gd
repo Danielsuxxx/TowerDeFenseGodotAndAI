@@ -40,10 +40,21 @@ const PORTRAIT_PATHS := {
 	"CARD_DIVINER_S9": "res://assets/generated/runtime/portraits/seer_portrait.png"
 }
 
+static var _portrait_cache := {}
+
 static func portrait_for_card(card_id: String) -> Texture2D:
 	if not PORTRAIT_PATHS.has(card_id):
 		return null
-	return load_sheet(String(PORTRAIT_PATHS[card_id]))
+	if _portrait_cache.has(card_id):
+		return _portrait_cache[card_id]
+	# 绕过 CompressedTexture2D 在 CanvasLayer 上的渲染异常：直接 Image->ImageTexture
+	var path := String(PORTRAIT_PATHS[card_id])
+	var img := Image.load_from_file(path)
+	if img == null:
+		return null
+	var tex := ImageTexture.create_from_image(img)
+	_portrait_cache[card_id] = tex
+	return tex
 
 static func sheet_for_enemy(enemy_id: String) -> Texture2D:
 	if enemy_id.begins_with("madness_"):

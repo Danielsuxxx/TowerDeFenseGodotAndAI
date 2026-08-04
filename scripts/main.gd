@@ -111,6 +111,8 @@ static var _skip_boot_select := false
 func _boot_flow() -> void:
 	if OS.get_environment("CODEX_DEMO_BOARD") == "1":
 		return
+	if OS.get_environment("CODEX_SKIP_BOOT") == "1":
+		return
 	if _skip_boot_select:
 		_skip_boot_select = false
 		return
