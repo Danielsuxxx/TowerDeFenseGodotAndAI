@@ -1,0 +1,49 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 591.74 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 2060
+
+WARNING: Loaded resource as image file, this will not work on export: 'res://assets/generated/runtime/ui/title_art.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] configure (res://scripts/ui/title_layer.gd:23)
+       [1] _ready (res://scripts/main.gd:105)
+WARNING: Loaded resource as image file, this will not work on export: 'res://assets/generated/runtime/portraits/sailor_portrait.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] portrait_for_card (res://scripts/ui/unit_sprite_library.gd:52)
+       [1] _draw_card (res://scripts/ui/main_hud_renderer.gd:167)
+       [2] _draw_hand (res://scripts/ui/main_hud_renderer.gd:156)
+       [3] draw (res://scripts/ui/main_hud_renderer.gd:22)
+       [4] _draw (res://scripts/ui/hud_canvas.gd:23)
+WARNING: Loaded resource as image file, this will not work on export: 'res://assets/generated/runtime/portraits/spectator_portrait.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] portrait_for_card (res://scripts/ui/unit_sprite_library.gd:52)
+       [1] _draw_card (res://scripts/ui/main_hud_renderer.gd:167)
+       [2] _draw_hand (res://scripts/ui/main_hud_renderer.gd:156)
+       [3] draw (res://scripts/ui/main_hud_renderer.gd:22)
+       [4] _draw (res://scripts/ui/hud_canvas.gd:23)
+WARNING: Loaded resource as image file, this will not work on export: 'res://assets/generated/runtime/portraits/hunter_portrait.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] portrait_for_card (res://scripts/ui/unit_sprite_library.gd:52)
+       [1] _draw_card (res://scripts/ui/main_hud_renderer.gd:167)
+       [2] _draw_hand (res://scripts/ui/main_hud_renderer.gd:156)
+       [3] draw (res://scripts/ui/main_hud_renderer.gd:22)
+       [4] _draw (res://scripts/ui/hud_canvas.gd:23)
+WARNING: Loaded resource as image file, this will not work on export: 'res://assets/generated/runtime/portraits/arbiter_portrait.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] portrait_for_card (res://scripts/ui/unit_sprite_library.gd:52)
+       [1] _draw_card (res://scripts/ui/main_hud_renderer.gd:167)
+       [2] _draw_hand (res://scripts/ui/main_hud_renderer.gd:156)
+       [3] draw (res://scripts/ui/main_hud_renderer.gd:22)
+       [4] _draw (res://scripts/ui/hud_canvas.gd:23)
+WARNING: Loaded resource as image file, this will not work on export: 'res://assets/generated/runtime/portraits/seer_portrait.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] portrait_for_card (res://scripts/ui/unit_sprite_library.gd:52)
+       [1] _draw_card (res://scripts/ui/main_hud_renderer.gd:167)
+       [2] _draw_hand (res://scripts/ui/main_hud_renderer.gd:156)
+       [3] draw (res://scripts/ui/main_hud_renderer.gd:22)
+       [4] _draw (res://scripts/ui/hud_canvas.gd:23)
+RUNTIME_CAPTURE_PASS: C:/Users/Danielrjsu/Documents/Codex/2026-07-29/e-ai-mod-example-tmodloaderpack-gamegenagent-2/MyTowerDefense/work/runtime-captures/latest.png

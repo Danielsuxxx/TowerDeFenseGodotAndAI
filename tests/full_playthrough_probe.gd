@@ -54,8 +54,13 @@ func _player_prepare(main: Node) -> Dictionary:
 				main._remove_unit(slot_id)
 				main._spawn_madness_enemy(slot_id, result["unit"])
 		break
-	# 部署：按手牌顺序 × 格位优先级
-	for card in session.hand.duplicate():
+	# 部署：先按角色优先级排序手牌（阻挡水手 > 猎人 > 观众 > 仲裁 > 占卜），再按格位优先级
+	var sorted_hand: Array = session.hand.duplicate()
+	var order := {"CARD_SAILOR_S9": 0, "CARD_HUNTER_S9": 1, "CARD_MINDREADER_S9": 2, "CARD_JUDGE_S9": 3, "CARD_DIVINER_S9": 4}
+	sorted_hand.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return int(order.get(String(a["id"]), 9)) < int(order.get(String(b["id"]), 9))
+	)
+	for card in sorted_hand:
 		if session.current_spirit < session.DEPLOY_COST:
 			break
 		var placed := false

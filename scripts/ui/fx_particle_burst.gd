@@ -18,7 +18,7 @@ static func dot_texture() -> Texture2D:
 	_dot_texture = ImageTexture.create_from_image(img)
 	return _dot_texture
 
-static func _ramp(colors: Array[Color]) -> GradientTexture1D:
+static func _ramp(colors: Array) -> GradientTexture1D:
 	var gradient := Gradient.new()
 	gradient.offsets = PackedFloat32Array()
 	gradient.colors = PackedColorArray()

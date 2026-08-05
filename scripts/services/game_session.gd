@@ -232,8 +232,13 @@ func complete_wave() -> void:
 		return
 	current_spirit += WAVE_CLEAR_REWARD
 	total_earned += WAVE_CLEAR_REWARD
-	while hand.size() < CARD_DEFINITIONS.size():
-		hand.append(CARD_DEFINITIONS[hand.size()].duplicate(true))
+	# 按 id 补缺，不按索引——索引法会在用了前面的牌后造出重复牌（两个仲裁人）
+	var have := {}
+	for card in hand:
+		have[String(card["id"])] = true
+	for definition in CARD_DEFINITIONS:
+		if not have.has(String(definition["id"])):
+			hand.append(definition.duplicate(true))
 	phase = VICTORY if wave >= WAVE_DEFINITIONS.size() else WAVE_CLEAR
 	_log("Wave resolved.")
 
