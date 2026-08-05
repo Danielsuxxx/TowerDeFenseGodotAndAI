@@ -101,10 +101,23 @@ func _ready() -> void:
 	$MapSelect/MapSelectRenderer.map_chosen.connect(_on_map_chosen)
 	$Guide/GuideRenderer.configure(session, ui_font, slots)
 	$Guide/GuideRenderer.guide_finished.connect(_on_guide_finished)
+	$Title/TitleRenderer.configure(ui_font)
+	$Title/TitleRenderer.title_dismissed.connect(_on_title_dismissed)
 	queue_redraw()
 	_apply_demo_board_if_requested()
 	_boot_flow()
 	runtime_capture_service.request_startup_capture(self, get_viewport())
+	_auto_pick_map_if_requested()
+
+## 测试钩子：CODEX_AUTO_PICK_MAP=inner_harbor 时启动后自动走选关路径（真实渲染环境复现用）
+func _auto_pick_map_if_requested() -> void:
+	var pick := OS.get_environment("CODEX_AUTO_PICK_MAP").strip_edges()
+	if pick.is_empty():
+		return
+	await get_tree().create_timer(1.0).timeout
+	if not is_inside_tree():
+		return
+	_on_map_chosen(pick)
 
 static var _skip_boot_select := false
 
@@ -116,6 +129,9 @@ func _boot_flow() -> void:
 	if _skip_boot_select:
 		_skip_boot_select = false
 		return
+	$Title/TitleRenderer.open()
+
+func _on_title_dismissed() -> void:
 	if not SaveService.seen_guide():
 		$Guide/GuideRenderer.begin()
 	else:
@@ -125,6 +141,10 @@ func _on_guide_finished() -> void:
 	$MapSelect/MapSelectRenderer.open()
 
 func _on_map_chosen(map_id: String) -> void:
+	# 输入事件里直接 reload 有重入风险（旧场景节点还在输入回调栈上），统一延迟到帧末
+	_deferred_map_switch.call_deferred(map_id)
+
+func _deferred_map_switch(map_id: String) -> void:
 	_skip_boot_select = true
 	if map_id != BattlefieldLayout.active_map_id():
 		BattlefieldLayout.set_active_map(map_id)

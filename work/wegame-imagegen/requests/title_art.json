@@ -1,0 +1,10 @@
+{
+  "model": "gemini-3-pro-image-preview",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Epic title screen key art for an occult mystery tower defense game. A fog-drowned ancient harbor at night: grey-green mist swirling over dark water, weathered stone pier, dim brass lanterns, a distant lighthouse emitting an eerie cyan beam, a robed figure holding a lantern standing at the pier edge seen from behind, faint tarot-card occult symbolism in the mist, Lovecraftian Victorian atmosphere. Dark teal and brass color palette, painterly pixel-art illustration style, dramatic composition with the upper third darker and emptier for title text, wide 16:9 landscape, no text, no watermark, no border."
+    }
+  ],
+  "modalities": ["image", "text"]
+}

@@ -32,7 +32,17 @@ func _capture_async(host: Node, viewport: Viewport, absolute_path: String, delay
 	if host == null or viewport == null:
 		return ""
 	for _frame in range(max(2, delay_frames + 1)):
-		await host.get_tree().process_frame
+		# 场景重载（选关/重开）后旧协程会在死树上恢复，必须在每次 await 前后校验
+		if not is_instance_valid(host) or not host.is_inside_tree():
+			return ""
+		var tree := host.get_tree()
+		if tree == null:
+			return ""
+		await tree.process_frame
+	if not is_instance_valid(host) or not host.is_inside_tree():
+		return ""
+	if not is_instance_valid(viewport):
+		return ""
 	var image: Image = viewport.get_texture().get_image()
 	if image == null or image.get_width() <= 0 or image.get_height() <= 0:
 		push_warning("Runtime capture skipped: viewport image was empty.")
