@@ -140,6 +140,15 @@ func draw_slots_and_units(host: Node2D, slots: Array[Dictionary], slot_size: Vec
 			accent = spirit
 		elif is_hovered and not session.selected_card_id.is_empty():
 			accent = Color("#8fe2dc")
+		elif not session.selected_card_id.is_empty() and not occupied:
+			# 选中卡牌时：适配该角色表面偏好的空位亮起，不适配的压暗——引导站位
+			var card := session.selected_card()
+			if not card.is_empty():
+				var preferred := String(card.get("preferred_surface", "ground"))
+				if String(slot["surface"]) == preferred:
+					accent = Color("#69d9dc")
+				else:
+					accent = brass_dark.darkened(0.45)
 		host.draw_rect(rect, accent, false, 2.0)
 		host.draw_rect(rect.grow(-6), Color(0.07, 0.11, 0.14, 0.24))
 		token_renderer.draw_facing_arrow(host, rect, String(slot["facing"]), accent)

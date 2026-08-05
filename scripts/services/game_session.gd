@@ -118,8 +118,9 @@ func try_deploy(slot_id: String) -> Dictionary:
 	return {"success": true, "reason": "Deployment complete.", "unit": unit}
 
 func try_sell(slot_id: String) -> Dictionary:
-	if phase != PREPARE:
-		return _failure("Selling is only available in PREPARE.")
+	# 高品质塔防惯例（KR/粥游）：交战期也允许撤退回收，不再限备战期
+	if phase != PREPARE and phase != COMBAT:
+		return _failure("Selling is not available right now.")
 	if not slot_occupants.has(slot_id):
 		return _failure("No unit is assigned to that slot.")
 	var unit: Dictionary = slot_occupants[slot_id]

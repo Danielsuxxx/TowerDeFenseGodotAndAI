@@ -219,6 +219,16 @@ static func combat_pressure_text(pressure_label: String, alive: int) -> String:
 static func role_summary(card: Dictionary) -> String:
 	return String(card.get("role_text", ""))
 
+## 站位建议：近战/阻挡型宜低地前排，远程宜高地后排
+static func surface_hint(card: Dictionary) -> String:
+	var preferred := String(card.get("preferred_surface", "ground"))
+	if preferred == "highground":
+		return "宜放：高地（远程狙击）"
+	var role := String(card.get("combat_role", ""))
+	if role == "melee" or int(card.get("block_count", 0)) > 0:
+		return "宜放：低地（前排拦截）"
+	return "宜放：低地（近场压制）"
+
 static func pathway_label(card: Dictionary) -> String:
 	return String(card.get("pathway_label", card.get("pathway", "")))
 

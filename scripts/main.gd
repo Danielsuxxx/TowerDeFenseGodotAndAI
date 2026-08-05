@@ -14,6 +14,7 @@ const FormationOverlayRendererScript = preload("res://scripts/ui/formation_overl
 const BattlefieldLayout = preload("res://scripts/config/battlefield_layout.gd")
 const MainUiText = preload("res://scripts/ui/main_ui_text.gd")
 const CombatFxLayer = preload("res://scripts/ui/combat_fx_layer.gd")
+const FxParticleBurst = preload("res://scripts/ui/fx_particle_burst.gd")
 const SaveService = preload("res://scripts/services/save_service.gd")
 const HudLayout = preload("res://scripts/ui/hud_layout.gd")
 const UNIT_SCENE = preload("res://scenes/towers/transcendent_unit.tscn")
@@ -299,16 +300,22 @@ func _activate_action(action_id: String, promote_roll: float = -1.0) -> void:
 				_set_feedback(MainUiText.feedback_need_unit_for_promote(), warning)
 				return
 			var slot_id := session.selected_slot_id
+			var slot_pos := BattlefieldSlotGeometry.slot_center(slots, slot_id)
 			var before_unit: Dictionary = session.slot_occupants.get(slot_id, {}).duplicate(true)
 			var promotion := session.try_promote(slot_id, promote_roll)
 			if bool(promotion["success"]) and bool(promotion["madness"]):
 				_remove_unit(slot_id)
 				_spawn_madness_enemy(slot_id, promotion["unit"])
-				_add_combat_popup(BattlefieldSlotGeometry.slot_center(slots, slot_id) + Vector2(0, -36), MainUiText.promotion_popup(String(promotion["unit"]["name"])), warning, 1.1)
+				FxParticleBurst.madness($World/RuntimeProjectiles, slot_pos)
+				_add_combat_popup(slot_pos + Vector2(0, -36), MainUiText.promotion_popup(String(promotion["unit"]["name"])), warning, 1.1)
 				_set_feedback(MainUiText.madness_promotion_feedback(String(before_unit.get("name", "Unknown")), String(promotion["unit"].get("name", "Unknown")), int(round(float(promotion.get("rate", 0.0)) * 100.0))), warning)
 			elif bool(promotion["success"]):
 				_refresh_unit_visual(slot_id)
-				_add_combat_popup(BattlefieldSlotGeometry.slot_center(slots, slot_id) + Vector2(0, -36), MainUiText.promotion_popup(String(promotion["unit"]["name"])), Color("#d7e8a2"), 1.1)
+				FxParticleBurst.promote($World/RuntimeProjectiles, slot_pos, Color(promotion["unit"].get("color", "#e8d39b")))
+				var fx := CombatFxLayer.instance_for(self)
+				if fx != null:
+					fx.spawn_death_dissolve(slot_pos, Color("#e8d39b"))
+				_add_combat_popup(slot_pos + Vector2(0, -36), MainUiText.promotion_popup(String(promotion["unit"]["name"])), Color("#d7e8a2"), 1.1)
 				_set_feedback(MainUiText.promotion_feedback(String(before_unit.get("name", "Unknown")), String(promotion["unit"].get("name", "Unknown")), int(round(float(promotion.get("rate", 0.0)) * 100.0))), spirit)
 			elif not bool(promotion["success"]):
 				_set_feedback(String(promotion["reason"]), warning)
@@ -316,9 +323,13 @@ func _activate_action(action_id: String, promote_roll: float = -1.0) -> void:
 			if session.selected_slot_id.is_empty():
 				_set_feedback(MainUiText.feedback_need_unit_for_sell(), warning)
 				return
-			var sold := session.try_sell(session.selected_slot_id)
+			var sell_slot_id := session.selected_slot_id
+			var sell_pos := BattlefieldSlotGeometry.slot_center(slots, sell_slot_id)
+			var sold := session.try_sell(sell_slot_id)
 			if bool(sold["success"]):
-				_remove_unit(session.selected_slot_id)
+				_remove_unit(sell_slot_id)
+				FxParticleBurst.sell($World/RuntimeProjectiles, sell_pos)
+				_add_combat_popup(sell_pos + Vector2(0, -30), "回收 +%d 灵性" % int(sold.get("refund", 0)), spirit, 0.95)
 			_set_feedback(String(sold["reason"]), spirit if bool(sold["success"]) else warning)
 		"suppress":
 			if not _can_suppress_focused_madness():
@@ -446,6 +457,7 @@ func _on_enemy_defeated(enemy: TowerDefenseEnemy) -> void:
 	var fx := CombatFxLayer.instance_for(self)
 	if fx != null:
 		fx.spawn_death_dissolve(enemy_pos + Vector2(0, -14), enemy_tint.lightened(0.35))
+		FxParticleBurst.kill($World/RuntimeProjectiles, enemy_pos + Vector2(0, -14), enemy_tint.lightened(0.35))
 	if bool(result["clear_focus"]):
 		focused_enemy = null
 	_add_combat_popup(Vector2(result["popup_position"]), MainUiText.spirit_popup(int(result["reward"])), spirit, 0.95)
@@ -461,6 +473,7 @@ func _on_enemy_reached_anchor(enemy: TowerDefenseEnemy) -> void:
 	var fx := CombatFxLayer.instance_for(self)
 	if fx != null:
 		fx.spawn_anchor_hit(ANCHOR_POSITION)
+		FxParticleBurst.anchor_hit($World/RuntimeProjectiles, ANCHOR_POSITION)
 	if bool(result["clear_focus"]):
 		focused_enemy = null
 	_add_combat_popup(ANCHOR_POSITION + Vector2(0, -58), MainUiText.anchor_damage_popup(), warning, 1.1)

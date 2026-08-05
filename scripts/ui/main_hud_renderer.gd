@@ -40,10 +40,12 @@ func _draw_header(host: Node2D, session: GameSession, font: Font, brass: Color, 
 
 func _draw_actions(host: Node2D, session: GameSession, font: Font, brass: Color, spirit: Color, can_suppress: bool, suppress_cost: int) -> void:
 	var can_primary := session.phase in [GameSession.PREPARE, GameSession.WAVE_CLEAR, GameSession.VICTORY, GameSession.DEFEAT]
-	var can_manage := session.phase == GameSession.PREPARE and not session.selected_slot_id.is_empty()
+	var has_selection := not session.selected_slot_id.is_empty()
+	var can_promote := session.phase == GameSession.PREPARE and has_selection
+	var can_sell := session.phase in [GameSession.PREPARE, GameSession.COMBAT] and has_selection
 	_draw_action(host, font, brass, spirit, "primary", MainUiText.primary_action_label(session.phase), can_primary)
-	_draw_action(host, font, brass, spirit, "promote", MainUiText.action_label("promote"), can_manage)
-	_draw_action(host, font, brass, spirit, "sell", MainUiText.action_label("sell"), can_manage)
+	_draw_action(host, font, brass, spirit, "promote", MainUiText.action_label("promote"), can_promote)
+	_draw_action(host, font, brass, spirit, "sell", MainUiText.action_label("sell"), can_sell)
 	_draw_action(host, font, brass, spirit, "suppress", MainUiText.suppress_action_label(suppress_cost), can_suppress)
 	_draw_action(host, font, brass, spirit, "restart", MainUiText.action_label("restart"), true)
 
@@ -173,7 +175,7 @@ func _draw_card(host: Node2D, session: GameSession, font: Font, brass_dark: Colo
 	host.draw_string(font, rect.position + Vector2(73, 52), "%s | %s" % [MainUiText.pathway_label(card), MainUiText.sequence_label(card)], HORIZONTAL_ALIGNMENT_LEFT, 110, 13, Color("#9db3b2"))
 	host.draw_string(font, rect.position + Vector2(73, 71), "部署：%d 灵性" % int(card.get("deploy_cost", 30)), HORIZONTAL_ALIGNMENT_LEFT, 108, 13, spirit)
 	host.draw_string(font, rect.position + Vector2(10, 88), MainUiText.pathway_glyph(card), HORIZONTAL_ALIGNMENT_LEFT, 50, 11, Color("#b8cfcb"))
-	host.draw_string(font, rect.position + Vector2(73, 87), MainUiText.compact_hud_message(MainUiText.role_summary(card), 30), HORIZONTAL_ALIGNMENT_LEFT, 108, 10, Color("#90a8a8"))
+	host.draw_string(font, rect.position + Vector2(73, 87), MainUiText.surface_hint(card), HORIZONTAL_ALIGNMENT_LEFT, 112, 11, Color("#a8c8b8"))
 	if selected:
 		host.draw_string(font, rect.position + Vector2(10, 74), "已选中", HORIZONTAL_ALIGNMENT_LEFT, 56, 12, Color("#e4f4d0"))
 

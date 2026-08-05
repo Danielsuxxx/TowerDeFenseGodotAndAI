@@ -25,6 +25,12 @@ func _init() -> void:
 	assert(started.definitions.size() > 0)
 	var combat_deploy := session.try_deploy("SLOT-02")
 	assert(not combat_deploy.success)
+	# 交战期卖出：高品质塔防惯例允许撤退回收
+	var spirit_before_sell := session.current_spirit
+	var combat_sell := session.try_sell("SLOT-01")
+	assert(combat_sell.success)
+	assert(not session.slot_occupants.has("SLOT-01"))
+	assert(session.current_spirit > spirit_before_sell)
 	session.complete_wave()
 	assert(session.phase == GameSession.WAVE_CLEAR)
 	var advanced := session.acknowledge_wave_clear()
