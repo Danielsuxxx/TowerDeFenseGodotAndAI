@@ -1,6 +1,6 @@
 # Project Flatten Snapshot
 
-Generated at: 2026-08-05T06:36:06.264Z
+Generated at: 2026-08-05T06:37:50.446Z
 Project root: `C:\Users\Danielrjsu\Documents\Codex\2026-07-29\e-ai-mod-example-tmodloaderpack-gamegenagent-2\MyTowerDefense`
 
 ## Project Status
@@ -75,7 +75,7 @@ Project root: `C:\Users\Danielrjsu\Documents\Codex\2026-07-29\e-ai-mod-example-t
 ## Drift Signals
 
 - IR-only node declarations: none
-- Scene-only node declarations: `Guide`, `Guide/GuideRenderer`, `MapSelect`, `MapSelect/MapSelectRenderer`, `Title`, `Title/TitleRenderer`, `World/BoardDecorations`, `World/TileBoard`
+- Scene-only node declarations: none
 
 ## Architecture Boundaries
 

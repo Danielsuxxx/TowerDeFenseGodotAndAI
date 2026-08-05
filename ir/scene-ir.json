@@ -10,7 +10,10 @@
     "PLAN-014",
     "PLAN-016",
     "PLAN-017",
-    "PLAN-018"
+    "PLAN-018",
+    "PLAN-020",
+    "PLAN-021",
+    "PLAN-022"
   ],
   "engine": {
     "family": "Godot 4.x",
@@ -108,6 +111,71 @@
         "PLAN-003",
         "PLAN-014",
         "PLAN-018"
+      ]
+    },
+    {
+      "path": "World/TileBoard",
+      "type": "TileMapLayer",
+      "role": "terrain tile board painted from BattlefieldLayout authority with hash-picked atlas variants",
+      "source_refs": [
+        "PLAN-020",
+        "PLAN-021"
+      ]
+    },
+    {
+      "path": "World/BoardDecorations",
+      "type": "Node2D",
+      "role": "metadata-driven decorative placements and open-tile scatter (atlas-map placements + scatter contract)",
+      "source_refs": [
+        "PLAN-020"
+      ]
+    },
+    {
+      "path": "MapSelect",
+      "type": "CanvasLayer",
+      "role": "campaign map archive layer (layer=15) with stars and unlock states",
+      "source_refs": [
+        "PLAN-021"
+      ]
+    },
+    {
+      "path": "MapSelect/MapSelectRenderer",
+      "type": "Node2D",
+      "role": "map select renderer/input",
+      "source_refs": [
+        "PLAN-021"
+      ]
+    },
+    {
+      "path": "Guide",
+      "type": "CanvasLayer",
+      "role": "first-run guide layer (layer=20), polling-driven tutorial",
+      "source_refs": [
+        "PLAN-022"
+      ]
+    },
+    {
+      "path": "Guide/GuideRenderer",
+      "type": "Node2D",
+      "role": "guide renderer/input",
+      "source_refs": [
+        "PLAN-022"
+      ]
+    },
+    {
+      "path": "Title",
+      "type": "CanvasLayer",
+      "role": "title screen layer (layer=25) with generated key art",
+      "source_refs": [
+        "PLAN-022"
+      ]
+    },
+    {
+      "path": "Title/TitleRenderer",
+      "type": "Node2D",
+      "role": "title renderer/input",
+      "source_refs": [
+        "PLAN-022"
       ]
     }
   ],
