@@ -53,7 +53,8 @@ func tick_attack(delta: float, enemies: Array[Node], focused_target: TowerDefens
 		last_attack_target_local = to_local(target.global_position)
 		var fx := CombatFxLayer.instance_for(self)
 		if fx != null:
-			fx.spawn_bolt(global_position + Vector2(0, -18), target.global_position + Vector2(0, -12), Color(unit.get("color", "#69d9dc")))
+			fx.spawn_pathway_attack(String(unit.get("pathway", "")), global_position + Vector2(0, -18), target.global_position + Vector2(0, -12), Color(unit.get("color", "#69d9dc")))
+		target.hit_react()
 		queue_redraw()
 
 func _apply_blocking(enemies: Array[Node]) -> void:

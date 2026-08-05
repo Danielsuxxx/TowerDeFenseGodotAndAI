@@ -20,6 +20,12 @@ var tint: Color = Color("#9baeb2")
 var traits: Array[String] = []
 var damage_flash: float = 0.0
 var health_bar_timer: float = 0.0
+var hit_react_timer: float = 0.0
+
+func hit_react() -> void:
+	if settled:
+		return
+	hit_react_timer = 0.14
 var danger_scale: float = 1.0
 var slow_multiplier: float = 1.0
 var slow_timer: float = 0.0
@@ -97,6 +103,15 @@ func _process(delta: float) -> void:
 	if damage_flash > 0.0:
 		damage_flash = maxf(0.0, damage_flash - delta * 4.0)
 		queue_redraw()
+	if hit_react_timer > 0.0:
+		hit_react_timer = maxf(0.0, hit_react_timer - delta)
+		# 受击顿挫：先压扁再回弹
+		var t := 1.0 - hit_react_timer / 0.14
+		var squash := 1.0 - 0.22 * sin(t * PI)
+		scale = Vector2(2.0 - squash, squash) * 0.5 + Vector2(0.5, 0.5)
+		queue_redraw()
+		if hit_react_timer <= 0.0:
+			scale = Vector2.ONE
 	if health_bar_timer > 0.0:
 		health_bar_timer = maxf(0.0, health_bar_timer - delta)
 		queue_redraw()
