@@ -38,7 +38,7 @@ var feedback := ""
 var feedback_color := Color("#9dd7d1")
 var feedback_age := 0.0
 var hover_slot_id := ""
-var ui_font: FontFile = FontFile.new()
+var ui_font: FontFile = preload("res://assets/ui/fonts/NotoSansSC-wght.ttf")
 var map_background: Texture2D = null
 var units_by_slot: Dictionary = {}
 var show_calibration := false
@@ -87,8 +87,6 @@ func _ready() -> void:
 	INGRESS_POINTS = BattlefieldLayout.INGRESS_POINTS
 	APPROACH_NODES = BattlefieldLayout.APPROACH_NODES
 	RITUAL_NODES = BattlefieldLayout.RITUAL_NODES
-	var font_error := ui_font.load_dynamic_font("res://assets/ui/fonts/NotoSansSC-wght.ttf")
-	assert(font_error == OK)
 	session = GameSessionScript.new()
 	combat_state = CombatStateScript.new()
 	combat_state.reset_all(ENEMY_ROUTES.size())

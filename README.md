@@ -6,9 +6,13 @@
 
 ![部署阶段实机画面](docs/readme/01-deployment.png)
 
+[🎮 在浏览器中直接游玩](https://danielsuxxx.github.io/TowerDeFenseGodotAndAI/) · [▶ 观看 2 分钟完整实机录屏](docs/media/gameplay-demo-2026-08-24.mp4)
+
 ## 游戏演示
 
-[▶ 观看 2 分钟完整实机录屏](docs/media/gameplay-demo-2026-08-24.mp4)
+网页版由 Godot 导出为 WebAssembly，玩家无需安装 Godot：
+
+[立即开始网页试玩](https://danielsuxxx.github.io/TowerDeFenseGodotAndAI/)
 
 > 演示视频使用 Git LFS 存储。在 GitHub 页面可以直接打开；克隆后如只看到 LFS 指针，请执行 `git lfs pull`。
 
@@ -40,9 +44,9 @@
 
 ### 普通玩家
 
-**当前仓库只提供 Godot 项目源码，尚未提供可直接双击启动的 Windows 发行包。** 因此，没有安装 Godot 的用户暂时不能直接运行这份源码。
+[打开网页版](https://danielsuxxx.github.io/TowerDeFenseGodotAndAI/) 即可游玩，无需安装 Godot。建议使用较新的 Chrome、Edge 或 Firefox，并在第一次加载完成后点击游戏画面以启用键盘与音频。
 
-后续可以将导出的 `.exe` 与 `.pck` 发布到 **GitHub Releases**。届时普通玩家只需下载解压，无需安装 Godot。发行包不建议直接放进源码仓库的 `main` 分支。
+仓库目前尚未提供 Windows 发行包；如果需要离线双击运行，后续可在 GitHub Releases 增加 `.exe` 与 `.pck` 压缩包。
 
 ### 从源码运行
 
@@ -128,7 +132,8 @@ node gamegen-kit/tools/validate-ir.mjs --kit-root gamegen-kit --ir-dir ir
 ## 当前局限
 
 - 这仍是可玩原型，内容量、BOSS 机制和后期序列技能深度尚未达到完整游戏标准；
-- 当前没有 GitHub Releases 免安装发行包；
+- 网页版需要支持 WebAssembly 与 WebGL 2.0 的现代浏览器，首次访问需要下载游戏资源；
+- 当前没有 GitHub Releases 的 Windows 离线发行包；
 - 自动测试能验证规则与流程，但不能取代真人对手感、可读性和难度的判断；
 - 生成式美术的最终发行授权状态仍需在正式发布前完成审核。
 

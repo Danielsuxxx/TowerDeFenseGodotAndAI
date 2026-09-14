@@ -2,6 +2,7 @@
 .godot/
 /android/
 /builds/
+/docs/readme/*.import
 
 # Mono / C# specific ignores
 .mono/
