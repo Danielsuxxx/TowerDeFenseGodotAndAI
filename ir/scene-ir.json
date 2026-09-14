@@ -354,10 +354,10 @@
       ]
     },
     {
-      "asset_id": "ASSET-UI-FONT-SIMHEI-DEV",
+      "asset_id": "ASSET-UI-FONT-NOTO-SANS-CJK-SC",
       "consumer": "HudRenderer draw_string calls in scripts/main.gd",
       "source_refs": [
-        "PLAN-014"
+        "PLAN-015"
       ]
     },
     {

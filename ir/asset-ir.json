@@ -111,35 +111,6 @@
       "fillback_binding": null
     },
     {
-      "id": "ASSET-UI-FONT-SIMHEI-DEV",
-      "source_refs": [
-        "PLAN-014"
-      ],
-      "type": "ui",
-      "role": "Development-only Chinese UI font kept only for temporary readability checks.",
-      "dimensions": {
-        "width": 1,
-        "height": 1
-      },
-      "transparent_background": true,
-      "states": [
-        "regular"
-      ],
-      "layer": "ui_text",
-      "style_revision": "occult-card-illustration-r1",
-      "generation_status": "needs_review",
-      "expected_path": "res://assets/ui/fonts/simhei-dev.ttf",
-      "dependencies": [],
-      "provenance": {
-        "origin": "local Windows font installation: C:\\Windows\\Fonts\\simhei.ttf; copied for development validation",
-        "license_status": "UNRESOLVED: must not be assumed redistributable for a final build",
-        "brief_path": null
-      },
-      "requested_by_task": null,
-      "replaces_placeholder": null,
-      "fillback_binding": null
-    },
-    {
       "id": "ASSET-SAMPLE-FOG-ZOMBIE",
       "source_refs": [
         "PLAN-003",
@@ -266,7 +237,7 @@
         "brief_path": null
       },
       "requested_by_task": "PLAN-015",
-      "replaces_placeholder": "ASSET-UI-FONT-SIMHEI-DEV",
+      "replaces_placeholder": null,
       "fillback_binding": "BIND-UI-FONT"
     },
     {

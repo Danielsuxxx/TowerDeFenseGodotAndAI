@@ -2,6 +2,8 @@
 
 一款由 AI 协作制作的 **Godot 4 中文 2D 策略塔防游戏**。
 
+代码以 [MIT License](LICENSE) 开源；字体、音频与生成式视觉素材采用各自独立条款，详见 [LICENSES.md](LICENSES.md)。
+
 在雾港与回廊间部署五条途径的超凡者，守住锚点，并在灵性、站位、升序列和失控风险之间做出选择。这也是一个可审计的 AI 游戏开发实验：从策划映射、游戏代码、生成式美术到自动化通关测试，整条开发链路都保留在仓库中。
 
 ![部署阶段实机画面](docs/readme/01-deployment.png)
@@ -139,4 +141,9 @@ node gamegen-kit/tools/validate-ir.mjs --kit-root gamegen-kit --ir-dir ir
 
 ## License
 
-本仓库目前未附带开源许可证。除非仓库所有者另行声明，否则默认保留全部权利。
+- 项目代码、配置、自动化、测试与文本说明：**MIT License**；
+- 项目自制合成音频：**CC BY 4.0**；
+- Noto Sans 字体：**SIL Open Font License 1.1**；
+- 生成式视觉素材及包含这些素材的截图、录屏暂不包含在上述开放许可中，等待来源与再分发权复核。
+
+完整范围、署名方式和第三方权利声明见 [LICENSES.md](LICENSES.md)。本项目为独立原型，不主张与任何第三方作品、作者或发行方存在关联或背书关系。

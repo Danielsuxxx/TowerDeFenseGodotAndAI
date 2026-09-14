@@ -19,6 +19,8 @@
 ## 中文字体验证
 
 - 开发期复制并绑定 `assets/ui/fonts/simhei-dev.ttf` 到 HUD 绘制。
+
+> 2026-09-14 许可清理：该开发占位字体因缺少明确再分发授权已从仓库移除；当前运行时统一使用附带 SIL OFL 1.1 的 `assets/ui/fonts/NotoSansSC-wght.ttf`。
 - `logs/slice-01-chinese-font-check.png` 显示标题、灵性、卡牌、提示与锚点中文可读。
 - 字体来自本机 Windows 安装，仅用于开发验证；最终发行前仍需确认授权或替换为可发行字体。
 
