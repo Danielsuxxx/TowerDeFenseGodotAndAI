@@ -1,0 +1,165 @@
+{
+  "schema_version": "audio-manifest.r1",
+  "source_refs": [
+    "PLAN-022",
+    "CHANGE-2026-039"
+  ],
+  "provenance": {
+    "origin": "project-authored deterministic waveform synthesis",
+    "third_party_samples": false,
+    "redistribution": "project-owned; no external recording or composition embedded",
+    "generator": "res://work/audio/generate_audio_assets.py",
+    "seed": 20260823
+  },
+  "mix_policy": {
+    "buses": [
+      "Master",
+      "Music",
+      "SFX"
+    ],
+    "sfx_voice_limit": 8,
+    "global_attack_min_interval_ms": 65
+  },
+  "assets": [
+    {
+      "id": "occult_battle_loop_r1",
+      "path": "res://assets/audio/music/occult_battle_loop_r1.wav",
+      "category": "music",
+      "duration_seconds": 32.0,
+      "sample_rate": 22050,
+      "channels": 2,
+      "loop": true,
+      "sha256": "eae94021f0e32bdefaa5ee3ecc1dd6005d3a082e2a4961e439645afdd1f215e6"
+    },
+    {
+      "id": "ui_click",
+      "path": "res://assets/audio/sfx/ui_click.wav",
+      "category": "ui",
+      "duration_seconds": 0.12,
+      "sample_rate": 22050,
+      "channels": 1,
+      "loop": false,
+      "sha256": "c7621ccafaf75b73b84cca9d58b04c7acdea4056433641d1cdfb4eaf907c8ae9"
+    },
+    {
+      "id": "deploy",
+      "path": "res://assets/audio/sfx/deploy.wav",
+      "category": "gameplay",
+      "duration_seconds": 0.52,
+      "sample_rate": 22050,
+      "channels": 1,
+      "loop": false,
+      "sha256": "233ccc09fb9792ab61298fa2c9dc047fbbb13244010d8dc8952ee048c9009c42"
+    },
+    {
+      "id": "wave_start",
+      "path": "res://assets/audio/sfx/wave_start.wav",
+      "category": "gameplay",
+      "duration_seconds": 1.1,
+      "sample_rate": 22050,
+      "channels": 1,
+      "loop": false,
+      "sha256": "d05f55398809d9690fd98449ccff5fcf92c46dd5b691743288be5750c9a02884"
+    },
+    {
+      "id": "promote",
+      "path": "res://assets/audio/sfx/promote.wav",
+      "category": "sequence",
+      "duration_seconds": 1.35,
+      "sample_rate": 22050,
+      "channels": 1,
+      "loop": false,
+      "sha256": "6c99f65d6bec56f9455dc3290bff183a779d79ecfe5224c4966009d6d890d31b"
+    },
+    {
+      "id": "madness",
+      "path": "res://assets/audio/sfx/madness.wav",
+      "category": "sequence",
+      "duration_seconds": 1.25,
+      "sample_rate": 22050,
+      "channels": 1,
+      "loop": false,
+      "sha256": "e2eb2ae5a1fa3670192103194eaf61862671faacf7a05fec405d906fbcfe7253"
+    },
+    {
+      "id": "suppress",
+      "path": "res://assets/audio/sfx/suppress.wav",
+      "category": "sequence",
+      "duration_seconds": 0.9,
+      "sample_rate": 22050,
+      "channels": 1,
+      "loop": false,
+      "sha256": "0ae38b70ac5c8fba76e3d849cdb0d7f90cdd57f103cbed94979f541617e70e96"
+    },
+    {
+      "id": "victory",
+      "path": "res://assets/audio/sfx/victory.wav",
+      "category": "result",
+      "duration_seconds": 2.2,
+      "sample_rate": 22050,
+      "channels": 1,
+      "loop": false,
+      "sha256": "518057e1d95bb96f763df326b8c42ed1ee803f1ba687ef77ff2387521e85e793"
+    },
+    {
+      "id": "defeat",
+      "path": "res://assets/audio/sfx/defeat.wav",
+      "category": "result",
+      "duration_seconds": 2.2,
+      "sample_rate": 22050,
+      "channels": 1,
+      "loop": false,
+      "sha256": "3ddbf36732b84138935263278b2dec8771037206e7449369149efa596c217a0d"
+    },
+    {
+      "id": "attack_tyrant",
+      "path": "res://assets/audio/sfx/attack_tyrant.wav",
+      "category": "attack",
+      "duration_seconds": 0.34,
+      "sample_rate": 22050,
+      "channels": 1,
+      "loop": false,
+      "sha256": "ff93e872bc595140ec042798b0a43b362f9754eeecaba32c94b51155082264fa"
+    },
+    {
+      "id": "attack_visionary",
+      "path": "res://assets/audio/sfx/attack_visionary.wav",
+      "category": "attack",
+      "duration_seconds": 0.32,
+      "sample_rate": 22050,
+      "channels": 1,
+      "loop": false,
+      "sha256": "af7c0903c7928b9b107599a06630c0120fef21002e57bddb633e123cba99f6c5"
+    },
+    {
+      "id": "attack_red_priest",
+      "path": "res://assets/audio/sfx/attack_red_priest.wav",
+      "category": "attack",
+      "duration_seconds": 0.36,
+      "sample_rate": 22050,
+      "channels": 1,
+      "loop": false,
+      "sha256": "f3cc61c958599fab76f2e65ddb29018a757eec8d4ad060ee12d3cca69c183581"
+    },
+    {
+      "id": "attack_justiciar",
+      "path": "res://assets/audio/sfx/attack_justiciar.wav",
+      "category": "attack",
+      "duration_seconds": 0.38,
+      "sample_rate": 22050,
+      "channels": 1,
+      "loop": false,
+      "sha256": "5ed033b34b31565bd64d277529a4be526c32f05481f47716c7dd9e5e8dff5738"
+    },
+    {
+      "id": "attack_fool",
+      "path": "res://assets/audio/sfx/attack_fool.wav",
+      "category": "attack",
+      "duration_seconds": 0.4,
+      "sample_rate": 22050,
+      "channels": 1,
+      "loop": false,
+      "sha256": "a6f6f9712a536bb5f5fca2f6ded3a11190a7d6196a5bf0f33da52e235c4aec10"
+    }
+  ]
+}

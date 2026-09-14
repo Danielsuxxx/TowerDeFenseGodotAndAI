@@ -1,0 +1,45 @@
+{
+  "id": "CHANGE-2026-032",
+  "status": "verified",
+  "scope": "Improve battlefield visual hierarchy without changing combat rules: separate crowded enemy silhouettes, sort actors by foot position, reduce persistent slot and route-arrow contrast, integrate ingress portal art without opaque black cells, and remove duplicated selection text from the right HUD.",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-013", "PLAN-016", "PLAN-021"],
+  "authoritative_modules": [
+    "res://scripts/entities/enemy.gd",
+    "res://scripts/entities/transcendent_unit.gd",
+    "res://scripts/services/combat_runtime_coordinator.gd",
+    "res://scripts/ui/battlefield_renderer.gd",
+    "res://scripts/ui/battlefield_token_renderer.gd",
+    "res://scripts/ui/board_decorations.gd",
+    "res://scripts/ui/main_hud_renderer.gd",
+    "res://scripts/main.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change combat damage, attack speed, range, wave composition, routes, deployment rules, economy, promotion risk, or anchor health.",
+    "Do not move logical actor positions or change target selection, blocking, hit-testing, or path progression.",
+    "Do not replace accepted character identities or mark generated art as release-licensed.",
+    "Do not make empty deployment slots or route guidance unreadable while a card is selected."
+  ],
+  "acceptance": [
+    "Enemies spawned on the same route receive small deterministic visual-only offsets while preserving their logical route position.",
+    "Units and enemies use foot-position depth sorting, and combat effects remain above actors.",
+    "Empty slot frames and route arrows recede during combat and become clear when deployment interaction needs them.",
+    "Ingress portals have no opaque black rectangular background at runtime.",
+    "The right HUD does not repeat the same selected-unit sentence in adjacent panels.",
+    "Focused visual probes and deterministic full-playthrough regression pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260823,
+    "probe_scripts": [
+      "res://tests/battlefield_visual_hierarchy_probe.gd",
+      "res://tests/ui_layout_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/blocking_probe.gd",
+      "res://tests/role_identity_probe.gd",
+      "res://tests/smoke.gd",
+      "res://tests/full_playthrough_probe.gd"
+    ]
+  }
+}

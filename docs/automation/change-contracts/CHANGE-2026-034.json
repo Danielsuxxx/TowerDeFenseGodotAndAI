@@ -1,0 +1,39 @@
+{
+  "id": "CHANGE-2026-034",
+  "status": "implemented",
+  "scope": "Create and evaluate one non-destructive diagonal-animation sample sheet for the Sailor character before expanding the production atlas contract to all five pathways.",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-013", "PLAN-016", "PLAN-021"],
+  "authoritative_modules": [
+    "res://assets/generated/runtime/units/sailor_battlefield_sheet.png",
+    "res://assets/generated/review/units/sailor_diagonal_sample_v1.png",
+    "res://assets/generated/review/units/sailor_diagonal_sample_v1.meta.json"
+  ],
+  "forbidden_changes": [
+    "Do not overwrite or alter the accepted four-direction Sailor runtime sheet.",
+    "Do not bind the sample into gameplay unless identity, transparency, grid regularity, and direction readability pass review.",
+    "Do not propagate the sample to the other four characters in this change.",
+    "Do not mark generated art as final-approved or release-licensed."
+  ],
+  "acceptance": [
+    "The sample preserves the Sailor's blue hair, teal long coat, brown trousers, boots, harpoon weapon, body proportions, and pixel-art rendering language.",
+    "The sheet presents four distinct diagonal headings: down-right, down-left, up-left, and up-right.",
+    "Each heading contains eight consistently aligned frames with readable idle, anticipation, release, and recovery silhouettes.",
+    "The output has a genuinely transparent background, no text, no grid lines, no watermark, and no unrelated props.",
+    "Metadata records prompt, reference source, intended grid, review status, consumer policy, and unresolved release license."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260823,
+    "probe_scripts": [
+      "res://tests/sailor_diagonal_sample_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/asset_loading_probe.gd",
+      "res://tests/unit_direction_visual_probe.gd",
+      "res://tests/combat_motion_timing_probe.gd",
+      "res://tests/smoke.gd"
+    ]
+  },
+  "review_result": "The complete 32-frame v1 sample passes import, alpha, grid, direction, identity-invariant, and regression checks but remains review-only because its attack silhouette is too subtle. Two action-emphasis iterations improved the pose design but repeatedly omitted column 6, so they were rejected and runtime binding remains false."
+}

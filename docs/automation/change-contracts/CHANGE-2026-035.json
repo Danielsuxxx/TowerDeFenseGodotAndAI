@@ -1,0 +1,46 @@
+{
+  "id": "CHANGE-2026-035",
+  "status": "implemented",
+  "scope": "Create and integrate five identity-consistent eight-direction battlefield character atlases using generated four-stage pose masters plus deterministic 8x8 assembly, with per-character fallback to the accepted four-direction sheets.",
+  "risk_level": "high",
+  "source_refs": ["PLAN-013", "PLAN-016", "PLAN-021", "CHANGE-2026-033", "CHANGE-2026-034"],
+  "authoritative_modules": [
+    "res://scripts/ui/unit_sprite_library.gd",
+    "res://scripts/entities/transcendent_unit.gd",
+    "res://assets/generated/runtime/units_8dir/",
+    "res://assets/generated/review/units_8dir/",
+    "res://work/imagegen/assemble_unit_8dir_atlases.py",
+    "res://tests/unit_8dir_atlas_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not overwrite or alter the accepted four-direction runtime sheets.",
+    "Do not change combat values, targeting, blocking, routes, waves, economy, promotion, suppression, or anchor health.",
+    "Do not bind a character's new atlas unless all 64 frames, alpha margins, identity invariants, direction order, and action-stage order pass.",
+    "Do not mark generated art as release-licensed or final-approved."
+  ],
+  "acceptance": [
+    "Each of the five characters has one coherent 8-direction identity across right, down-right, down, down-left, left, up-left, up, and up-right.",
+    "Each direction exposes eight runtime columns derived from idle, anticipation, release, and recovery key poses without empty cells or cross-cell contamination.",
+    "Anticipation and release have materially different silhouettes at gameplay scale, while feet remain aligned and character scale remains stable.",
+    "All new atlases are 768x768 RGBA resources with 96px cells, genuine transparent margins, metadata, source hashes, and unresolved license state.",
+    "UnitSpriteLibrary selects exact authored rows for eight sectors and falls back to the accepted four-direction atlas if an 8-direction resource is unavailable.",
+    "Asset, direction, combat-motion, smoke, full-playthrough, and runtime screenshot probes pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260823,
+    "probe_scripts": [
+      "res://tests/unit_8dir_atlas_probe.gd",
+      "res://tests/unit_direction_visual_probe.gd",
+      "res://tests/combat_motion_timing_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/asset_loading_probe.gd",
+      "res://tests/sprite_atlas_integrity_probe.gd",
+      "res://tests/smoke.gd",
+      "res://tests/full_playthrough_probe.gd",
+      "res://tests/runtime_capture_probe.gd"
+    ]
+  },
+  "review_result": "Five authored 8-direction atlases are integrated with legacy fallback. All 320 frames, alpha margins, sector rows, action-stage differences, asset imports, direction logic, combat timing, smoke, deterministic four-wave victory, and rendered demo-board capture pass. The aggregate harness remains blocked before its probe phase by three pre-existing boundary debts: game_session.gd 324/320 lines, main.gd 705/640 lines, and main_input_router.gd importing res://scripts/ui/."
+}

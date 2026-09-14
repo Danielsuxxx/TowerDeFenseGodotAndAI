@@ -153,6 +153,15 @@
                                             ],
                             "action":  "focus a spawned madness enemy and suppress it during combat in headless runtime",
                             "expected":  "Exactly 20 spirit is spent, the madness enemy is removed without reward payout, and combat can continue toward settlement."
+                        },
+                        {
+                            "id":  "TEST-NORMAL-FULL-FRAME-PRESENTATION",
+                            "source_refs":  [
+                                                "PLAN-021",
+                                                "PLAN-023"
+                                            ],
+                            "action":  "capture one complete 1280x720 PREPARE frame and one complete 1280x720 COMBAT frame from the same approved map and inspect them as whole-screen compositions",
+                            "expected":  "Both frames keep the battlefield unobscured, establish entrance-to-anchor hierarchy, preserve readable units and critical HUD values, and avoid improving one local element by increasing full-screen clutter."
                         }
                     ],
     "edge_cases":  [
@@ -271,7 +280,8 @@
                         "GameSession event log",
                         "Runtime container child counts",
                         "Phase-specific on-screen action controls, selected card/unit information and combat focus state",
-                        "Wave total/spawned/defeated/leaked/suppressed/alive counters, floating combat text, and last-wave summary."
+                        "Wave total/spawned/defeated/leaked/suppressed/alive counters, floating combat text, and last-wave summary.",
+                        "Paired full-frame 1280x720 PREPARE and COMBAT screenshots reviewed for hierarchy, occlusion, unit readability, and visual consistency."
                     ],
     "evidence_required":  [
                               "IR validation log",

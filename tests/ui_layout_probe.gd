@@ -28,6 +28,13 @@ func _init() -> void:
 		if MainInputRouter.card_rect(index) != HudLayout.card_rect(index):
 			_fail("UI_LAYOUT_FAIL: card rect drifted at index %d." % index)
 			return
+		var card_rect := HudLayout.card_rect(index)
+		if not HudLayout.hand_rect().encloses(card_rect):
+			_fail("UI_LAYOUT_FAIL: card %d escapes the hand panel: %s." % [index, card_rect])
+			return
+		if not Rect2(Vector2.ZERO, BattlefieldLayout.VIEW_SIZE).encloses(card_rect):
+			_fail("UI_LAYOUT_FAIL: card %d escapes the viewport: %s." % [index, card_rect])
+			return
 
 	var board := BattlefieldLayout.board_rect()
 	# 所有 HUD 区域都必须避开棋盘本体——瓦片层是世界节点，压不住也不该压。

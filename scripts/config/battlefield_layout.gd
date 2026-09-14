@@ -11,7 +11,7 @@ const TILE_SIZE := Vector2(96, 96)
 const GRID_COLUMNS := 8
 const GRID_ROWS := 5
 const SLOT_SIZE := Vector2(78, 78)
-const CARD_SIZE := Vector2(190, 96)
+const CARD_SIZE := Vector2(190, 68)
 const SPAWN_INTERVAL := 0.8
 const WAVE_START_DELAY := 0.9
 

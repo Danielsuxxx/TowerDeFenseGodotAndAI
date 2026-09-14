@@ -8,6 +8,7 @@ var runtime_enemies: Node
 var on_damaged: Callable
 var on_defeated: Callable
 var on_reached_anchor: Callable
+var spawn_serial: int = 0
 
 var enemy_definitions := {
 	"fog_zombie": {"id": "fog_zombie", "max_health": 52.0, "move_speed": 44.0, "reward": 5, "color": Color("#9baeb2"), "traits": ["swarm"]},
@@ -38,6 +39,7 @@ func configure_runtime(context_routes: Array, context_runtime_enemies: Node, con
 	on_damaged = context_on_damaged
 	on_defeated = context_on_defeated
 	on_reached_anchor = context_on_reached_anchor
+	spawn_serial = 0
 
 func spawn_enemy(request: Dictionary, target_runtime_enemies: Node = runtime_enemies) -> Dictionary:
 	var route_index: int = int(request["route"])
@@ -45,8 +47,11 @@ func spawn_enemy(request: Dictionary, target_runtime_enemies: Node = runtime_ene
 	enemy.configure(enemy_definitions[String(request["id"])], routes[route_index], {
 		"label": String(request.get("pressure_label", "")),
 		"kind": String(request.get("pressure_kind", "")),
-		"tint": request.get("pressure_tint", Color.TRANSPARENT)
+		"tint": request.get("pressure_tint", Color.TRANSPARENT),
+		"visual_index": spawn_serial,
+		"route_index": route_index
 	})
+	spawn_serial += 1
 	enemy.damaged.connect(on_damaged)
 	enemy.defeated.connect(on_defeated)
 	enemy.reached_anchor.connect(on_reached_anchor)
@@ -80,7 +85,11 @@ func spawn_madness_enemy(slot_center: Vector2, closest_slot: Vector2, anchor_pos
 		anchor_position
 	]
 	var enemy: TowerDefenseEnemy = ENEMY_SCENE.instantiate()
-	enemy.configure(definition, direct_route)
+	enemy.configure(definition, direct_route, {
+		"visual_index": spawn_serial,
+		"route_index": -1
+	})
+	spawn_serial += 1
 	enemy.damaged.connect(on_damaged)
 	enemy.defeated.connect(on_defeated)
 	enemy.reached_anchor.connect(on_reached_anchor)

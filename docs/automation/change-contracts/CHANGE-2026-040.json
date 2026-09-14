@@ -1,0 +1,43 @@
+{
+  "id": "CHANGE-2026-040",
+  "status": "draft",
+  "scope": "Improve whole-frame battlefield presentation for demo recording by reducing persistent board and HUD noise, integrating ingress and anchor focal cues, and validating paired PREPARE and COMBAT captures.",
+  "risk_level": "medium",
+  "source_refs": [
+    "PLAN-021",
+    "PLAN-023"
+  ],
+  "authoritative_modules": [
+    "res://scripts/ui/battlefield_renderer.gd",
+    "res://scripts/ui/main_hud_renderer.gd",
+    "res://scripts/config/hud_geometry.gd",
+    "res://tests/full_frame_presentation_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change routes, grid geometry, slots, unit or enemy stats, waves, economy, promotion, madness, suppression, combat resolution, or input semantics.",
+    "Do not add new generated art, change asset bindings, or modify gamegen-kit.",
+    "Do not hide anchor integrity, wave state, spirit, actionable controls, or selected-card state.",
+    "Do not accept a local visual improvement if it creates overlap, clipped text, weaker enemy readability, or more persistent whole-screen noise."
+  ],
+  "acceptance": [
+    "A complete 1280x720 PREPARE capture establishes a clear visual sequence from ingress to tactical board to anchor while keeping all actionable HUD controls readable.",
+    "A complete 1280x720 COMBAT capture keeps individual friend and enemy silhouettes readable, reserves the strongest contrast for combat events and anchor danger, and contains no HUD-over-gameplay overlap.",
+    "Persistent route, deploy, and detail markings become contextual rather than equally prominent in every phase.",
+    "Deterministic gameplay results and input geometry remain unchanged."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260824,
+    "probe_scripts": [
+      "res://tests/full_frame_presentation_probe.gd",
+      "res://tests/ui_layout_probe.gd",
+      "res://tests/battlefield_visual_hierarchy_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/input_routing_probe.gd",
+      "res://tests/smoke.gd",
+      "res://tests/full_playthrough_probe.gd",
+      "res://tests/runtime_capture_probe.gd"
+    ]
+  }
+}

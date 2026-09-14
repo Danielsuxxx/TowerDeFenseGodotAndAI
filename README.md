@@ -1,6 +1,6 @@
-# GameGenDevKit
+# 失控序列：诡秘塔防
 
-面向 AI 协作开发的 **Godot 4 塔防工程脚手架与参考实现**。
+一款由 AI 协作制作的 **Godot 4 中文 2D 策略塔防游戏**，也是一个可审计的 AI 游戏开发实验项目。
 
 本仓库同时包含两部分：
 
@@ -11,6 +11,12 @@
 
 ![标题画面](docs/dev-log/images/10-title-screen.png)
 
+## 演示视频
+
+[▶ 观看 2 分钟游戏录屏](docs/media/gameplay-demo-2026-08-24.mp4)
+
+> 视频使用 Git LFS 存储。克隆仓库后如只看到指针文件，请先安装 Git LFS，然后执行 `git lfs pull`。
+
 ## 当前可玩内容
 
 - 1280×720 的 Godot 4.7.1 项目；
@@ -20,7 +26,9 @@
 - 部署、集火、升序列、失控、镇压、卖出和灵性经济；
 - 路线、部署位、禁行区、锚点与 HUD 分层；
 - AI 生成角色、敌人、标题原画和地形图集；
-- 途径专属攻击表现、升序列/失控/击杀/卖出粒子反馈；
+- 五名角色的八方向动作图集，以及分途径的攻击、命中和恢复节奏；
+- 途径专属攻击特效，以及升序列/失控/击杀/卖出反馈；
+- 32 秒可循环战斗音乐、13 类玩法音效与独立 Music/SFX 混音总线；
 - headless 运行探针覆盖部署、阻挡、波次、胜负、UI、路径与完整通关。
 
 ![备战画面](docs/dev-log/images/08-v2-prepare.png)
@@ -93,8 +101,9 @@ traceability.json 回溯
 ## 快速开始
 
 ```bash
-git clone https://github.com/Danielsuxxx/GameGenDevKit.git
-cd GameGenDevKit
+git lfs install
+git clone https://github.com/Danielsuxxx/TowerDeFenseGodotAndAI.git
+cd TowerDeFenseGodotAndAI
 ```
 
 使用 Godot 编辑器打开根目录的 `project.godot`，或通过命令行运行：

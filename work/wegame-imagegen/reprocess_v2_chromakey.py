@@ -7,7 +7,8 @@ from PIL import Image
 
 SRC_DIR = Path("work/wegame-imagegen/raw_v2")
 CELL_OUT = 96
-GRID = (8, 4)
+OUTPUT_GRID = (8, 4)
+SOURCE_CELL_INSET = 10
 
 # 品红判定：R 高、B 高、G 低
 def is_magenta(r, g, b) -> bool:
@@ -72,7 +73,51 @@ def process_frame(frame: Image.Image) -> Image.Image:
                 continue
             if p[0] > 140 and p[2] > 140 and (p[0] - p[1]) > 60 and (p[2] - p[1]) > 60:
                 px[x, y] = (0, 0, 0, 0)
+    _erase_edge_touching_components(rgba)
     return _keep_main_components(rgba)
+
+
+def _erase_edge_touching_components(rgba: Image.Image) -> None:
+    """Remove source-grid separators that survive chroma keying.
+
+    Several generated sheets used dark purple grid lines rather than the keyed
+    background color. They enter the crop from an edge and can be larger than
+    the generic small-component threshold. Characters are prompted and cropped
+    with padding, so any component touching the frame edge is separator noise.
+    """
+    from collections import deque
+    w, h = rgba.size
+    px = rgba.load()
+    visited = [[False] * w for _ in range(h)]
+    components: list[tuple[list[tuple[int, int]], bool]] = []
+    for sy in range(h):
+        for sx in range(w):
+            if visited[sy][sx] or px[sx, sy][3] == 0:
+                continue
+            comp: list[tuple[int, int]] = []
+            touches_edge = False
+            queue = deque([(sx, sy)])
+            visited[sy][sx] = True
+            while queue:
+                x, y = queue.popleft()
+                comp.append((x, y))
+                touches_edge = touches_edge or x <= 1 or y <= 1 or x >= w - 2 or y >= h - 2
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        nx, ny = x + dx, y + dy
+                        if 0 <= nx < w and 0 <= ny < h and not visited[ny][nx] and px[nx, ny][3] != 0:
+                            visited[ny][nx] = True
+                            queue.append((nx, ny))
+            components.append((comp, touches_edge))
+    if not components:
+        return
+    largest = max(len(comp) for comp, _ in components)
+    for comp, touches_edge in components:
+        # Never erase the dominant character component even if the generator
+        # accidentally placed a shoe or weapon against the source-cell edge.
+        if touches_edge and len(comp) < largest:
+            for x, y in comp:
+                px[x, y] = (0, 0, 0, 0)
 
 
 def _erase_border_residue(rgba: Image.Image, width: int = 3) -> None:
@@ -145,15 +190,21 @@ def normalize(rgba: Image.Image) -> Image.Image:
     frame.paste(char, ((CELL_OUT - target_w) // 2, CELL_OUT - 4 - target_h), char)
     return frame
 
-def process_sheet(src: Path, dst: Path) -> None:
+def process_sheet(src: Path, dst: Path, source_columns: int) -> None:
     img = Image.open(src).convert("RGB")
-    cols, rows = GRID
-    cw, ch = img.width // cols, img.height // rows
+    cols, rows = OUTPUT_GRID
+    source_rows = rows
+    cw = img.width / source_columns
+    ch = img.height / source_rows
     out = Image.new("RGBA", (cols * CELL_OUT, rows * CELL_OUT), (0, 0, 0, 0))
     for r in range(rows):
         for c in range(cols):
-            # 4px 内缩：AI 图集的深色格线较宽，切掉避免格线污染角点采样与帧边缘
-            frame = img.crop((c * cw + 4, r * ch + 4, (c + 1) * cw - 4, (r + 1) * ch - 4))
+            # AI 图集分隔线可达 7px，统一 10px 内缩；角色提示词保留了足够安全边距。
+            left = round(c * cw) + SOURCE_CELL_INSET
+            top = round(r * ch) + SOURCE_CELL_INSET
+            right = round((c + 1) * cw) - SOURCE_CELL_INSET
+            bottom = round((r + 1) * ch) - SOURCE_CELL_INSET
+            frame = img.crop((left, top, right, bottom))
             keyed = process_frame(frame)
             _erase_border_residue(keyed)
             out.paste(normalize(keyed), (c * CELL_OUT, r * CELL_OUT))
@@ -162,17 +213,20 @@ def process_sheet(src: Path, dst: Path) -> None:
     print(f"ok {src.name} -> {dst.name}")
 
 JOBS = {
-    "unit_sailor": "assets/generated/runtime/units/sailor_battlefield_sheet.png",
-    "unit_spectator": "assets/generated/runtime/units/spectator_battlefield_sheet.png",
-    "unit_hunter": "assets/generated/runtime/units/hunter_battlefield_sheet.png",
-    "unit_arbiter": "assets/generated/runtime/units/arbiter_battlefield_sheet.png",
-    "unit_seer": "assets/generated/runtime/units/seer_battlefield_sheet.png",
-    "enemy_fog_zombie": "assets/generated/runtime/enemies/fog_zombie_sheet.png",
-    "enemy_mirror_wraith": "assets/generated/runtime/enemies/mirror_wraith_sheet.png",
-    "enemy_iron_abomination": "assets/generated/runtime/enemies/iron_abomination_sheet.png",
-    "enemy_corruption_preacher": "assets/generated/runtime/enemies/corruption_preacher_sheet.png",
-    "enemy_ritual_berserker": "assets/generated/runtime/enemies/ritual_berserker_sheet.png",
-    "enemy_madness_unit": "assets/generated/runtime/enemies/madness_unit_sheet.png",
+    # Gemini did not consistently obey the requested 8-column source grid.
+    # Four unit sheets are 10x4, while Arbiter and all enemies are 8x4.
+    # Runtime always consumes the first eight animation columns as an 8x4 atlas.
+    "unit_sailor": ("assets/generated/runtime/units/sailor_battlefield_sheet.png", 10),
+    "unit_spectator": ("assets/generated/runtime/units/spectator_battlefield_sheet.png", 10),
+    "unit_hunter": ("assets/generated/runtime/units/hunter_battlefield_sheet.png", 10),
+    "unit_arbiter": ("assets/generated/runtime/units/arbiter_battlefield_sheet.png", 8),
+    "unit_seer": ("assets/generated/runtime/units/seer_battlefield_sheet.png", 10),
+    "enemy_fog_zombie": ("assets/generated/runtime/enemies/fog_zombie_sheet.png", 8),
+    "enemy_mirror_wraith": ("assets/generated/runtime/enemies/mirror_wraith_sheet.png", 8),
+    "enemy_iron_abomination": ("assets/generated/runtime/enemies/iron_abomination_sheet.png", 8),
+    "enemy_corruption_preacher": ("assets/generated/runtime/enemies/corruption_preacher_sheet.png", 8),
+    "enemy_ritual_berserker": ("assets/generated/runtime/enemies/ritual_berserker_sheet.png", 8),
+    "enemy_madness_unit": ("assets/generated/runtime/enemies/madness_unit_sheet.png", 8),
 }
 
 if __name__ == "__main__":
@@ -183,4 +237,5 @@ if __name__ == "__main__":
         if not src.exists():
             print(f"skip {name}: raw missing")
             continue
-        process_sheet(src, Path(JOBS[name]))
+        destination, source_columns = JOBS[name]
+        process_sheet(src, Path(destination), source_columns)

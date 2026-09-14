@@ -34,6 +34,7 @@ func draw_grid_board(host: Node2D, ui_font: Font, slots: Array[Dictionary], sess
 	var route_tiles := BattlefieldLayout.route_tile_key_set()
 	var blocked_tiles := BattlefieldLayout.blocked_tile_key_set()
 	var direction_map := BattlefieldLayout.route_direction_map()
+	var route_flow_alpha := 0.12 if session.phase == GameSession.COMBAT else (0.36 if not session.selected_card_id.is_empty() else 0.20)
 	for row in range(BattlefieldLayout.GRID_ROWS):
 		for column in range(BattlefieldLayout.GRID_COLUMNS):
 			var tile := Vector2i(column, row)
@@ -70,12 +71,15 @@ func draw_grid_board(host: Node2D, ui_font: Font, slots: Array[Dictionary], sess
 				host.draw_rect(inner, fill)
 				host.draw_rect(inner.grow(-8), inset)
 			if route_tiles.has(tile_key):
-				token_renderer.draw_route_flow(host, rect, Vector2i(direction_map.get(tile_key, Vector2i.RIGHT)))
+				token_renderer.draw_route_flow(host, rect, Vector2i(direction_map.get(tile_key, Vector2i.RIGHT)), route_flow_alpha)
 			elif blocked_tiles.has(tile_key):
 				if not tile_terrain_active:
 					_draw_blocked_tile(host, rect)
 			elif slot_by_tile.has(tile_key):
-				token_renderer.draw_deploy_badge(host, rect, String(slot_by_tile[tile_key]["surface"]), ui_font)
+				var slot_id := String(slot_by_tile[tile_key]["id"])
+				var occupied := session.slot_occupants.has(slot_id)
+				var badge_alpha := 0.08 if session.phase == GameSession.COMBAT else (0.88 if not session.selected_card_id.is_empty() and not occupied else 0.28)
+				token_renderer.draw_deploy_badge(host, rect, String(slot_by_tile[tile_key]["surface"]), ui_font, badge_alpha)
 			elif not tile_terrain_active:
 				host.draw_circle(rect.get_center(), 2.0, Color("#22313a"))
 				host.draw_rect(Rect2(rect.get_center() - Vector2(12, 1), Vector2(24, 2)), Color("#21313a"))
@@ -133,6 +137,7 @@ func draw_slots_and_units(host: Node2D, slots: Array[Dictionary], slot_size: Vec
 		var occupied := session.slot_occupants.has(slot_id)
 		var is_selected := slot_id == session.selected_slot_id
 		var is_hovered := slot_id == hover_slot_id and not occupied
+		var deployment_active := session.phase == GameSession.PREPARE and not session.selected_card_id.is_empty()
 		var accent := brass_dark
 		if occupied:
 			accent = Color("#d6bd86")
@@ -149,9 +154,14 @@ func draw_slots_and_units(host: Node2D, slots: Array[Dictionary], slot_size: Vec
 					accent = Color("#69d9dc")
 				else:
 					accent = brass_dark.darkened(0.45)
-		host.draw_rect(rect, accent, false, 2.0)
-		host.draw_rect(rect.grow(-6), Color(0.07, 0.11, 0.14, 0.24))
-		token_renderer.draw_facing_arrow(host, rect, String(slot["facing"]), accent)
+		var frame_alpha := 0.92 if occupied or is_selected or is_hovered or deployment_active else (0.10 if session.phase == GameSession.COMBAT else 0.24)
+		var frame_color := Color(accent.r, accent.g, accent.b, frame_alpha)
+		var idle_mask_alpha := 0.0 if occupied or is_selected or is_hovered or deployment_active else (0.48 if session.phase == GameSession.COMBAT else 0.26)
+		if idle_mask_alpha > 0.0:
+			host.draw_rect(rect, Color(0.025, 0.055, 0.070, idle_mask_alpha))
+		host.draw_rect(rect, frame_color, false, 2.0)
+		if occupied or is_selected or is_hovered or deployment_active:
+			token_renderer.draw_facing_arrow(host, rect, String(slot["facing"]), accent, 0.78 if deployment_active or is_hovered else 0.28)
 
 func _slot_center(slots: Array[Dictionary], slot_id: String) -> Vector2:
 	for slot_variant in slots:

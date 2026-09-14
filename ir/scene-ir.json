@@ -12,8 +12,7 @@
     "PLAN-017",
     "PLAN-018",
     "PLAN-020",
-    "PLAN-021",
-    "PLAN-022"
+    "PLAN-021"
   ],
   "engine": {
     "family": "Godot 4.x",
@@ -151,7 +150,7 @@
       "type": "CanvasLayer",
       "role": "first-run guide layer (layer=20), polling-driven tutorial",
       "source_refs": [
-        "PLAN-022"
+        "PLAN-021"
       ]
     },
     {
@@ -159,7 +158,7 @@
       "type": "Node2D",
       "role": "guide renderer/input",
       "source_refs": [
-        "PLAN-022"
+        "PLAN-021"
       ]
     },
     {
@@ -167,13 +166,21 @@
       "type": "CanvasLayer",
       "role": "title screen layer (layer=25) with generated key art",
       "source_refs": [
-        "PLAN-022"
+        "PLAN-021"
       ]
     },
     {
       "path": "Title/TitleRenderer",
       "type": "Node2D",
       "role": "title renderer/input",
+      "source_refs": [
+        "PLAN-021"
+      ]
+    },
+    {
+      "path": "AudioDirector",
+      "type": "Node",
+      "role": "music and bounded gameplay-SFX presentation authority with independent Music and SFX buses",
       "source_refs": [
         "PLAN-022"
       ]
@@ -328,6 +335,14 @@
         "PLAN-003",
         "PLAN-018"
       ]
+    },
+    {
+      "id": "RES-AUDIO-DIRECTOR",
+      "path": "res://scripts/audio/audio_director.gd",
+      "role": "bounded runtime music and gameplay-SFX presentation authority",
+      "source_refs": [
+        "PLAN-022"
+      ]
     }
   ],
   "asset_bindings": [
@@ -343,6 +358,20 @@
       "consumer": "HudRenderer draw_string calls in scripts/main.gd",
       "source_refs": [
         "PLAN-014"
+      ]
+    },
+    {
+      "asset_id": "ASSET-AUDIO-OCCULT-BATTLE-LOOP-R1",
+      "consumer": "AudioDirector music player on the Music bus",
+      "source_refs": [
+        "PLAN-022"
+      ]
+    },
+    {
+      "asset_id": "ASSET-AUDIO-GAMEPLAY-SFX-R1",
+      "consumer": "AudioDirector bounded SFX voice pool on the SFX bus",
+      "source_refs": [
+        "PLAN-022"
       ]
     }
   ],

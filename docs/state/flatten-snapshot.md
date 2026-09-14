@@ -1,25 +1,25 @@
 # Project Flatten Snapshot
 
-Generated at: 2026-08-05T06:37:50.446Z
+Generated at: 2026-08-23T15:10:18.539Z
 Project root: `C:\Users\Danielrjsu\Documents\Codex\2026-07-29\e-ai-mod-example-tmodloaderpack-gamegenagent-2\MyTowerDefense`
 
 ## Project Status
 
 - Project: `MyTowerDefense`
 - Planning title: `失控序列：诡秘塔防`
-- Status: `slice_03_grid_graybox_runtime_verified`
-- Current slice: P0 grid-graybox battlefield with synchronized routes, deploy surfaces, anchor lane, and editor/runtime calibration
+- Status: `playable_two_map_combat_audiovisual_polish`
+- Current slice: Two-map four-wave playable build with five authored eight-direction actor atlases, five pathway VFX and attack-audio languages, an occult music loop, campaign shell, and sequence promotion
 - Engine: `4.7.1.stable.official.a13da4feb`
 
 ## Progress Snapshot
 
 | Dimension | Status | Summary |
 | --- | --- | --- |
-| Engineering stability | 72/100 | Core runtime paths, calibration sync, binding sync, and the focused graybox refactor now pass the hardened quality gates; main.gd is thinner but still not fully slimmed down. |
-| Gameplay completion | 60/100 | Deployment, promotion, madness, suppression, waves, combat, victory, and defeat remain implemented, but the next gain must come from better tactical feel rather than more systems. |
-| Scene blockout completion | 70/100 | The battlefield now reads as a synchronized tile-grid graybox with route cells, deploy surfaces, facing, anchor lane, and editor/runtime calibration aligned to one authority. |
-| Vision realization | 44/100 | The visible battlefield language is now materially closer to the intended grid-strategy direction, but the actual fun, pressure, and sequence fantasy still need play-driven refinement. |
-| Art implementation | not_started | Formal production art for battlefield units, enemies, overlays, and unified UI styling still has not started. |
+| Engineering stability | 86/100 | Core loop, authored actor atlases, motion timing, idle recovery, pathway FX, modular audio direction, input/UI geometry, formation behavior, smoke, capture policy, and deterministic full playthrough probes pass. Audio uses a bounded eight-voice pool and fails safely without a device. The aggregate harness still stops at two older governance drifts in per-map calibration validation and generated-asset metadata reconciliation. |
+| Gameplay completion | 72/100 | Deployment, blocking, focus fire, promotion, madness, suppression, economy, four waves, victory/defeat, tutorial, map selection, and two maps are playable. Sequence 9 to 7 has distinct mechanics; sequence 6 to 0 still lacks approved tier-specific skill evolution. |
+| Scene blockout completion | 89/100 | The 8x5 tile battlefield, two map packs, Manhattan routes, deploy surfaces, facing, actor foot-depth, world/HUD containment, editor preview, and runtime rendering are implemented. |
+| Vision realization | 81/100 | The occult grid-strategy direction now has authored eight-direction identities, single-source pathway effects, distinct attack timbres for five pathways, ritual music, audible promotion/madness/suppression/result causality, deterministic idle recovery, and readable friend/foe shapes. Tactical discovery is still weakened by shallow late-sequence skills and a generous default strategy result. |
+| Art implementation | 74/100 | Terrain atlas, title art, five portraits, six enemy sheets, five 64-frame authored eight-direction unit atlases, a 4x5 pathway VFX atlas, one 32-second music loop, and thirteen gameplay SFX are integrated. Visual release licensing, final micro-animation polish, enemy-art parity, final composed audio replacement, and asset-registry reconciliation remain open. |
 
 ## Runtime Scene Overview
 
@@ -39,10 +39,12 @@ Project root: `C:\Users\Danielrjsu\Documents\Codex\2026-07-29\e-ai-mod-example-t
 - `8_mapselect` Script -> `res://scripts/ui/map_select_layer.gd`
 - `9_guide` Script -> `res://scripts/ui/guide_layer.gd`
 - `10_title` Script -> `res://scripts/ui/title_layer.gd`
+- `11_audio` Script -> `res://scripts/audio/audio_director.gd`
 
 ### Actual Scene Nodes
 
 - `Main` (Node2D)
+- `AudioDirector` (Node)
 - `World` (Node2D)
 - `World/TileBoard` (TileMapLayer)
 - `World/BoardDecorations` (Node2D)
@@ -81,37 +83,45 @@ Project root: `C:\Users\Danielrjsu\Documents\Codex\2026-07-29\e-ai-mod-example-t
 
 | File | Actual lines | Budget |
 | --- | --- | --- |
-| `scripts/services/combat_runtime_coordinator.gd` | 101 | 160 |
-| `scripts/services/game_session.gd` | 324 | 320 |
-| `scripts/ui/main_hud_renderer.gd` | 212 | 260 |
+| `scripts/services/combat_runtime_coordinator.gd` | 110 | 160 |
+| `scripts/services/game_session.gd` | 294 | 320 |
+| `scripts/ui/main_hud_renderer.gd` | 241 | 260 |
 | `scripts/services/main_input_router.gd` | 46 | 140 |
 | `scripts/services/combat_event_resolver.gd` | 38 | 180 |
 | `scripts/services/combat_loop_orchestrator.gd` | 40 | 180 |
 | `scripts/services/battlefield_slot_geometry.gd` | 23 | 120 |
 | `scripts/services/prepare_advisor_service.gd` | 177 | 220 |
-| `scripts/ui/battlefield_renderer.gd` | 166 | 220 |
+| `scripts/ui/battlefield_renderer.gd` | 176 | 220 |
 | `scripts/ui/formation_overlay_renderer.gd` | 86 | 220 |
-| `scripts/main.gd` | 710 | 640 |
+| `scripts/main.gd` | 624 | 640 |
 
 ## Active Change Contract
 
-- Contract: `CHANGE-2026-001`
-- Scope: Repair the session authority parse failure, extract HUD presentation from the main scene coordinator, and stabilize core runtime probes without changing approved gameplay values or map geometry.
+- Contract: `CHANGE-2026-039`
+- Scope: Add a first production-oriented audio layer: one seamless occult battlefield music loop, bounded causal gameplay SFX, independent audio buses, and event integration without changing simulation outcomes.
 - Risk level: `high`
-- Authoritative modules: `res://scripts/services/game_session.gd`, `res://scripts/main.gd`, `res://scripts/ui/main_hud_renderer.gd`
-- Acceptance checks: The main scene starts without script parse errors. | Deployment, victory, defeat, and anchor-reach runtime probes pass. | HUD presentation is owned by a separate renderer module.
+- Authoritative modules: `res://scripts/audio/audio_director.gd`, `res://scenes/main.tscn`, `res://scripts/main.gd`, `res://scripts/entities/transcendent_unit.gd`, `res://assets/audio/`, `res://resources/audio/audio-manifest.r1.json`, `res://work/audio/generate_audio_assets.py`, `res://tests/audio_runtime_probe.gd`
+- Acceptance checks: A project-authored 32-second stereo occult battle loop loads, loops, and plays through a dedicated Music bus. | Thirteen project-authored mono SFX cover UI, deployment, wave start, pathway attacks, sequence tension, suppression, victory, and defeat through a bounded voice pool. | Master, Music, and SFX volume controls are independent and attack sounds are rate-limited. | Missing audio resources fail silently without changing gameplay, and deterministic four-wave result remains identical.
 
 ## Verification Entrypoints
 
-- Contract probe: `res://tests/anchor_reach_probe.gd`
-- Contract probe: `res://tests/victory_probe.gd`
-- Contract probe: `res://tests/defeat_probe.gd`
+- Contract probe: `res://tests/audio_runtime_probe.gd`
+- Contract probe: `res://tests/asset_loading_probe.gd`
+- Contract probe: `res://tests/combat_fx_visual_probe.gd`
+- Contract probe: `res://tests/unit_idle_recovery_probe.gd`
 - Contract probe: `res://tests/smoke.gd`
+- Contract probe: `res://tests/full_playthrough_probe.gd`
+- Contract probe: `res://tests/runtime_capture_probe.gd`
 - Test script: `res://tests/anchor_reach_probe.gd`
+- Test script: `res://tests/asset_loading_probe.gd`
+- Test script: `res://tests/audio_runtime_probe.gd`
 - Test script: `res://tests/battlefield_stance_probe.gd`
+- Test script: `res://tests/battlefield_visual_hierarchy_probe.gd`
 - Test script: `res://tests/blocking_probe.gd`
 - Test script: `res://tests/board_metadata_probe.gd`
 - Test script: `res://tests/combat_focus_probe.gd`
+- Test script: `res://tests/combat_fx_visual_probe.gd`
+- Test script: `res://tests/combat_motion_timing_probe.gd`
 - Test script: `res://tests/combat_resolve_probe.gd`
 - Test script: `res://tests/combat_spawn_probe.gd`
 - Test script: `res://tests/defeat_probe.gd`
@@ -133,12 +143,17 @@ Project root: `C:\Users\Danielrjsu\Documents\Codex\2026-07-29\e-ai-mod-example-t
 - Test script: `res://tests/route_state_report_probe.gd`
 - Test script: `res://tests/runtime_board_capture.gd`
 - Test script: `res://tests/runtime_capture_probe.gd`
+- Test script: `res://tests/sailor_diagonal_sample_probe.gd`
 - Test script: `res://tests/sailor_sprite_probe.gd`
 - Test script: `res://tests/sequence_progression_probe.gd`
 - Test script: `res://tests/smoke.gd`
+- Test script: `res://tests/sprite_atlas_integrity_probe.gd`
 - Test script: `res://tests/surface_bias_probe.gd`
 - Test script: `res://tests/tactical_feel_probe.gd`
 - Test script: `res://tests/ui_layout_probe.gd`
+- Test script: `res://tests/unit_8dir_atlas_probe.gd`
+- Test script: `res://tests/unit_direction_visual_probe.gd`
+- Test script: `res://tests/unit_idle_recovery_probe.gd`
 - Test script: `res://tests/victory_probe.gd`
 - Test script: `res://tests/wave_feedback_probe.gd`
 - Test script: `res://tests/wave_feedback_readability_probe.gd`
@@ -148,6 +163,8 @@ Project root: `C:\Users\Danielrjsu\Documents\Codex\2026-07-29\e-ai-mod-example-t
 
 ## Next Focus
 
-- Playtest whether the new grid board actually creates better blocking, facing, and lane-pressure decisions.
-- Push the minimum slice from merely readable to tactically interesting before beginning formal art production.
-- Continue slimming high-fanout runtime files without breaking the hardened gate sequence.
+- Play all five authored eight-direction characters at normal speed and tune only cadence, scale, or effect overlap that remains hard to read.
+- Bring enemy animation density and attack readability closer to the new player-character quality without changing wave logic.
+- Design and approve distinct sequence 6-to-0 skill evolution for all five pathways without replacing strategy with prescribed answers.
+- Reconcile generated runtime assets across asset-ir, scene-ir, and project asset metadata, then update the calibration gate for per-map authority.
+- Run human playtests for dominant strategy, difficulty, readable causation, and map-specific decision quality before adding a third map.

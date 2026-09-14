@@ -1,0 +1,53 @@
+{
+  "id": "CHANGE-2026-039",
+  "status": "verified",
+  "scope": "Add a first production-oriented audio layer: one seamless occult battlefield music loop, bounded causal gameplay SFX, independent audio buses, and event integration without changing simulation outcomes.",
+  "risk_level": "high",
+  "source_refs": [
+    "PLAN-004",
+    "PLAN-005",
+    "PLAN-007",
+    "PLAN-008",
+    "PLAN-013",
+    "PLAN-016",
+    "PLAN-021",
+    "PLAN-022"
+  ],
+  "authoritative_modules": [
+    "res://scripts/audio/audio_director.gd",
+    "res://scenes/main.tscn",
+    "res://scripts/main.gd",
+    "res://scripts/entities/transcendent_unit.gd",
+    "res://assets/audio/",
+    "res://resources/audio/audio-manifest.r1.json",
+    "res://work/audio/generate_audio_assets.py",
+    "res://tests/audio_runtime_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change combat values, attack cadence, target selection, blocking, waves, routes, economy, promotion risk, suppression cost, or anchor health.",
+    "Do not use third-party samples, copyrighted recordings, or assets with unresolved redistribution rights.",
+    "Do not let audio playback failure block gameplay or make deterministic probes depend on a physical audio device.",
+    "Do not allow high-frequency attacks to allocate unbounded AudioStreamPlayer nodes or create an unreadable sound wall."
+  ],
+  "acceptance": [
+    "A project-authored 32-second stereo occult battle loop loads, loops, and plays through a dedicated Music bus.",
+    "Thirteen project-authored mono SFX cover UI, deployment, wave start, pathway attacks, sequence tension, suppression, victory, and defeat through a bounded voice pool.",
+    "Master, Music, and SFX volume controls are independent and attack sounds are rate-limited.",
+    "Missing audio resources fail silently without changing gameplay, and deterministic four-wave result remains identical."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260823,
+    "probe_scripts": [
+      "res://tests/audio_runtime_probe.gd",
+      "res://tests/asset_loading_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/combat_fx_visual_probe.gd",
+      "res://tests/unit_idle_recovery_probe.gd",
+      "res://tests/smoke.gd",
+      "res://tests/full_playthrough_probe.gd",
+      "res://tests/runtime_capture_probe.gd"
+    ]
+  }
+}

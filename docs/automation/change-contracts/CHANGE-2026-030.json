@@ -1,0 +1,46 @@
+{
+  "id": "CHANGE-2026-030",
+  "status": "implemented",
+  "scope": "Restore runtime and asset trust after the Kimi3 plus WorkBuddy continuation: repair incorrectly sliced battlefield sprite atlases, make title and portrait loading export-safe, remove false-positive probe errors, update stale input and sequence probes, and keep every hand card inside the 1280x720 viewport.",
+  "risk_level": "high",
+  "source_refs": ["PLAN-013", "PLAN-016", "PLAN-021"],
+  "authoritative_modules": [
+    "res://scripts/ui/unit_sprite_library.gd",
+    "res://scripts/ui/title_layer.gd",
+    "res://scripts/ui/combat_fx_layer.gd",
+    "res://scripts/services/runtime_capture_service.gd",
+    "res://scripts/ui/hud_layout.gd",
+    "res://scripts/ui/main_hud_renderer.gd",
+    "res://work/wegame-imagegen/reprocess_v2_chromakey.py"
+  ],
+  "forbidden_changes": [
+    "Do not change unit or enemy combat values, wave composition, economy, promotion risk, routes, slots, or anchor geometry.",
+    "Do not mark generated art as release-licensed or accepted; release rights remain unresolved.",
+    "Do not add new pathways, enemies, maps, skills, or progression rules in this repair slice."
+  ],
+  "acceptance": [
+    "All eleven 8x4 runtime battlefield sheets contain complete, centered frames with transparent cell margins and no neighboring-frame fragments.",
+    "Title art and five card portraits load through imported resources without export-incompatible Image.load_from_file warnings.",
+    "Sequence progression and input routing probes compile and pass against current Chinese names and HudLayout authority.",
+    "Blocking and role-identity probes pass without get_tree null errors.",
+    "Headless gameplay probes do not attempt viewport capture or emit dummy-renderer texture errors.",
+    "All five card rectangles are contained inside the hand panel and 1280x720 viewport."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260822,
+    "probe_scripts": [
+      "res://tests/sprite_atlas_integrity_probe.gd",
+      "res://tests/asset_loading_probe.gd",
+      "res://tests/sequence_progression_probe.gd",
+      "res://tests/input_routing_probe.gd",
+      "res://tests/ui_layout_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/blocking_probe.gd",
+      "res://tests/role_identity_probe.gd",
+      "res://tests/smoke.gd",
+      "res://tests/full_playthrough_probe.gd"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "catalog_id": "ASSET-UNIT-8DIR-ATLASES-R1",
+  "status": "integrated_needs_release_review",
+  "presentation_mode": "battlefield_unit_eight_direction_animation",
+  "style_revision": "occult-card-pixel-battlefield-r3",
+  "generation_mode": "OpenAI built-in image generation; identity-reference master generation plus background extraction, followed by deterministic atlas assembly",
+  "change_contract": "CHANGE-2026-035",
+  "runtime_consumer": "res://scripts/ui/unit_sprite_library.gd",
+  "fallback_policy": "Each card falls back to its accepted 768x384 four-direction atlas if the 768x768 authored atlas cannot be loaded.",
+  "grid": {
+    "cell_width": 96,
+    "cell_height": 96,
+    "columns": 8,
+    "rows": 8,
+    "row_semantics": ["right", "down_right", "down", "down_left", "left", "up_left", "up", "up_right"],
+    "column_semantics": ["idle_a", "idle_b", "anticipation_a", "anticipation_b", "release_a", "release_b", "recovery_a", "recovery_b"]
+  },
+  "prompt_template": "Create exactly 32 isolated sprites in exactly 4 equal columns by 8 equal rows. Preserve the authoritative character identity. Rows: right, down-right, down, down-left, left, up-left, up, up-right. Columns: guarded idle, strong anticipation, peak release, clear recovery. Keep stable scale and foot baseline; make anticipation and release strongly distinct at 96px gameplay scale; genuine transparency; no grid, text, background, watermark, extra props, cropping, cell crossing, identity drift, or palette redesign.",
+  "assets": {
+    "sailor": {
+      "card_id": "CARD_SAILOR_S9",
+      "identity": "young clean-shaven blue-gray-haired male; teal long coat with dark red trim; brown trousers; dark boots; two-handed harpoon",
+      "action": "low forceful harpoon thrust with coiled wind-up and trailing coat",
+      "reference": "res://assets/generated/runtime/units/sailor_battlefield_sheet.png",
+      "source": "res://work/imagegen/raw/unit_8dir/sailor_4x8_master_alpha_candidate.png",
+      "review_master": "res://assets/generated/review/units_8dir/sailor_4stage_8dir_master.png",
+      "runtime": "res://assets/generated/runtime/units_8dir/sailor_battlefield_8dir_sheet.png",
+      "runtime_sha256": "0AFB3719710C07B9FE20C52DF870C968F4EAC221D1F68102FB9E4A263C3C4B62"
+    },
+    "spectator": {
+      "card_id": "CARD_MINDREADER_S9",
+      "identity": "pale young woman; very long straight white hair; navy-teal long coat with violet trim; violet psychic orb",
+      "action": "controlled psychic cast with guarded concentration and wide mind-ripple release",
+      "reference": "res://assets/generated/runtime/units/spectator_battlefield_sheet.png",
+      "source": "res://work/imagegen/raw/unit_8dir/spectator_4x8_master_alpha_candidate.png",
+      "review_master": "res://assets/generated/review/units_8dir/spectator_4stage_8dir_master.png",
+      "runtime": "res://assets/generated/runtime/units_8dir/spectator_battlefield_8dir_sheet.png",
+      "runtime_sha256": "314E4558E6C4C893C459AE0D6021413429C48B09D0446EAA40E262E907B059F7"
+    },
+    "hunter": {
+      "card_id": "CARD_HUNTER_S9",
+      "identity": "shadow-faced Hunter; very wide dark hat; crimson and dark-brown long coat; compact hunting blade",
+      "action": "low ambush slash with hidden wind-up and flaring-coat lunge",
+      "reference": "res://assets/generated/runtime/units/hunter_battlefield_sheet.png",
+      "source": "res://work/imagegen/raw/unit_8dir/hunter_4x8_master_alpha_candidate.png",
+      "review_master": "res://assets/generated/review/units_8dir/hunter_4stage_8dir_master.png",
+      "runtime": "res://assets/generated/runtime/units_8dir/hunter_battlefield_8dir_sheet.png",
+      "runtime_sha256": "EBD509F9514A05D222FFE1A010BD21309B77D2EF675BDFCD25D30D05B3BA73DB"
+    },
+    "arbiter": {
+      "card_id": "CARD_JUDGE_S9",
+      "identity": "young silver-white-haired female; ivory judicial coat; dark uniform; restrained gold trim; purple-gold scales",
+      "action": "decisive projected verdict with squared wind-up and opening coat panels",
+      "reference": "res://assets/generated/runtime/units/arbiter_battlefield_sheet.png",
+      "source": "res://work/imagegen/raw/unit_8dir/arbiter_4x8_master_alpha_candidate.png",
+      "review_master": "res://assets/generated/review/units_8dir/arbiter_4stage_8dir_master.png",
+      "runtime": "res://assets/generated/runtime/units_8dir/arbiter_battlefield_8dir_sheet.png",
+      "runtime_sha256": "62A1DE6389285324E7AD133214F0F90F1D8C5F70CE1D5EC17C8502F01535618E"
+    },
+    "seer": {
+      "card_id": "CARD_DIVINER_S9",
+      "identity": "young dark curly-haired female; charcoal and deep teal layered robe; turquoise divination orb",
+      "action": "compressed divination wind-up and forward orb release with counter-spiraling robe",
+      "reference": "res://assets/generated/runtime/units/seer_battlefield_sheet.png",
+      "source": "res://work/imagegen/raw/unit_8dir/seer_4x8_master_alpha_candidate_v2.png",
+      "review_master": "res://assets/generated/review/units_8dir/seer_4stage_8dir_master.png",
+      "runtime": "res://assets/generated/runtime/units_8dir/seer_battlefield_8dir_sheet.png",
+      "runtime_sha256": "94943E996CC86CE693A7FE3A337481E0F1D1BA4F7D3AC4971F988742FE8B5F0C",
+      "alpha_note": "The built-in background extraction did not produce alpha for this master; deterministic boundary-connected neutral-background removal and stage-boundary orb repair were applied."
+    }
+  },
+  "postprocess": "res://work/imagegen/assemble_unit_8dir_atlases.py",
+  "assembly_reports": "res://work/imagegen/reports/unit_8dir/",
+  "license_status": "UNRESOLVED: generated-art distribution terms and ownership require release review"
+}

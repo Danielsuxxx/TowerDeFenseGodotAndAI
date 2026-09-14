@@ -17,11 +17,11 @@ var _art: Texture2D = null
 
 func configure(font: Font) -> void:
 	ui_font = font
-	# 注意：新落盘的图片尚未走导入管线，ResourceLoader.exists 会误报 false；
-	# 这里直接用文件存在性 + Image 加载，绕开导入时序问题。
-	if FileAccess.file_exists(TITLE_ART):
-		var img := Image.load_from_file(TITLE_ART)
-		if img != null:
+	# 正式运行必须走 Godot 导入资源，直接从文件系统读 PNG 不会被导出器收录。
+	var imported := load(TITLE_ART) as Texture2D
+	if imported != null:
+		var img := imported.get_image()
+		if img != null and not img.is_empty():
 			_art = ImageTexture.create_from_image(img)
 
 func open() -> void:

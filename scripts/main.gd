@@ -6,7 +6,6 @@ const CombatRuntimeCoordinatorScript = preload("res://scripts/services/combat_ru
 const CombatEventResolverScript = preload("res://scripts/services/combat_event_resolver.gd")
 const CombatLoopOrchestratorScript = preload("res://scripts/services/combat_loop_orchestrator.gd")
 const BattlefieldSlotGeometry = preload("res://scripts/services/battlefield_slot_geometry.gd")
-const PrepareAdvisorService = preload("res://scripts/services/prepare_advisor_service.gd")
 const RuntimeCaptureServiceScript = preload("res://scripts/services/runtime_capture_service.gd")
 const MainInputRouter = preload("res://scripts/services/main_input_router.gd")
 const BattlefieldRendererScript = preload("res://scripts/ui/battlefield_renderer.gd")
@@ -17,6 +16,7 @@ const CombatFxLayer = preload("res://scripts/ui/combat_fx_layer.gd")
 const FxParticleBurst = preload("res://scripts/ui/fx_particle_burst.gd")
 const SaveService = preload("res://scripts/services/save_service.gd")
 const HudLayout = preload("res://scripts/ui/hud_layout.gd")
+const MainHudStateBuilder = preload("res://scripts/ui/main_hud_state_builder.gd")
 const UNIT_SCENE = preload("res://scenes/towers/transcendent_unit.tscn")
 
 const VIEW_SIZE := BattlefieldLayout.VIEW_SIZE
@@ -185,8 +185,19 @@ func _demo_delayed_capture() -> void:
 var _prev_phase := ""
 
 func _on_phase_transition(new_phase: String) -> void:
+	if new_phase != GameSession.COMBAT:
+		_settle_units_to_idle()
 	if new_phase == GameSession.VICTORY:
 		SaveService.record_map_clear(BattlefieldLayout.active_map_id(), _victory_stars())
+		_play_sound("victory")
+	elif new_phase == GameSession.DEFEAT:
+		_play_sound("defeat")
+
+func _settle_units_to_idle() -> void:
+	for unit_variant in units_by_slot.values():
+		if is_instance_valid(unit_variant):
+			var runtime_unit: TranscendentUnit = unit_variant
+			runtime_unit.settle_to_idle()
 
 func capture_runtime_snapshot_to(absolute_path: String, delay_frames: int = 1) -> String:
 	return await runtime_capture_service.capture_to_path(self, get_viewport(), absolute_path, delay_frames)
@@ -244,23 +255,27 @@ func _unhandled_input(event: InputEvent) -> void:
 			var enemy := combat_runtime.pick_enemy_at(event.position, $World/RuntimeEnemies)
 			if enemy != null:
 				focused_enemy = enemy
+				_play_sound("ui_click", -5.0)
 				_set_feedback(MainUiText.focus_feedback(enemy.enemy_id), spirit)
 				return
 		var card_index := MainInputRouter.card_at(event.position, session.hand.size())
 		if card_index >= 0:
 			var selected_card: Dictionary = session.hand[card_index]
 			session.select_card(String(selected_card["id"]))
+			_play_sound("ui_click", -5.0)
 			_set_feedback(MainUiText.card_selected_feedback(String(selected_card["name"])), spirit)
 			return
 		var slot_id := MainInputRouter.slot_at(event.position, slots, SLOT_SIZE)
 		if not slot_id.is_empty():
 			if session.slot_occupants.has(slot_id) and session.selected_card_id.is_empty():
 				session.select_unit(slot_id)
+				_play_sound("ui_click", -5.0)
 				_set_feedback(session.event_log[0], spirit)
 				return
 			var result := session.try_deploy(slot_id)
 			if bool(result["success"]):
 				_spawn_unit(slot_id, result["unit"])
+				_play_sound("deploy")
 			_set_feedback(String(result["reason"]), spirit if bool(result["success"]) else warning)
 			return
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -285,7 +300,12 @@ func _add_combat_popup(world_position: Vector2, text: String, color: Color, life
 	_sync_legacy_refs_from_combat_state()
 	queue_redraw()
 
+func _play_sound(sound_id: String, volume_db: float = 0.0) -> void:
+	if has_node("AudioDirector"):
+		$AudioDirector.play_sfx(sound_id, volume_db)
+
 func _activate_action(action_id: String, promote_roll: float = -1.0) -> void:
+	_play_sound("ui_click", -5.0)
 	match action_id:
 		"primary":
 			if session.phase == GameSession.WAVE_CLEAR:
@@ -304,12 +324,14 @@ func _activate_action(action_id: String, promote_roll: float = -1.0) -> void:
 			var before_unit: Dictionary = session.slot_occupants.get(slot_id, {}).duplicate(true)
 			var promotion := session.try_promote(slot_id, promote_roll)
 			if bool(promotion["success"]) and bool(promotion["madness"]):
+				_play_sound("madness")
 				_remove_unit(slot_id)
 				_spawn_madness_enemy(slot_id, promotion["unit"])
 				FxParticleBurst.madness($World/RuntimeProjectiles, slot_pos)
 				_add_combat_popup(slot_pos + Vector2(0, -36), MainUiText.promotion_popup(String(promotion["unit"]["name"])), warning, 1.1)
 				_set_feedback(MainUiText.madness_promotion_feedback(String(before_unit.get("name", "Unknown")), String(promotion["unit"].get("name", "Unknown")), int(round(float(promotion.get("rate", 0.0)) * 100.0))), warning)
 			elif bool(promotion["success"]):
+				_play_sound("promote")
 				_refresh_unit_visual(slot_id)
 				FxParticleBurst.promote($World/RuntimeProjectiles, slot_pos, Color(promotion["unit"].get("color", "#e8d39b")))
 				var fx := CombatFxLayer.instance_for(self)
@@ -345,6 +367,7 @@ func _activate_action(action_id: String, promote_roll: float = -1.0) -> void:
 			focused_enemy = null
 			if is_instance_valid(suppressed_enemy):
 				suppressed_enemy.queue_free()
+			_play_sound("suppress")
 			_set_feedback(String(suppress_result["reason"]), spirit)
 			_sync_legacy_refs_from_combat_state()
 		"restart":
@@ -395,6 +418,7 @@ func _start_wave() -> void:
 		String(started.get("intent_hint", ""))
 	)
 	_sync_legacy_refs_from_combat_state()
+	_play_sound("wave_start")
 	_set_feedback(MainUiText.wave_start_intent_feedback(int(started["wave"]), String(started.get("intent_title", "")), String(started.get("intent_hint", ""))), warning)
 
 func _process_combat(delta: float) -> void:
@@ -542,7 +566,7 @@ func _draw_focus_indicator(host: Node2D = null) -> void:
 	if focused_enemy == null or not is_instance_valid(focused_enemy):
 		return
 	var target_host: Node2D = host if host != null else self
-	var p := focused_enemy.position
+	var p := focused_enemy.visual_world_position()
 	target_host.draw_arc(p, 23.0 * focused_enemy.danger_scale, 0.0, TAU, 32, Color("#f2d78b"), 2.0)
 	target_host.draw_string(ui_font, p + Vector2(-30, -35), MainUiText.focus_marker(), HORIZONTAL_ALIGNMENT_CENTER, 60, 13, Color("#f2d78b"))
 
@@ -578,132 +602,22 @@ func _draw_calibration_layer() -> void:
 	draw_string(ui_font, ANCHOR_POSITION + Vector2(10, -10), "ANCHOR", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, CALIBRATION_GUIDE_COLOR)
 
 func build_hud_state() -> Dictionary:
-	var focus_text := MainUiText.focus_text_none() if focused_enemy == null or not is_instance_valid(focused_enemy) else MainUiText.focus_text_enemy(focused_enemy.enemy_id)
-	var next_wave_preview := session.next_wave_preview()
-	var message_payload := _hud_message_payload()
-	return {
-		"session": session,
-		"font": ui_font,
-		"brass": brass,
-		"brass_dark": brass_dark,
-		"parchment": parchment,
-		"spirit": spirit,
-		"warning": warning,
-		"feedback": feedback,
-		"feedback_color": feedback_color,
-		"feedback_age": feedback_age,
-		"combat_intro_age": combat_state.combat_intro_age,
-		"focus_text": focus_text,
-		"wave_total": combat_state.wave_total_enemies,
-		"wave_spawned": combat_state.wave_spawned_enemies,
-		"wave_killed": combat_state.wave_killed_enemies,
-		"wave_leaked": combat_state.wave_leaked_enemies,
-		"wave_suppressed": combat_state.wave_suppressed_enemies,
-		"alive": $World/RuntimeEnemies.get_child_count(),
-		"combat_pressure_text": _combat_pressure_text(),
-		"combat_tactical_hint": _combat_tactical_hint(),
-		"last_wave_summary": combat_state.last_wave_summary,
-		"next_wave_preview": next_wave_preview,
-		"prepare_advice": PrepareAdvisorService.build_advice(session, slots, next_wave_preview),
-		"can_suppress": _can_suppress_focused_madness(),
-		"suppress_cost": session.suppression_cost(),
-		"selection_detail": _selection_detail_text(),
-		"message_payload": message_payload
-	}
+	return MainHudStateBuilder.build(self)
 
 func _selection_detail_text() -> String:
-	if not session.selected_card_id.is_empty():
-		var card := session.selected_card()
-		if not card.is_empty():
-			return MainUiText.hud_card_brief(card)
-	if not session.selected_slot_id.is_empty() and session.slot_occupants.has(session.selected_slot_id):
-		var unit: Dictionary = session.slot_occupants[session.selected_slot_id]
-		var preview := session.promotion_preview(session.selected_slot_id)
-		return MainUiText.hud_unit_brief(unit, preview)
-	if session.phase == GameSession.COMBAT:
-		if focused_enemy != null and is_instance_valid(focused_enemy):
-			return MainUiText.hud_focus_brief(focused_enemy.enemy_id, focused_enemy.route_pressure_label)
-		return "Suppress costs %d spirit." % session.suppression_cost() if _can_suppress_focused_madness() else MainUiText.hud_default_combat_prompt()
-	return MainUiText.hud_default_prepare_prompt()
+	return MainHudStateBuilder.selection_detail_text(self)
 
 func _hud_message_payload() -> Dictionary:
-	if feedback_age > 0.0 and not feedback.strip_edges().is_empty():
-		return {
-			"text": feedback.strip_edges(),
-			"color": feedback_color,
-			"source": "feedback"
-		}
-	var selection_detail := _selection_detail_text().strip_edges()
-	if not selection_detail.is_empty() and not _selection_detail_is_default_prompt(selection_detail):
-		return {
-			"text": selection_detail,
-			"color": Color("#d5dfce"),
-			"source": "selection"
-		}
-	if session.phase in [GameSession.PREPARE, GameSession.WAVE_CLEAR]:
-		var prepare_advice: Dictionary = PrepareAdvisorService.build_advice(session, slots, session.next_wave_preview())
-		if not prepare_advice.is_empty():
-			return {
-				"text": MainUiText.hud_prepare_advice(prepare_advice),
-				"color": Color("#c7d9d2"),
-				"source": "prepare_advice"
-			}
-	if session.phase == GameSession.COMBAT:
-		var combat_hint := _combat_tactical_hint().strip_edges()
-		if not combat_hint.is_empty():
-			return {
-				"text": combat_hint,
-				"color": Color("#a9c4c3"),
-				"source": "combat_hint"
-			}
-	if not session.event_log.is_empty():
-		return {
-			"text": String(session.event_log[0]).strip_edges(),
-			"color": Color("#a9c4c3"),
-			"source": "event"
-		}
-	return {
-		"text": MainUiText.hud_default_combat_prompt() if session.phase == GameSession.COMBAT else MainUiText.hud_default_prepare_prompt(),
-		"color": Color("#a9c4c3"),
-		"source": "default"
-	}
+	return MainHudStateBuilder.hud_message_payload(self)
 
 func _selection_detail_is_default_prompt(selection_detail: String) -> bool:
-	return selection_detail == MainUiText.hud_default_prepare_prompt() or selection_detail == MainUiText.hud_default_combat_prompt()
+	return MainHudStateBuilder.selection_detail_is_default_prompt(selection_detail)
 
 func _can_suppress_focused_madness() -> bool:
 	return session.phase == GameSession.COMBAT and focused_enemy != null and is_instance_valid(focused_enemy) and focused_enemy.enemy_id.begins_with("madness_") and session.current_spirit >= session.suppression_cost()
 
 func _combat_pressure_text() -> String:
-	var pressure_counts: Dictionary = {}
-	for child in $World/RuntimeEnemies.get_children():
-		if not (child is TowerDefenseEnemy):
-			continue
-		var enemy: TowerDefenseEnemy = child
-		var label := String(enemy.route_pressure_label)
-		if label.is_empty():
-			continue
-		pressure_counts[label] = int(pressure_counts.get(label, 0)) + 1
-	if pressure_counts.is_empty():
-		return MainUiText.combat_pressure_text(String(session.next_wave_preview().get("route_label", "")), 0)
-	var best_label := ""
-	var best_count := -1
-	for label_variant in pressure_counts.keys():
-		var label := String(label_variant)
-		var count := int(pressure_counts[label_variant])
-		if count > best_count:
-			best_count = count
-			best_label = label
-	return MainUiText.combat_pressure_text(best_label, best_count)
+	return MainHudStateBuilder.combat_pressure_text(self)
 
 func _combat_tactical_hint() -> String:
-	if session.phase != GameSession.COMBAT:
-		return ""
-	var intent_title := String(combat_state.current_wave_intent_title)
-	var intent_hint := String(combat_state.current_wave_intent_hint)
-	var pressure_text := _combat_pressure_text()
-	if intent_title.is_empty() and intent_hint.is_empty():
-		return pressure_text
-	if intent_hint.is_empty():
-		return "%s | %s" % [intent_title, pressure_text]
-	return "%s | %s | %s" % [intent_title, intent_hint, pressure_text]
+	return MainHudStateBuilder.combat_tactical_hint(self)

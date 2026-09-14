@@ -1,0 +1,43 @@
+{
+  "id": "CHANGE-2026-031",
+  "status": "verified",
+  "scope": "Improve combat direction and visual impact without changing gameplay values: make units visually face their current target, add a readable attack recovery pose, strengthen the five pathway effect silhouettes, and integrate a generated four-frame effect atlas with a deterministic fallback.",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-013", "PLAN-016", "PLAN-021"],
+  "authoritative_modules": [
+    "res://scripts/entities/transcendent_unit.gd",
+    "res://scripts/ui/unit_sprite_library.gd",
+    "res://scripts/ui/combat_fx_layer.gd",
+    "res://tests/full_playthrough_probe.gd",
+    "res://assets/generated/runtime/fx/pathway_skill_fx_atlas.png",
+    "res://work/imagegen/process_pathway_fx_atlas.py"
+  ],
+  "forbidden_changes": [
+    "Do not change combat damage, attack speed, range, wave composition, routes, deployment rules, economy, promotion risk, or anchor health.",
+    "Do not replace or redesign the five accepted battlefield character identities.",
+    "Do not mark generated art as release-licensed or final-approved.",
+    "Do not add screen shake to the HUD or obscure deployable cells with persistent effects."
+  ],
+  "acceptance": [
+    "A deployed unit changes its rendered direction toward the target it is currently attacking while preserving the player-selected gameplay facing cone.",
+    "An attack has a readable source pose, pathway-shaped travel or cast cue, and target impact cue rather than a generic full-distance debug line.",
+    "Each of the five pathways is distinguishable by both silhouette and color at gameplay scale.",
+    "The generated atlas is a valid 4x5 RGBA texture with transparent corners and can be absent without breaking combat effects.",
+    "Existing combat, blocking, role identity, smoke, and full-playthrough probes remain deterministic and pass."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260823,
+    "probe_scripts": [
+      "res://tests/unit_direction_visual_probe.gd",
+      "res://tests/combat_fx_visual_probe.gd",
+      "res://tests/asset_loading_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/blocking_probe.gd",
+      "res://tests/role_identity_probe.gd",
+      "res://tests/smoke.gd",
+      "res://tests/full_playthrough_probe.gd"
+    ]
+  }
+}

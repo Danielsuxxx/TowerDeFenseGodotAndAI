@@ -1,0 +1,37 @@
+{
+  "id": "CHANGE-2026-038",
+  "status": "verified",
+  "scope": "Remove duplicate legacy skill presentation when the authored pathway VFX atlas is available, while retaining code-drawn effects strictly as an asset-missing fallback.",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-013", "PLAN-016", "PLAN-021", "CHANGE-2026-033", "CHANGE-2026-035"],
+  "authoritative_modules": [
+    "res://scripts/ui/combat_fx_layer.gd",
+    "res://tests/combat_fx_visual_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change damage, attack timing, range, targeting, blocking, waves, economy, routes, or sequence mechanics.",
+    "Do not alter the pathway VFX atlas, its row mapping, frame timing, scale, rotation, or release-license status.",
+    "Do not remove the code-drawn fallback used when the atlas is missing or invalid.",
+    "Do not remove the separate battlefield observation/detail HUD in this change."
+  ],
+  "acceptance": [
+    "With a valid pathway atlas, each attack enqueues exactly one atlas burst and no legacy pathway bolt, beam, ring, or spark stack.",
+    "With the atlas unavailable, the existing pathway-specific code-drawn fallback still produces a visible effect.",
+    "All five pathway rows remain distinct and combat outcomes remain identical."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260823,
+    "probe_scripts": [
+      "res://tests/combat_fx_visual_probe.gd",
+      "res://tests/combat_motion_timing_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/unit_idle_recovery_probe.gd",
+      "res://tests/smoke.gd",
+      "res://tests/full_playthrough_probe.gd",
+      "res://tests/runtime_capture_probe.gd"
+    ]
+  },
+  "review_result": "A valid pathway atlas now short-circuits the legacy code-drawn effect path, so each skill attack has one visual authority. The original procedural pathway effects remain available only when the atlas is missing. Godot parse, atlas/fallback exclusivity, combat timing, idle recovery, smoke, deterministic four-wave victory (anchor 9/10), module boundaries, capture policy, and a live OpenGL runtime capture pass."
+}

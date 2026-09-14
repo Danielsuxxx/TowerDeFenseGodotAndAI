@@ -1,0 +1,37 @@
+{
+  "id": "CHANGE-2026-037",
+  "status": "verified",
+  "scope": "Ensure every deployed character returns immediately to its authored idle pose when combat ends instead of freezing on anticipation, release, or recovery frames.",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-004", "PLAN-013", "PLAN-016", "PLAN-021", "CHANGE-2026-035"],
+  "authoritative_modules": [
+    "res://scripts/entities/transcendent_unit.gd",
+    "res://scripts/main.gd",
+    "res://tests/unit_idle_recovery_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change attack timing, cooldowns, damage, targeting, blocking, waves, economy, routes, or sequence mechanics.",
+    "Do not change sprite atlases, direction rows, action columns, character scale, or authored poses.",
+    "Do not alter the character's last meaningful facing direction when returning to idle."
+  ],
+  "acceptance": [
+    "Entering WAVE_CLEAR, PREPARE, VICTORY, or DEFEAT clears every live unit's attack flash and windup state in the same phase-transition frame.",
+    "The resulting sprite column is an idle column while the unit retains its last combat-facing direction.",
+    "Combat anticipation, release, recovery, full-playthrough outcome, and UI layout remain unchanged."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260823,
+    "probe_scripts": [
+      "res://tests/unit_idle_recovery_probe.gd",
+      "res://tests/combat_motion_timing_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/unit_direction_visual_probe.gd",
+      "res://tests/smoke.gd",
+      "res://tests/full_playthrough_probe.gd",
+      "res://tests/runtime_capture_probe.gd"
+    ]
+  },
+  "review_result": "Combat exit now resets attack flash, windup, and action time in the same phase-transition frame while preserving the last combat-facing direction. The resulting sprite column is the authored idle column. Godot parse, idle recovery, combat motion timing, direction, smoke, UI layout, deterministic four-wave victory (anchor 9/10), module boundaries, and runtime capture policy all pass."
+}

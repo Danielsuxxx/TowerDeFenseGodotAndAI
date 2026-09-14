@@ -19,3 +19,7 @@ Thumbs.db
 
 # CodeBuddy local agent state (not part of game source)
 .codebuddy/
+
+# Python-generated local cache
+__pycache__/
+*.py[cod]

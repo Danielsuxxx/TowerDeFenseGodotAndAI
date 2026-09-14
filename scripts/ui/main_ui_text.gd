@@ -229,6 +229,14 @@ static func surface_hint(card: Dictionary) -> String:
 		return "宜放：低地（前排拦截）"
 	return "宜放：低地（近场压制）"
 
+## 卡牌只陈述职责，不替玩家给出地形最优解。
+static func combat_role_hint(card: Dictionary) -> String:
+	var role := String(card.get("combat_role", ""))
+	var blocks := int(card.get("block_count", 0))
+	if role == "ranged":
+		return "远程/阻%d" % blocks
+	return "近战/阻%d" % blocks
+
 static func pathway_label(card: Dictionary) -> String:
 	return String(card.get("pathway_label", card.get("pathway", "")))
 

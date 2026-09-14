@@ -124,3 +124,39 @@ static func _apply_surface_bias(updated: Dictionary, pathway: String, surface: S
 			"fool":
 				updated["stance_attack_bonus"] *= 0.92
 				updated["stance_range_bonus"] = 0.86
+
+static func recalculate_formation(slot_occupants: Dictionary) -> void:
+	for slot_id_variant in slot_occupants:
+		var slot_id := String(slot_id_variant)
+		var unit: Dictionary = apply_stance(slot_occupants[slot_id], slot_id)
+		unit["cooperation"] = false
+		unit["linked_allies"] = 0
+		unit["formation_attack_bonus"] = float(unit.get("stance_attack_bonus", 1.0))
+		unit["effective_range_tiles"] = float(unit.get("range_tiles", 0.0)) * float(unit.get("stance_range_bonus", 1.0))
+		unit["effective_attack_speed"] = float(unit.get("attacks_per_second", 0.0)) * float(unit.get("stance_attack_speed_bonus", 1.0))
+		unit["effective_block_count"] = max(0, int(unit.get("block_count", 0)) + int(unit.get("stance_block_bonus", 0)))
+		unit["slow_multiplier"] = 1.0
+		_apply_pathway_stance(unit)
+		for other_slot_variant in slot_occupants:
+			var other_slot := String(other_slot_variant)
+			if other_slot == slot_id or not BattlefieldLayout.are_linked_slots(slot_id, other_slot):
+				continue
+			unit["linked_allies"] = int(unit.get("linked_allies", 0)) + 1
+			var other: Dictionary = slot_occupants[other_slot]
+			if String(unit["pathway"]) == String(other["pathway"]) and bool(unit["slows"]):
+				unit["cooperation"] = true
+				unit["slow_multiplier"] = 1.15
+		var links := int(unit.get("linked_allies", 0))
+		if links > 0:
+			unit["formation_attack_bonus"] = float(unit.get("formation_attack_bonus", 1.0)) + minf(0.12, 0.04 * float(links))
+		slot_occupants[slot_id] = unit
+
+static func _apply_pathway_stance(unit: Dictionary) -> void:
+	match String(unit.get("pathway", "")):
+		"visionary":
+			unit["focus_bonus"] = float(unit.get("focus_bonus", 1.0)) * float(unit.get("stance_focus_bonus", 1.0))
+			unit["suppression_discount"] = int(unit.get("suppression_discount", 0)) + int(unit.get("stance_suppression_discount_bonus", 0))
+		"red_priest":
+			unit["execute_bonus"] = float(unit.get("execute_bonus", 1.0)) * float(unit.get("stance_execute_bonus", 1.0))
+		"justiciar":
+			unit["madness_bonus"] = float(unit.get("madness_bonus", 1.0)) * float(unit.get("stance_madness_bonus", 1.0))

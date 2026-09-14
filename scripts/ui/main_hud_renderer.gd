@@ -104,6 +104,10 @@ func _draw_wave_bar(host: Node2D, panel: Rect2, warning: Color, state: Dictionar
 
 func _draw_message(host: Node2D, session: GameSession, font: Font, state: Dictionary) -> void:
 	var message_payload: Dictionary = state.get("message_payload", {})
+	# Selection detail already has a dedicated panel below.  Repeating it here
+	# creates two identical cards and wastes the most valuable HUD column.
+	if String(message_payload.get("source", "")) == "selection":
+		return
 	var message := String(message_payload.get("text", "")).strip_edges()
 	if message.is_empty():
 		return
@@ -123,8 +127,9 @@ func _draw_detail(host: Node2D, font: Font, state: Dictionary) -> void:
 	var advice: Dictionary = state.get("prepare_advice", {})
 	var advice_title := String(advice.get("title", ""))
 	var advice_body := String(advice.get("body", ""))
-	if detail.is_empty() and advice_title.is_empty():
-		return
+	var default_prompt := detail in [MainUiText.hud_default_prepare_prompt(), MainUiText.hud_default_combat_prompt()]
+	if default_prompt:
+		detail = ""
 	var panel := HudLayout.detail_rect()
 	_panel(host, panel)
 	var width := panel.size.x - 20.0
@@ -144,6 +149,30 @@ func _draw_detail(host: Node2D, font: Font, state: Dictionary) -> void:
 			rest = rest.substr(chars_per_line)
 			host.draw_string(font, Vector2(panel.position.x + 10, y), line, HORIZONTAL_ALIGNMENT_LEFT, width, 12, Color("#9ebfc2"))
 			y += 18.0
+	elif detail.is_empty():
+		_draw_battlefield_legend(host, font, panel, state)
+
+func _draw_battlefield_legend(host: Node2D, font: Font, panel: Rect2, state: Dictionary) -> void:
+	var x := panel.position.x + 16.0
+	var width := panel.size.x - 32.0
+	host.draw_string(font, Vector2(x, panel.position.y + 28), "战场观测", HORIZONTAL_ALIGNMENT_LEFT, width, 15, Color("#e8d39b"))
+	host.draw_string(font, Vector2(x, panel.position.y + 52), String(state.get("combat_pressure_text", "等待压力读数")), HORIZONTAL_ALIGNMENT_LEFT, width, 13, Color("#9ebfc2"))
+	var rows := [
+		{"y": 88.0, "label": "敌方 · 尖角脚标", "kind": "enemy"},
+		{"y": 120.0, "label": "我方 · 灵性弧标", "kind": "ally"},
+		{"y": 152.0, "label": "集火 · 金色锁环", "kind": "focus"}
+	]
+	for row in rows:
+		var cy := panel.position.y + float(row["y"])
+		match String(row["kind"]):
+			"enemy":
+				host.draw_colored_polygon(PackedVector2Array([Vector2(x, cy), Vector2(x + 9, cy + 5), Vector2(x + 18, cy), Vector2(x + 9, cy - 3)]), Color(0.76, 0.28, 0.34, 0.78))
+			"ally":
+				host.draw_arc(Vector2(x + 9, cy), 9.0, PI, TAU, 12, Color("#69d9dc"), 2.0, true)
+			"focus":
+				host.draw_arc(Vector2(x + 9, cy), 8.0, 0.0, TAU, 16, Color("#f2d78b"), 2.0, true)
+		host.draw_string(font, Vector2(x + 30, cy + 5), String(row["label"]), HORIZONTAL_ALIGNMENT_LEFT, width - 30.0, 12, Color("#c7d5cf"))
+	host.draw_string(font, Vector2(x, panel.end.y - 24), "点击敌人锁定威胁；再次部署时格位指引会自动亮起。", HORIZONTAL_ALIGNMENT_LEFT, width, 11, Color("#78989a"))
 
 func _draw_hand(host: Node2D, session: GameSession, font: Font, brass: Color, brass_dark: Color, parchment: Color, spirit: Color) -> void:
 	var hand := HudLayout.hand_rect()
@@ -152,6 +181,8 @@ func _draw_hand(host: Node2D, session: GameSession, font: Font, brass: Color, br
 	host.draw_line(Vector2(hand.position.x, hand.position.y), Vector2(hand.end.x, hand.position.y), brass, 2.0, false)
 	host.draw_string(font, hand.position + Vector2(hand.size.x - 420, 24), "锚点 %d/%d" % [session.anchor_integrity, GameSession.INITIAL_ANCHOR_INTEGRITY], HORIZONTAL_ALIGNMENT_RIGHT, 180, 15, Color("#c8b886"))
 	host.draw_string(font, hand.position + Vector2(hand.size.x - 220, 24), "手牌 %d/5" % session.hand.size(), HORIZONTAL_ALIGNMENT_RIGHT, 180, 15, Color("#c8b886"))
+	if session.hand.is_empty():
+		host.draw_string(font, hand.position + Vector2(24, 48), "所有非凡者均已进入战场", HORIZONTAL_ALIGNMENT_LEFT, 360, 13, Color("#78989a"))
 	for index in range(session.hand.size()):
 		_draw_card(host, session, font, brass_dark, spirit, index, session.hand[index])
 
@@ -163,7 +194,7 @@ func _draw_card(host: Node2D, session: GameSession, font: Font, brass_dark: Colo
 	host.draw_rect(rect.grow(3), Color("#0a1016"))
 	host.draw_rect(rect, edge)
 	host.draw_rect(rect.grow(-4), Color("#1b2a31"))
-	var portrait_rect := Rect2(rect.position + Vector2(8, 10), Vector2(56, 72))
+	var portrait_rect := Rect2(rect.position + Vector2(8, 8), Vector2(42, 52))
 	var portrait := UnitSpriteLibrary.portrait_for_card(String(card["id"]))
 	if portrait != null:
 		host.draw_texture_rect(portrait, portrait_rect, false)
@@ -171,13 +202,11 @@ func _draw_card(host: Node2D, session: GameSession, font: Font, brass_dark: Colo
 		host.draw_rect(portrait_rect, card_color.darkened(0.20))
 		host.draw_circle(portrait_rect.get_center() + Vector2(0, -9), 15, card_color)
 		host.draw_rect(Rect2(portrait_rect.get_center() + Vector2(-13, 3), Vector2(26, 22)), card_color.darkened(0.25))
-	host.draw_string(font, rect.position + Vector2(73, 32), String(card["name"]), HORIZONTAL_ALIGNMENT_LEFT, 102, 20, Color("#e6dcc0"))
-	host.draw_string(font, rect.position + Vector2(73, 52), "%s | %s" % [MainUiText.pathway_label(card), MainUiText.sequence_label(card)], HORIZONTAL_ALIGNMENT_LEFT, 110, 13, Color("#9db3b2"))
-	host.draw_string(font, rect.position + Vector2(73, 71), "部署：%d 灵性" % int(card.get("deploy_cost", 30)), HORIZONTAL_ALIGNMENT_LEFT, 108, 13, spirit)
-	host.draw_string(font, rect.position + Vector2(10, 88), MainUiText.pathway_glyph(card), HORIZONTAL_ALIGNMENT_LEFT, 50, 11, Color("#b8cfcb"))
-	host.draw_string(font, rect.position + Vector2(73, 87), MainUiText.surface_hint(card), HORIZONTAL_ALIGNMENT_LEFT, 112, 11, Color("#a8c8b8"))
+	host.draw_string(font, rect.position + Vector2(58, 24), String(card["name"]), HORIZONTAL_ALIGNMENT_LEFT, 122, 18, Color("#e6dcc0"))
+	host.draw_string(font, rect.position + Vector2(58, 43), "%s | %s" % [MainUiText.pathway_label(card), MainUiText.sequence_label(card)], HORIZONTAL_ALIGNMENT_LEFT, 122, 12, Color("#9db3b2"))
+	host.draw_string(font, rect.position + Vector2(58, 60), "%d灵性 · %s" % [int(card.get("deploy_cost", 30)), MainUiText.combat_role_hint(card)], HORIZONTAL_ALIGNMENT_LEFT, 124, 11, spirit)
 	if selected:
-		host.draw_string(font, rect.position + Vector2(10, 74), "已选中", HORIZONTAL_ALIGNMENT_LEFT, 56, 12, Color("#e4f4d0"))
+		host.draw_string(font, rect.position + Vector2(10, 64), "已选", HORIZONTAL_ALIGNMENT_LEFT, 42, 10, Color("#e4f4d0"))
 
 func _draw_result(host: Node2D, session: GameSession, font: Font, spirit: Color) -> void:
 	var victory := session.phase == GameSession.VICTORY

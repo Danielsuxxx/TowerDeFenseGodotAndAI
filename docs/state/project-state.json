@@ -6,38 +6,41 @@
     "version": "4.7.1.stable.official.a13da4feb",
     "verified": true
   },
-  "status": "slice_03_grid_graybox_runtime_verified",
-  "current_slice": "P0 grid-graybox battlefield with synchronized routes, deploy surfaces, anchor lane, and editor/runtime calibration",
+  "status": "playable_two_map_combat_audiovisual_polish",
+  "current_slice": "Two-map four-wave playable build with five authored eight-direction actor atlases, five pathway VFX and attack-audio languages, an occult music loop, campaign shell, and sequence promotion",
   "formal_godot_files_created": true,
   "confirmation_required_before_implementation": false,
   "progress_snapshot": {
-    "updated_at": "2026-08-03",
+    "updated_at": "2026-08-23",
     "dimensions": {
       "engineering_stability": {
-        "score": 72,
-        "summary": "Core runtime paths, calibration sync, binding sync, and the focused graybox refactor now pass the hardened quality gates; main.gd is thinner but still not fully slimmed down."
+        "score": 86,
+        "summary": "Core loop, authored actor atlases, motion timing, idle recovery, pathway FX, modular audio direction, input/UI geometry, formation behavior, smoke, capture policy, and deterministic full playthrough probes pass. Audio uses a bounded eight-voice pool and fails safely without a device. The aggregate harness still stops at two older governance drifts in per-map calibration validation and generated-asset metadata reconciliation."
       },
       "gameplay_completion": {
-        "score": 60,
-        "summary": "Deployment, promotion, madness, suppression, waves, combat, victory, and defeat remain implemented, but the next gain must come from better tactical feel rather than more systems."
+        "score": 72,
+        "summary": "Deployment, blocking, focus fire, promotion, madness, suppression, economy, four waves, victory/defeat, tutorial, map selection, and two maps are playable. Sequence 9 to 7 has distinct mechanics; sequence 6 to 0 still lacks approved tier-specific skill evolution."
       },
       "scene_blockout_completion": {
-        "score": 70,
-        "summary": "The battlefield now reads as a synchronized tile-grid graybox with route cells, deploy surfaces, facing, anchor lane, and editor/runtime calibration aligned to one authority."
+        "score": 89,
+        "summary": "The 8x5 tile battlefield, two map packs, Manhattan routes, deploy surfaces, facing, actor foot-depth, world/HUD containment, editor preview, and runtime rendering are implemented."
       },
       "vision_realization": {
-        "score": 44,
-        "summary": "The visible battlefield language is now materially closer to the intended grid-strategy direction, but the actual fun, pressure, and sequence fantasy still need play-driven refinement."
+        "score": 81,
+        "summary": "The occult grid-strategy direction now has authored eight-direction identities, single-source pathway effects, distinct attack timbres for five pathways, ritual music, audible promotion/madness/suppression/result causality, deterministic idle recovery, and readable friend/foe shapes. Tactical discovery is still weakened by shallow late-sequence skills and a generous default strategy result."
       },
       "art_implementation": {
-        "status": "not_started",
-        "summary": "Formal production art for battlefield units, enemies, overlays, and unified UI styling still has not started."
+        "status": "in_progress_needs_review",
+        "score": 74,
+        "summary": "Terrain atlas, title art, five portraits, six enemy sheets, five 64-frame authored eight-direction unit atlases, a 4x5 pathway VFX atlas, one 32-second music loop, and thirteen gameplay SFX are integrated. Visual release licensing, final micro-animation polish, enemy-art parity, final composed audio replacement, and asset-registry reconciliation remain open."
       }
     },
     "next_focus": [
-      "Playtest whether the new grid board actually creates better blocking, facing, and lane-pressure decisions.",
-      "Push the minimum slice from merely readable to tactically interesting before beginning formal art production.",
-      "Continue slimming high-fanout runtime files without breaking the hardened gate sequence."
+      "Play all five authored eight-direction characters at normal speed and tune only cadence, scale, or effect overlap that remains hard to read.",
+      "Bring enemy animation density and attack readability closer to the new player-character quality without changing wave logic.",
+      "Design and approve distinct sequence 6-to-0 skill evolution for all five pathways without replacing strategy with prescribed answers.",
+      "Reconcile generated runtime assets across asset-ir, scene-ir, and project asset metadata, then update the calibration gate for per-map authority.",
+      "Run human playtests for dominant strategy, difficulty, readable causation, and map-specific decision quality before adding a third map."
     ]
   }
 }

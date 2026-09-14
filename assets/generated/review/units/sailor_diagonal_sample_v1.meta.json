@@ -1,0 +1,62 @@
+{
+  "asset_id": "ASSET-SAILOR-DIAGONAL-SAMPLE-V1",
+  "status": "needs_review",
+  "review_status": "technical_pass_visual_review_required",
+  "presentation_mode": "battlefield_unit_diagonal_animation_sample",
+  "style_revision": "occult-card-pixel-battlefield-r2",
+  "source_kind": "built_in_imagegen_edit",
+  "reference_path": "res://assets/generated/runtime/units/sailor_battlefield_sheet.png",
+  "source_path": "res://work/imagegen/raw/sailor_diagonal_sample_v1_source.png",
+  "review_path": "res://assets/generated/review/units/sailor_diagonal_sample_v1.png",
+  "runtime_binding": false,
+  "runtime_consumer": null,
+  "consumer_policy": "Review-only. Do not replace the accepted four-direction runtime sheet until the attack silhouette and identity are explicitly approved.",
+  "frame_grid": {
+    "cell_width": 96,
+    "cell_height": 96,
+    "columns": 8,
+    "rows": 4,
+    "row_semantics": ["down_right", "down_left", "up_right", "up_left"],
+    "column_semantics": ["idle_a", "idle_b", "anticipation_a", "anticipation_b", "release_a", "release_b", "recovery_a", "recovery_b"],
+    "shared_scale": 0.4251207729468599,
+    "baseline_y": 92
+  },
+  "identity_invariants": [
+    "young clean-shaven male",
+    "short blue-gray hair",
+    "long teal sailor coat with dark trim",
+    "brown trousers and dark boots",
+    "two-handed harpoon spear",
+    "compact battlefield pixel-art proportions"
+  ],
+  "prompt_set": [
+    {
+      "stage": "diagonal_generation",
+      "prompt": "Using the accepted Sailor runtime sheet as the authoritative identity reference, create one transparent 8-column by 4-row pixel-art battlefield sprite sheet. Preserve the young clean-shaven blue-gray-haired Sailor, teal long coat, brown trousers, boots, harpoon and compact proportions. Rows are down-right, down-left, up-right and up-left; columns express idle, anticipation, release and recovery in paired frames. No text, grid, props or background."
+    },
+    {
+      "stage": "identity_correction",
+      "prompt": "Correct only identity, scale and pixel density: remove beard and age drift, restore the young clean-shaven face, blue-gray hair, teal coat, brown trousers, boots, harpoon and compact proportions from the reference. Preserve the 8x4 diagonal direction and action layout."
+    },
+    {
+      "stage": "background_extraction",
+      "prompt": "Remove only the pale checkerboard background and replace it with genuine alpha transparency. Preserve all 32 sprites, pixels, colors, positions, grid spacing and action poses; do not redraw, resize, shift, smooth, crop, recolor or restyle."
+    }
+  ],
+  "technical_review": {
+    "transparency": "pass",
+    "grid_regularity": "pass",
+    "cell_population": "pass",
+    "direction_readability": "pass",
+    "identity_continuity": "provisional_pass",
+    "attack_phase_silhouette": "needs_review",
+    "notes": "The sample is materially richer and preserves the key Sailor identifiers, but anticipation/release silhouettes remain subtler than the visual-wow target."
+  },
+  "postprocess": "res://work/imagegen/normalize_sailor_diagonal_sample.py",
+  "normalization_report": "res://work/imagegen/reports/sailor_diagonal_sample_v1.normalization.json",
+  "sha256": "848496D6BDB6860144CD8328E1181C240089632ACB97419CBB1B461EE236111D",
+  "source_sha256": "56F61D500EB62CFEB07AED2A2C01A604E6AB5BF6AD4662A37D1C71CA2742B718",
+  "generation_mode": "OpenAI built-in image generation; reference-guided edit followed by background extraction",
+  "license_status": "UNRESOLVED: generated-art distribution terms and ownership require release review",
+  "change_contract": "CHANGE-2026-034"
+}

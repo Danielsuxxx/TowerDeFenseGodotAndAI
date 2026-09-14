@@ -1,0 +1,42 @@
+{
+  "id": "CHANGE-2026-033",
+  "status": "verified",
+  "scope": "Improve actor and skill motion readability without changing combat outcomes: add an eight-sector runtime pose adapter over the accepted four-direction sheets, visible pre-fire anticipation, release/recovery timing, and target-local visual hit stop.",
+  "risk_level": "medium",
+  "source_refs": ["PLAN-013", "PLAN-016", "PLAN-021"],
+  "authoritative_modules": [
+    "res://scripts/ui/unit_sprite_library.gd",
+    "res://scripts/entities/transcendent_unit.gd",
+    "res://scripts/entities/enemy.gd",
+    "res://tests/unit_direction_visual_probe.gd",
+    "res://tests/combat_motion_timing_probe.gd"
+  ],
+  "forbidden_changes": [
+    "Do not change damage, attack interval, range, targeting, blocking, movement speed, routes, economy, waves, promotion, suppression, or anchor health.",
+    "Do not globally pause the SceneTree or make HUD animation depend on combat hit stop.",
+    "Do not rewrite or regenerate the accepted character sheets in this slice.",
+    "Do not claim the four-direction source art has become a final authored eight-direction atlas."
+  ],
+  "acceptance": [
+    "All eight heading sectors map deterministically to a source row plus a bounded diagonal pose adjustment.",
+    "A tracked target produces a visible pre-fire anticipation during the final part of the existing cooldown without delaying the actual attack.",
+    "Release and recovery use distinct sprite columns and directional recoil.",
+    "Enemy hit stop freezes only target animation and adds bounded visual recoil while logical movement continues.",
+    "Combat results remain deterministic and match the existing four-wave baseline."
+  ],
+  "verification": {
+    "deterministic": true,
+    "seed": 20260823,
+    "probe_scripts": [
+      "res://tests/unit_direction_visual_probe.gd",
+      "res://tests/combat_motion_timing_probe.gd"
+    ],
+    "regression_probes": [
+      "res://tests/blocking_probe.gd",
+      "res://tests/role_identity_probe.gd",
+      "res://tests/combat_fx_visual_probe.gd",
+      "res://tests/smoke.gd",
+      "res://tests/full_playthrough_probe.gd"
+    ]
+  }
+}

@@ -21,11 +21,13 @@ var traits: Array[String] = []
 var damage_flash: float = 0.0
 var health_bar_timer: float = 0.0
 var hit_react_timer: float = 0.0
+var hit_stop_timer: float = 0.0
 
 func hit_react() -> void:
 	if settled:
 		return
 	hit_react_timer = 0.14
+	hit_stop_timer = 0.045
 var danger_scale: float = 1.0
 var slow_multiplier: float = 1.0
 var slow_timer: float = 0.0
@@ -44,6 +46,21 @@ var step_pause_duration: float = 0.075
 var move_heading: Vector2 = Vector2.RIGHT
 var sprite_sheet: Texture2D = null
 var anim_time: float = 0.0
+var visual_offset: Vector2 = Vector2.ZERO
+
+const VISUAL_FORMATION_OFFSETS: Array[Vector2] = [
+	Vector2(0, -8),
+	Vector2(-10, 4),
+	Vector2(9, 8),
+	Vector2(-8, -7),
+	Vector2(9, -3)
+]
+
+static func visual_offset_for_index(index: int, route_index: int) -> Vector2:
+	var offset := VISUAL_FORMATION_OFFSETS[posmod(index, VISUAL_FORMATION_OFFSETS.size())]
+	# Opposing pressure lanes fan in opposite orders, so silhouettes do not form
+	# a single artificial diagonal when both entrances are active.
+	return Vector2(offset.x, -offset.y) if route_index == 1 else offset
 
 func configure(definition: Dictionary, route_points: Array, pressure_context: Dictionary = {}) -> void:
 	enemy_id = String(definition["id"])
@@ -61,6 +78,7 @@ func configure(definition: Dictionary, route_points: Array, pressure_context: Di
 	route_pressure_label = String(pressure_context.get("label", ""))
 	route_pressure_kind = String(pressure_context.get("kind", ""))
 	route_pressure_tint = Color(pressure_context.get("tint", Color.TRANSPARENT))
+	visual_offset = visual_offset_for_index(int(pressure_context.get("visual_index", 0)), int(pressure_context.get("route_index", 0)))
 	route.clear()
 	for point: Variant in route_points:
 		route.append(point)
@@ -78,6 +96,7 @@ func configure(definition: Dictionary, route_points: Array, pressure_context: Di
 	block_timer = 0.0
 	waypoint_pause_timer = 0.0
 	move_heading = _route_heading()
+	z_index = clampi(int(round(position.y)), -4096, 4095)
 	_apply_route_pressure_profile()
 	queue_redraw()
 
@@ -97,13 +116,19 @@ func _apply_route_pressure_profile() -> void:
 				traits.append("durable")
 
 func _process(delta: float) -> void:
-	if sprite_sheet != null and not settled:
+	z_index = clampi(int(round(position.y)), -4096, 4095)
+	if hit_stop_timer > 0.0:
+		hit_stop_timer = maxf(0.0, hit_stop_timer - delta)
+		queue_redraw()
+	elif sprite_sheet != null and not settled:
 		anim_time += delta
 		queue_redraw()
 	if damage_flash > 0.0:
 		damage_flash = maxf(0.0, damage_flash - delta * 4.0)
 		queue_redraw()
-	if hit_react_timer > 0.0:
+	if hit_stop_timer > 0.0:
+		scale = Vector2(1.10, 0.86)
+	elif hit_react_timer > 0.0:
 		hit_react_timer = maxf(0.0, hit_react_timer - delta)
 		# 受击顿挫：先压扁再回弹
 		var t := 1.0 - hit_react_timer / 0.14
@@ -201,6 +226,9 @@ func _route_heading() -> Vector2:
 		return move_heading if move_heading != Vector2.ZERO else Vector2.RIGHT
 	return delta.normalized()
 
+func visual_world_position() -> Vector2:
+	return to_global(visual_offset)
+
 func _step_pause_duration() -> float:
 	if traits.has("fast"):
 		return step_pause_duration * 0.5
@@ -209,6 +237,9 @@ func _step_pause_duration() -> float:
 	return step_pause_duration
 
 func _draw() -> void:
+	draw_set_transform(visual_offset, 0.0, Vector2.ONE)
+	_draw_ground_marker()
+	draw_set_transform(_body_visual_offset(), 0.0, Vector2.ONE)
 	if sprite_sheet != null:
 		_draw_sprite_body()
 		return
@@ -237,15 +268,36 @@ func _draw() -> void:
 		draw_rect(Rect2(-15, -24, 30 * ratio, 2), Color("#d45b66"))
 	_draw_heading_mark()
 
+func _draw_ground_marker() -> void:
+	var marker_color := Color(0.43, 0.12, 0.18, 0.48) if not is_madness() else Color(0.66, 0.20, 0.40, 0.62)
+	var center := Vector2(0, 15.0 * danger_scale)
+	var side := 15.0 * danger_scale
+	draw_colored_polygon(PackedVector2Array([
+		center + Vector2(-side, 0),
+		center + Vector2(0, 6.0 * danger_scale),
+		center + Vector2(side, 0),
+		center + Vector2(0, -3.0 * danger_scale)
+	]), marker_color)
+	draw_line(center + Vector2(-side * 0.65, 1), center + Vector2(side * 0.65, 1), Color(0.96, 0.54, 0.55, 0.34), 1.2, true)
+
+func _body_visual_offset() -> Vector2:
+	var impact_strength := 1.0 if hit_stop_timer > 0.0 else clampf(hit_react_timer / 0.14, 0.0, 1.0)
+	return visual_offset - move_heading * (4.0 * impact_strength)
+
 
 func _draw_sprite_body() -> void:
-	var row := UnitSpriteLibrary.row_for_heading(move_heading)
+	var pose := UnitSpriteLibrary.pose_for_heading(move_heading)
+	var row := int(pose["row"])
 	var column := int(anim_time * 8.0) % UnitSpriteLibrary.COLUMNS
 	var region := UnitSpriteLibrary.frame_region(row, column)
-	var cell := UnitSpriteLibrary.CELL_SIZE * danger_scale
+	var crowd_scale := 1.0 if traits.has("boss") else 0.88
+	var cell := UnitSpriteLibrary.CELL_SIZE * danger_scale * crowd_scale
 	var target := Rect2(Vector2(-cell.x * 0.5, -cell.y * 0.82), cell)
 	var flash_tint: Color = Color.WHITE.lerp(Color("#ffd2c8"), damage_flash * 0.5)
-	draw_texture_rect_region(sprite_sheet, target, region, flash_tint)
+	draw_set_transform(_body_visual_offset(), float(pose["lean"]), Vector2.ONE)
+	var posed_target := Rect2(target.position + Vector2(0, float(pose["vertical_bias"])), target.size)
+	draw_texture_rect_region(sprite_sheet, posed_target, region, flash_tint)
+	draw_set_transform(_body_visual_offset(), 0.0, Vector2.ONE)
 	if slow_multiplier < 1.0:
 		draw_arc(Vector2.ZERO, 26.0 * danger_scale, 0.0, TAU, 24, Color("#75d6ce"), 2.0)
 	if exposed_multiplier > 1.0:

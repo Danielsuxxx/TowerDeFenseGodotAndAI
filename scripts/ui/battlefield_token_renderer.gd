@@ -1,13 +1,13 @@
 extends RefCounted
 class_name BattlefieldTokenRenderer
 
-func draw_route_flow(host: Node2D, rect: Rect2, direction: Vector2i) -> void:
+func draw_route_flow(host: Node2D, rect: Rect2, direction: Vector2i, alpha: float = 0.24) -> void:
 	var center := rect.get_center()
 	var dir := Vector2(direction)
 	if dir == Vector2.ZERO:
 		dir = Vector2.RIGHT
 	dir = dir.normalized()
-	var route_color := Color(0.86, 0.92, 0.94, 0.42)
+	var route_color := Color(0.86, 0.92, 0.94, clampf(alpha, 0.0, 1.0))
 	var start := center - dir * 18.0
 	var finish := center + dir * 18.0
 	host.draw_line(start, finish, route_color, 2.0, false)
@@ -18,19 +18,21 @@ func draw_route_flow(host: Node2D, rect: Rect2, direction: Vector2i) -> void:
 		finish - dir * 10.0 - side
 	]), route_color)
 
-func draw_deploy_badge(host: Node2D, rect: Rect2, surface: String, ui_font: Font) -> void:
+func draw_deploy_badge(host: Node2D, rect: Rect2, surface: String, ui_font: Font, alpha: float = 0.42) -> void:
 	# 高地=叠三角图标，平地=单点菱形；不再用小字（10px 中文糊且每格重复）。
 	if surface == "highground":
 		var c := Color("#7ec4d7")
+		c.a = alpha
 		var base := rect.position + Vector2(10, 12)
 		host.draw_colored_polygon(PackedVector2Array([base + Vector2(0, 6), base + Vector2(5, 12), base + Vector2(-5, 12)]), c)
 		host.draw_colored_polygon(PackedVector2Array([base + Vector2(0, 0), base + Vector2(5, 6), base + Vector2(-5, 6)]), c)
 	else:
 		var c := Color("#cfb179")
+		c.a = alpha
 		var center := rect.position + Vector2(10, 16)
 		host.draw_colored_polygon(PackedVector2Array([center + Vector2(0, -5), center + Vector2(5, 0), center + Vector2(0, 5), center + Vector2(-5, 0)]), c)
 
-func draw_facing_arrow(host: Node2D, rect: Rect2, facing: String, color: Color) -> void:
+func draw_facing_arrow(host: Node2D, rect: Rect2, facing: String, color: Color, alpha: float = 0.72) -> void:
 	var center := rect.get_center()
 	var points: PackedVector2Array
 	match facing:
@@ -42,7 +44,7 @@ func draw_facing_arrow(host: Node2D, rect: Rect2, facing: String, color: Color) 
 			points = PackedVector2Array([center + Vector2(0, 26), center + Vector2(-8, 10), center + Vector2(8, 10)])
 		_:
 			points = PackedVector2Array([center + Vector2(26, 0), center + Vector2(10, -8), center + Vector2(10, 8)])
-	host.draw_colored_polygon(points, Color(color.r, color.g, color.b, 0.72))
+	host.draw_colored_polygon(points, Color(color.r, color.g, color.b, clampf(alpha, 0.0, 1.0)))
 
 func draw_unit(host: Node2D, center: Vector2, card: Dictionary, facing: String, ui_font: Font) -> void:
 	var body_color: Color = card["color"]

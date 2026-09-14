@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/editor/scene_preview_overlay.gd" id="2_preview"]
@@ -10,9 +10,13 @@
 [ext_resource type="Script" path="res://scripts/ui/map_select_layer.gd" id="8_mapselect"]
 [ext_resource type="Script" path="res://scripts/ui/guide_layer.gd" id="9_guide"]
 [ext_resource type="Script" path="res://scripts/ui/title_layer.gd" id="10_title"]
+[ext_resource type="Script" path="res://scripts/audio/audio_director.gd" id="11_audio"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
+
+[node name="AudioDirector" type="Node" parent="."]
+script = ExtResource("11_audio")
 
 [node name="World" type="Node2D" parent="."]
 

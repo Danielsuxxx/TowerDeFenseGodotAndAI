@@ -1,0 +1,30 @@
+{
+  "asset_id": "ASSET-PATHWAY-SKILL-FX-ATLAS-R1",
+  "status": "needs_review",
+  "presentation_mode": "battlefield_combat_fx",
+  "style_revision": "occult-card-illustration-r1",
+  "source_kind": "generated_atlas",
+  "source_path": "res://work/imagegen/raw/pathway_skill_fx_atlas_source.png",
+  "runtime_path": "res://assets/generated/runtime/fx/pathway_skill_fx_atlas.png",
+  "runtime_consumer": "res://scripts/ui/combat_fx_layer.gd",
+  "frame_grid": {
+    "cell_width": 256,
+    "cell_height": 256,
+    "columns": 4,
+    "rows": 5,
+    "column_semantics": ["charge", "release", "travel_or_expand", "impact"],
+    "row_semantics": ["tyrant", "visionary", "red_priest", "justiciar", "fool"]
+  },
+  "visual_roles": {
+    "tyrant": "cyan sea-storm lightning spear",
+    "visionary": "pale aqua psychic eye and mind ripple",
+    "red_priest": "scarlet-orange tracer and compact explosion",
+    "justiciar": "ivory-gold verdict seal and judgment pillar",
+    "fool": "violet-indigo divination star and spatial ripple"
+  },
+  "postprocess": "res://work/imagegen/process_pathway_fx_atlas.py",
+  "sha256": "56D2BDEBE1B42471C259309B7B23DC6C48D244E723B6EA72043C2DF85E4BF1BC",
+  "source_sha256": "921856D21A0A26B4085FC57C775DE34276ECAF0B5A8455428C15DD670DFD5311",
+  "license_status": "UNRESOLVED: generated-art distribution terms and ownership require release review",
+  "change_contract": "CHANGE-2026-031"
+}

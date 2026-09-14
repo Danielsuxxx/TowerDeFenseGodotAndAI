@@ -6,6 +6,9 @@ const DEFAULT_CAPTURE_FILE := "latest.png"
 const DEFAULT_CAPTURE_DELAY_FRAMES := 3
 
 func startup_capture_enabled() -> bool:
+	# Godot's headless display server has no renderable viewport texture.
+	if DisplayServer.get_name() == "headless":
+		return false
 	var env_flag := OS.get_environment("CODEX_AUTO_CAPTURE").strip_edges().to_lower()
 	if env_flag in ["0", "false", "off", "no"]:
 		return false

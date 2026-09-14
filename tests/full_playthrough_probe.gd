@@ -101,6 +101,10 @@ func _init() -> void:
 	var main: Node = MainScene.instantiate()
 	root.add_child(main)
 	await process_frame
+	# This probe advances the simulation explicitly in fixed 0.25 s steps.
+	# Disable inherited automatic processing so each awaited frame cannot inject
+	# an extra machine-speed-dependent delta into main, units, enemies, or FX.
+	main.process_mode = Node.PROCESS_MODE_DISABLED
 
 	var report: Array[Dictionary] = []
 	for wave_index in range(4):
@@ -130,4 +134,9 @@ func _init() -> void:
 		print("PLAYTHROUGH_PASS: default numbers are winnable with a reasonable policy.")
 	else:
 		print("PLAYTHROUGH_NOTE: policy run did not reach victory; tune numbers or policy.")
+	# Audio players hold imported streams until their scene exits. Give runtime
+	# subsystems one mixer turn to release resources before the probe terminates.
+	main.queue_free()
+	await process_frame
+	await create_timer(0.2).timeout
 	quit(0)
